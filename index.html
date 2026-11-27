@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Zazzou's Finance</title>
+  <meta name="description" content="Controle financeiro pessoal simples: saldo real, contas a pagar, metas e alertas.">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b0f0d">
+  <link rel="stylesheet" href="styles.css?v=29">
+  <script>try{document.documentElement.dataset.tema=localStorage.getItem("fin_tema")||"roxo"}catch(e){document.documentElement.dataset.tema="roxo"}</script>
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <main id="token-section" class="login" hidden>
+    <form id="token-form" class="login-card" novalidate>
+      <div class="brand brand-lg"><svg class="zz-logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="var(--logo-bg,#6a12c4)"/><circle cx="50" cy="50" r="48" fill="var(--logo-bg2,#8f3ee8)" opacity=".55" clip-path="inset(0 0 50% 0)"/><circle cx="50" cy="50" r="43.5" fill="none" stroke="#fff" stroke-width="1.6" opacity=".45"/><path d="M20 37 L24 30 Q46 26 70 27 L72 34 Q46 33 24 39 Z" fill="#fff"/><path d="M15 37 L24 37 L21 33 Z" fill="#e6d4ff"/><path d="M70 30 L76 34 L39 70 L29 70 Z" fill="#fff"/><path d="M29 70 Q52 67 79 68 L74 75 Q50 75 25 76 Z" fill="#fff"/><circle cx="75" cy="28" r="6" fill="#fff"/><circle cx="76" cy="27" r="1.5" fill="#4b0c8f"/><path d="M80 26 L88 29 L80 31 Z" fill="#e6d4ff"/><path d="M27 35.5 Q46 32 63 31.5" stroke="#c9a6f5" stroke-width="1.1" fill="none"/><path d="M36 72.5 Q54 70.5 72 71" stroke="#c9a6f5" stroke-width="1.1" fill="none"/></svg><span>Zazzou's <b class="brand-fin">Finance</b></span></div>
+      <p class="muted">Para começar, ative o app com o token que recebeu na compra.</p>
+      <div class="token-campo"><span>ZF-</span><input type="text" id="token-input" placeholder="XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" required></div>
+      <button type="submit" class="btn btn-primary" id="token-btn">Ativar</button>
+      <p id="token-msg" class="login-msg"></p>
+    </form>
+  </main>
+
+  <main id="login-section" class="login" hidden>
+    <form id="login-form" class="login-card">
+      <div class="brand brand-lg"><svg class="zz-logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="var(--logo-bg,#6a12c4)"/><circle cx="50" cy="50" r="48" fill="var(--logo-bg2,#8f3ee8)" opacity=".55" clip-path="inset(0 0 50% 0)"/><circle cx="50" cy="50" r="43.5" fill="none" stroke="#fff" stroke-width="1.6" opacity=".45"/><path d="M20 37 L24 30 Q46 26 70 27 L72 34 Q46 33 24 39 Z" fill="#fff"/><path d="M15 37 L24 37 L21 33 Z" fill="#e6d4ff"/><path d="M70 30 L76 34 L39 70 L29 70 Z" fill="#fff"/><path d="M29 70 Q52 67 79 68 L74 75 Q50 75 25 76 Z" fill="#fff"/><circle cx="75" cy="28" r="6" fill="#fff"/><circle cx="76" cy="27" r="1.5" fill="#4b0c8f"/><path d="M80 26 L88 29 L80 31 Z" fill="#e6d4ff"/><path d="M27 35.5 Q46 32 63 31.5" stroke="#c9a6f5" stroke-width="1.1" fill="none"/><path d="M36 72.5 Q54 70.5 72 71" stroke="#c9a6f5" stroke-width="1.1" fill="none"/></svg><span>Zazzou's <b class="brand-fin">Finance</b></span></div>
+      <p class="muted" id="login-sub">As suas finanças, organizadas.</p>
+      <input type="text" id="login-username" value="" autocomplete="username" hidden>
+      <input type="text" id="login-nome" placeholder="O seu nome" autocomplete="given-name" hidden>
+      <select id="login-moeda" hidden><option value="EUR">Euro (€)</option><option value="BRL">Real (R$)</option><option value="USD">Dólar (US$)</option><option value="GBP">Libra (£)</option></select>
+      <input type="password" id="login-password" placeholder="Senha" autocomplete="current-password" required>
+      <input type="password" id="login-password2" placeholder="Repita a senha" autocomplete="new-password" hidden>
+      <button type="submit" class="btn btn-primary" id="login-btn">Entrar</button>
+      <p id="login-msg" class="login-msg"></p>
+    </form>
+  </main>
+
+  <!-- APP -->
+  <div id="app-section" class="app" hidden>
+    <div class="sticky-top">
+    <header class="topbar">
+      <div class="brand"><svg class="zz-logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="var(--logo-bg,#6a12c4)"/><circle cx="50" cy="50" r="48" fill="var(--logo-bg2,#8f3ee8)" opacity=".55" clip-path="inset(0 0 50% 0)"/><circle cx="50" cy="50" r="43.5" fill="none" stroke="#fff" stroke-width="1.6" opacity=".45"/><path d="M20 37 L24 30 Q46 26 70 27 L72 34 Q46 33 24 39 Z" fill="#fff"/><path d="M15 37 L24 37 L21 33 Z" fill="#e6d4ff"/><path d="M70 30 L76 34 L39 70 L29 70 Z" fill="#fff"/><path d="M29 70 Q52 67 79 68 L74 75 Q50 75 25 76 Z" fill="#fff"/><circle cx="75" cy="28" r="6" fill="#fff"/><circle cx="76" cy="27" r="1.5" fill="#4b0c8f"/><path d="M80 26 L88 29 L80 31 Z" fill="#e6d4ff"/><path d="M27 35.5 Q46 32 63 31.5" stroke="#c9a6f5" stroke-width="1.1" fill="none"/><path d="M36 72.5 Q54 70.5 72 71" stroke="#c9a6f5" stroke-width="1.1" fill="none"/></svg><span>Zazzou's <b class="brand-fin">Finance</b></span></div>
+      <nav class="tabs" id="tabs">
+        <button data-view="dashboard" class="active">Resumo</button>
+        <button data-view="lancamentos">Lançamentos</button>
+        <button data-view="metas">Metas</button>
+        <button data-view="dados">Dados</button>
+      </nav>
+      <span id="nuvem-pill" class="nuvem-pill" hidden></span>
+      <button id="btn-logout" class="btn btn-ghost btn-sm" title="Bloquear o app">🔒 Sair</button>
+    </header>
+    <div class="saldobar">
+      <div class="sb-item">
+        <span class="sb-label">Saldo real</span>
+        <strong id="saldo-real-valor" class="sb-valor">—</strong>
+      </div>
+      <div class="sb-item">
+        <span class="sb-label" id="sb-prev-label">Previsto fim do mês</span>
+        <strong id="sb-previsto" class="sb-valor sb-sec">—</strong>
+      </div>
+      <small class="muted sb-nota" id="saldo-real-nota">Ainda não definido.</small>
+      <button class="olho-btn" id="btn-privado" type="button" title="Ocultar valores" aria-label="Ocultar valores"></button>
+      <button class="btn btn-sm btn-primary" id="btn-saldo-real">Atualizar<span class="hide-sm"> saldo</span></button>
+    </div>
+    </div>
+
+    <div class="monthbar" id="monthbar">
+      <button class="btn btn-ghost btn-icon" id="mes-anterior" aria-label="Mês anterior">‹</button>
+      <h2 id="mes-label">—</h2>
+      <button class="btn btn-ghost btn-icon" id="mes-seguinte" aria-label="Mês seguinte">›</button>
+      <button class="btn btn-ghost btn-sm" id="mes-hoje">Hoje</button>
+      <span class="fx-pill" id="fx-pill" title="Cotação usada para converter reais em euros">—</span>
+    </div>
+
+    <!-- RESUMO -->
+    <section class="view" id="view-dashboard">
+      <div id="aviso-backup" class="aviso" hidden></div>
+      <div class="grid-hoje">
+        <div class="card">
+          <div class="card-head"><h3>A confirmar</h3><span class="muted small">atrasados e próximos 7 dias</span></div>
+          <ul id="dash-confirmar" class="due-list"></ul>
+        </div>
+      </div>
+
+      <div class="card euro-card">
+        <div class="card-head"><h3>Euro → Real</h3>
+          <div class="seg-mini" id="euro-periodos"><button data-p="7">Semana</button><button data-p="30" class="on">Mês</button><button data-p="365">Ano</button><button data-p="1826">5 anos</button></div>
+        </div>
+        <div class="euro-topo"><strong id="euro-atual">—</strong><span id="euro-var" class="muted"></span><span id="euro-nota" class="muted small"></span></div>
+        <div id="euro-graf" class="euro-graf"></div>
+        <div id="euro-rodape" class="muted small euro-rodape"></div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><span>Receitas</span><strong id="kpi-receitas" class="pos">—</strong><small id="kpi-receitas-nota" class="muted"></small></div>
+        <div class="kpi"><span>Despesas</span><strong id="kpi-despesas" class="neg">—</strong><small id="kpi-despesas-nota" class="muted"></small></div>
+        <div class="kpi"><span>Resultado do mês</span><strong id="kpi-resultado">—</strong></div>
+        <div class="kpi"><span>Saldo previsto no fim do mês</span><strong id="kpi-saldo">—</strong><small id="kpi-saldo-nota" class="muted"></small></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><h3>Receitas vs despesas</h3><span class="legend"><i class="dot pos-bg"></i>Receitas <i class="dot neg-bg"></i>Despesas</span></div>
+          <div id="chart-barras" class="chart"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Despesas por categoria</h3></div>
+          <div id="chart-donut" class="chart donut-wrap"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-head"><h3>Movimentos do mês</h3><select id="mov-filtro" class="mini-select"><option value="pendentes">Pendentes</option><option value="todos">Todos</option><option value="pagos">Confirmados</option></select></div>
+          <ul id="dash-vencimentos" class="due-list"></ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Metas</h3><button class="btn btn-ghost btn-sm" data-goto="metas">Ver todas</button></div>
+        <div id="dash-metas" class="metas-mini"></div>
+      </div>
+    </section>
+
+    <!-- LANÇAMENTOS -->
+    <section class="view" id="view-lancamentos" hidden>
+      <div class="card">
+        <div class="card-head"><h3 id="form-titulo">Novo lançamento</h3></div>
+        <form id="form-transacao" class="form-grid">
+          <div class="seg" role="radiogroup">
+            <label><input type="radio" name="tipo" value="despesa" checked><span>Despesa</span></label>
+            <label><input type="radio" name="tipo" value="receita"><span>Receita</span></label>
+          </div>
+          <label>Data<input type="date" id="f-data" required></label>
+          <label>Descrição<input type="text" id="f-descricao" placeholder="Ex.: Luz" required></label>
+          <label>Categoria<input type="text" id="f-categoria" list="lista-categorias" placeholder="Ex.: Contas Casa" required></label>
+          <label>Valor<span class="money"><select id="f-moeda"><option value="EUR">€</option><option value="BRL">R$</option></select><input type="number" step="0.01" min="0" id="f-valor" placeholder="0,00" required></span><small id="f-conv" class="muted"></small></label>
+          <label>Dia de vencimento<input type="number" min="1" max="31" id="f-vencimento" placeholder="opcional"></label>
+          <label class="check" id="f-pago-wrap"><input type="checkbox" id="f-pago" checked> Já está pago / recebido (desconta do saldo real)</label>
+          <label class="check"><input type="checkbox" id="f-recorrente"> Repetir todos os meses (12 meses)</label>
+          <label class="check" id="f-serie-wrap" hidden><input type="checkbox" id="f-serie" checked> Aplicar também aos próximos desta série (valor, descrição, categoria e vencimento)</label>
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="btn-cancelar" hidden>Cancelar</button>
+            <button type="submit" class="btn btn-primary" id="btn-salvar">Adicionar</button>
+          </div>
+        </form>
+        <datalist id="lista-categorias"></datalist>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Lançamentos</h3>
+          <div class="filters">
+            <select id="filtro-periodo"><option value="mes">Mês selecionado</option><option value="todos">Todos os meses</option></select>
+            <select id="filtro-status"><option value="">Pagos e pendentes</option><option value="pendente">Só pendentes</option><option value="pago">Só confirmados</option></select>
+            <select id="filtro-tipo"><option value="">Todos os tipos</option><option value="receita">Receitas</option><option value="despesa">Despesas</option></select>
+            <select id="filtro-categoria"><option value="">Todas as categorias</option></select>
+            <input type="search" id="filtro-busca" placeholder="Pesquisar…">
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th></th><th>Data</th><th>Descrição</th><th>Categoria</th><th class="num">Valor</th><th></th></tr></thead>
+            <tbody id="lista-transacoes"></tbody>
+            <tfoot><tr><td colspan="4" id="lista-resumo" class="muted"></td><td class="num" id="lista-total"></td><td></td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- METAS -->
+    <section class="view" id="view-metas" hidden>
+      <div class="card" id="progresso-planos">
+        <div class="card-head"><h3>Cumprimento dos planos</h3><span class="muted small" id="pp-resumo"></span></div>
+        <div id="pp-lista" class="pp-lista"></div>
+      </div>
+      <div class="card" id="rumo">
+        <div class="card-head"><h3>Rumo a 2032 sem dívidas <span class="muted small">· projeção até 2045</span></h3><span class="cons-score" id="rumo-status">—</span></div>
+        <div class="legend"><i class="dot" style="background:var(--neg)"></i>Dívidas e parcelas restantes <i class="dot" style="background:var(--pos)"></i>Reserva de emergência <i class="dot" style="background:var(--c2)"></i>Saldo da conta</div>
+        <div id="rumo-chart" class="chart"></div>
+        <ul id="rumo-dividas" class="rumo-lista"></ul>
+        <p class="muted small">Projeção com os lançamentos do app (parcelas e recorrentes) e as metas. Valores em reais convertidos ao câmbio de hoje. Dívidas sem data de fim aparecem a amarelo — edite a série em Lançamentos para terminar no mês certo.</p>
+      </div>
+      <div class="card" id="investir">
+        <div class="card-head"><h3>📈 Conselheiro de investimentos</h3><span class="cons-score" id="inv-fase">—</span></div>
+        <div class="inv-topo">
+          <div><span class="sb-label">Investido (confirmado)</span><strong class="sb-valor" id="inv-total">—</strong></div>
+          <div><span class="sb-label">Por mês agora</span><strong class="sb-valor sb-sec" id="inv-mes">—</strong></div>
+          <div><span class="sb-label">Meses seguidos</span><strong class="sb-valor sb-sec" id="inv-seq">—</strong></div>
+        </div>
+        <ul class="cons-lista" id="inv-dicas"></ul>
+        <div class="legend"><i class="dot" style="background:var(--muted)"></i>Só o que investe (0%) <i class="dot" style="background:var(--c2)"></i>Prudente (2,5%/ano) <i class="dot" style="background:var(--pos)"></i>Ações globais, longo prazo (7%/ano, sem garantia)</div>
+        <div id="inv-chart" class="chart"></div>
+        <p class="muted small">Simulação educativa com os investimentos planeados no app, antes de impostos (28% sobre os ganhos em Portugal) e comissões. Retornos passados não garantem futuros. Não é aconselhamento financeiro.</p>
+        <div class="cons-acoes"><button class="btn btn-sm btn-primary" id="inv-claude">💬 Conversar sobre investimentos</button></div>
+      </div>
+      <div id="metas-lista" class="metas-grid"></div>
+      <div class="card">
+        <div class="card-head"><h3 id="meta-form-titulo">Nova meta</h3></div>
+        <form id="form-meta" class="form-grid">
+          <label>Nome<input type="text" id="m-nome" placeholder="Ex.: Fundo de emergência" required></label>
+          <label>Moeda<select id="m-moeda"><option value="EUR">Euro (€)</option><option value="BRL">Real (R$)</option></select></label>
+          <label>Valor alvo / saldo devedor<input type="number" step="0.01" min="0" id="m-alvo" required></label>
+          <label>Já pago antes (fora dos lançamentos)<input type="number" step="0.01" min="0" id="m-atual" value="0"></label>
+          <label>Prazo<input type="date" id="m-prazo"></label>
+          <label>Ligar aos lançamentos que começam por<input type="text" id="m-vinculo" placeholder="ex.: Leasing Itaú (opcional)"></label>
+          <label>Parcela mensal (se for empréstimo)<input type="number" step="0.01" min="0" id="m-parcela" placeholder="opcional"></label>
+          <label>Taxa de juros % ao mês<input type="number" step="0.001" min="0" id="m-taxa" placeholder="ex.: 1,37"></label>
+          <label>1ª parcela (mês)<input type="month" id="m-primeira"></label>
+          <label class="wide">Notas<input type="text" id="m-nota" placeholder="opcional"></label>
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="m-cancelar" hidden>Cancelar</button>
+            <button type="submit" class="btn btn-primary" id="m-salvar">Criar meta</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- DADOS -->
+    <section class="view" id="view-dados" hidden>
+      <div class="card">
+        <div class="card-head"><h3>Aparência</h3></div>
+        <div class="tema-opcoes" id="tema-opcoes">
+          <button data-tema="roxo"><i style="background:#7a1fd6"></i> Roxo claro</button>
+          <button data-tema="escuro"><i style="background:#00e07a"></i> Escuro verde</button>
+        </div>
+        <label class="pref-linha">O seu nome <input type="text" id="pref-nome" placeholder="Como quer ser tratado"></label>
+        <label class="pref-linha">Moeda <select id="pref-moeda"><option value="EUR">Euro (€)</option><option value="BRL">Real (R$)</option><option value="USD">Dólar (US$)</option><option value="GBP">Libra (£)</option></select></label>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><h3>Importar</h3></div>
+          <p class="muted">Carregue um ficheiro <code>.json</code> exportado pelo app (ou o ficheiro gerado a partir da planilha).</p>
+          <input type="file" id="import-file" accept=".json,application/json">
+          <label class="check"><input type="checkbox" id="import-substituir"> Substituir tudo (em vez de juntar)</label>
+          <button class="btn btn-primary" id="btn-importar">Importar</button>
+          <p id="import-msg" class="muted"></p>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Exportar / cópia de segurança</h3></div>
+          <p class="muted">Os dados ficam guardados só neste navegador. Exporte com regularidade.</p>
+          <p class="small" id="backup-info"></p>
+          <div class="btn-row">
+            <button class="btn" id="btn-export-json">Exportar JSON</button>
+            <button class="btn" id="btn-export-csv">Exportar CSV (Excel)</button>
+          </div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head cambio-card-head"><h3>Câmbio euro → real</h3><button class="btn btn-sm" id="btn-cambio">Atualizar agora</button></div>
+          <p class="muted">Usado para converter lançamentos e metas em reais. Atualiza sozinho uma vez por dia (fonte: AwesomeAPI). Lançamentos em reais do mês atual em diante são recalculados; os de meses passados ficam com a cotação da época.</p>
+          <p id="cambio-info"></p>
+          <form id="form-cambio" class="inline-form">
+            <input type="number" step="0.0001" min="0" id="c-valor" placeholder="R$ por 1 €" required>
+            <button class="btn" type="submit">Usar cotação manual</button>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Agenda e alertas</h3></div>
+          <p class="muted">Exporta os pagamentos e recebimentos pendentes dos próximos 12 meses para o calendário (Google, iPhone, Outlook), com alerta na véspera às 9h e no próprio dia às 9h. Usa o dia de vencimento de cada lançamento.</p>
+          <div class="btn-row"><button class="btn btn-primary" id="btn-export-ics">Exportar para a agenda (.ics)</button></div>
+          <p class="muted small">Google Agenda: no computador, Definições → Importar e exportar → escolha o ficheiro. iPhone: abra o ficheiro e toque em "Adicionar tudo". Depois de mudar vencimentos, exporte de novo (os eventos são atualizados, não duplicados, no iPhone/Outlook; no Google, apague o calendário antigo antes).</p>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Acesso</h3></div>
+          <p class="muted small">A senha é pedida sempre que abre o app e depois de 10 minutos fora dele. É a mesma no telemóvel e no computador.</p>
+          <form id="form-senha" class="inline-form">
+            <input type="text" id="u-nome" value="" autocomplete="username" hidden>
+            <input type="password" id="u-senha-atual" placeholder="Senha atual" autocomplete="current-password" required>
+            <input type="password" id="u-senha" placeholder="Nova senha (mín. 4)" autocomplete="new-password" minlength="4" required>
+            <button class="btn" type="submit">Alterar senha</button>
+          </form>
+          <button class="btn btn-danger" id="btn-apagar-tudo">Apagar todos os dados</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="cons-fab" id="cons-fab" hidden>
+    <div class="cons-bubble" id="cons-bubble">
+      <div class="cons-head">
+        <div class="cons-titulo">
+          <strong id="cons-saudacao">Olá!</strong>
+          <span class="muted small" id="cons-sub"></span>
+        </div>
+        <span class="cons-score" id="cons-score" title="Saúde financeira do mês">—</span>
+        <button class="icon-btn" id="cons-fechar" title="Minimizar">✕</button>
+      </div>
+      <ul class="cons-lista" id="cons-lista"></ul>
+      <div class="cons-dica" id="cons-dica" hidden></div>
+      <div class="cons-acoes">
+        <button class="btn btn-sm btn-ghost" id="cons-mais">Ver mais</button>
+        <button class="btn btn-sm btn-primary" id="cons-claude" title="Abre o Claude com o resumo do seu mês">💬 Conversar</button>
+      </div>
+    </div>
+    <button class="cons-avatar-btn" id="cons-toggle" title="Conselheiro">
+      <span id="cons-avatar" class="avatar avatar-logo"><svg class="zz-logo zz-fab" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="var(--logo-bg,#6a12c4)"/><circle cx="50" cy="50" r="48" fill="var(--logo-bg2,#8f3ee8)" opacity=".55" clip-path="inset(0 0 50% 0)"/><circle cx="50" cy="50" r="43.5" fill="none" stroke="#fff" stroke-width="1.6" opacity=".45"/><path d="M20 37 L24 30 Q46 26 70 27 L72 34 Q46 33 24 39 Z" fill="#fff"/><path d="M15 37 L24 37 L21 33 Z" fill="#e6d4ff"/><path d="M70 30 L76 34 L39 70 L29 70 Z" fill="#fff"/><path d="M29 70 Q52 67 79 68 L74 75 Q50 75 25 76 Z" fill="#fff"/><circle cx="75" cy="28" r="6" fill="#fff"/><circle cx="76" cy="27" r="1.5" fill="#4b0c8f"/><path d="M80 26 L88 29 L80 31 Z" fill="#e6d4ff"/><path d="M27 35.5 Q46 32 63 31.5" stroke="#c9a6f5" stroke-width="1.1" fill="none"/><path d="M36 72.5 Q54 70.5 72 71" stroke="#c9a6f5" stroke-width="1.1" fill="none"/></svg></span>
+      <span class="cons-badge" id="cons-badge" hidden>0</span>
+    </button>
+  </div>
+  <div id="modal" class="modal" hidden>
+    <form class="modal-card" id="modal-form">
+      <h3 id="modal-titulo">—</h3>
+      <p class="muted small" id="modal-sub"></p>
+      <div id="modal-campos"></div>
+      <div class="btn-row modal-acoes">
+        <button type="button" class="btn btn-ghost" id="modal-cancelar">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="modal-ok">Confirmar</button>
+      </div>
+    </form>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+  <script src="app.js?v=29"></script>
+</body>
+</html>
