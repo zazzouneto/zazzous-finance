@@ -19,3 +19,7 @@ Por isso, recomende aos clientes que façam **Dados → Exportar** de vez em qua
 
 ## Publicar
 É um site estático (HTML, CSS e JavaScript, sem dependências). Basta publicar estes ficheiros em qualquer alojamento estático — por exemplo GitHub Pages (Settings → Pages → branch `main`, pasta raiz).
+
+## Manual e instalação
+- Manual visual para os clientes: `manual.html` (ligado na tela de ativação, no login e em Dados).
+- Botão **Baixar o app no telemóvel**: instala direto no Android/Chrome e no computador; no iPhone mostra os passos do Safari.

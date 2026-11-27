@@ -1,6 +1,6 @@
 // Cache simples para o app funcionar offline. Os dados ficam no localStorage, não aqui.
-const CACHE = "zazzoufinance-v1";
-const FICHEIROS = ["./", "./index.html", "./styles.css?v=29", "./app.js?v=29", "./manifest.json", "./icon-192.png", "./icon-512.png"];
+const CACHE = "zazzoufinance-v2";
+const FICHEIROS = ["./", "./index.html", "./styles.css?v=30", "./app.js?v=30", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FICHEIROS)).then(() => self.skipWaiting()));

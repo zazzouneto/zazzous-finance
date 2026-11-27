@@ -1605,6 +1605,32 @@ if (!NO_CLAUDE && "serviceWorker" in navigator && location.protocol.startsWith("
 }
 if (state.config.moeda) definirMoeda(state.config.moeda);
 
+/* ---------- Baixar o app (instalar no ecrã inicial) ---------- */
+let pedidoInstalar = null;
+const jaInstalado = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const ehIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+function atualizarBotoesInstalar() {
+  document.querySelectorAll(".instalar-btn").forEach(b => { b.hidden = jaInstalado(); });
+}
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); pedidoInstalar = e; atualizarBotoesInstalar(); });
+window.addEventListener("appinstalled", () => { pedidoInstalar = null; atualizarBotoesInstalar(); toast("App instalado! Procure o ícone Zazzou's Finance no ecrã inicial."); });
+async function instalarApp() {
+  if (jaInstalado()) { toast("O app já está instalado neste aparelho."); return; }
+  if (pedidoInstalar) {
+    pedidoInstalar.prompt();
+    const r = await pedidoInstalar.userChoice.catch(() => null);
+    if (r && r.outcome === "accepted") pedidoInstalar = null;
+    return;
+  }
+  const ios = ehIOS();
+  abrirModal({ titulo: "Baixar o app", sub: ios ? "iPhone / iPad (Safari)" : "Android ou computador", ok: "Entendi", onOk: () => true,
+    campos: ios
+      ? `<ol class="passos-ios"><li>Abra este link no <b>Safari</b>.</li><li>Toque em <b>Partilhar</b> (o quadrado com a seta para cima).</li><li>Escolha <b>Adicionar ao ecrã principal</b> e toque em <b>Adicionar</b>.</li></ol><p class="muted small">O ícone do Zazzou's Finance aparece no ecrã e abre como um app, em ecrã inteiro.</p>`
+      : `<ol class="passos-ios"><li>Abra este link no <b>Chrome</b> (ou Edge no computador).</li><li>Toque no menu <b>⋮</b>.</li><li>Escolha <b>Instalar app</b> ou <b>Adicionar ao ecrã inicial</b>.</li></ol><p class="muted small">Se a opção não aparecer, recarregue a página e tente de novo.</p>` });
+}
+document.querySelectorAll(".instalar-btn").forEach(b => b.addEventListener("click", instalarApp));
+atualizarBotoesInstalar();
+
 /* ---------- Ativação por token (versão à venda) ----------
    tokens.json guarda só o SHA-256 de cada token (com um "sal" fixo), nunca o token em si.
    Validado ao ativar e revalidado a cada abertura com internet: um token removido da lista desativa o app. */

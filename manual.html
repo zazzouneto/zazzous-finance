@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como usar · Zazzou's Finance</title>
+<meta name="description" content="Manual visual do Zazzou's Finance: ativar, instalar no telemóvel, lançar contas, confirmar pagamentos, metas e privacidade.">
+<link rel="icon" href="icon-192.png">
+<style>
+  :root{--bg:#f5f3f8;--s:#fff;--b:#e7e0f0;--t:#1f1629;--m:#6e6680;--p:#7a1fd6;--p2:#9a4cf0;--pd:#4b0c8f}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--p)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header.hero{background:linear-gradient(135deg,#5b0fb0,#8f3ee8);color:#fff;padding:56px 0 64px;position:relative;overflow:hidden}
+  header.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.08)}
+  .marca{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px}
+  .marca img{width:44px;height:44px}
+  .hero h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:28px 0 12px;letter-spacing:-.02em}
+  .hero p{max-width:560px;font-size:18px;opacity:.92;margin:0 0 26px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:15px}
+  .btn-w{background:#fff;color:var(--pd)}
+  .btn-o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+  nav.indice{position:sticky;top:0;z-index:5;background:rgba(245,243,248,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--b)}
+  nav.indice .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+  nav.indice a{white-space:nowrap;text-decoration:none;color:var(--m);font-size:14px;padding:6px 12px;border-radius:999px}
+  nav.indice a:hover{background:#ece4f7;color:var(--p)}
+  section.passo{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;padding:64px 0;border-bottom:1px solid var(--b)}
+  section.passo:nth-of-type(even){grid-template-columns:auto 1fr}
+  section.passo:nth-of-type(even) .texto{order:2}
+  .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--p);color:#fff;font-weight:700;font-size:15px;margin-bottom:10px}
+  h2{font-size:clamp(24px,3.2vw,32px);line-height:1.15;margin:0 0 12px;letter-spacing:-.01em}
+  .lead{font-size:18px;color:var(--m);margin:0 0 18px}
+  ol.passos,ul.dicas{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+  ol.passos{counter-reset:p}
+  ol.passos li{counter-increment:p;position:relative;padding-left:38px;min-height:26px}
+  ol.passos li::before{content:counter(p);position:absolute;left:0;top:0;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#ece4f7;color:var(--p);font-weight:700;font-size:13px}
+  ul.dicas li{padding:12px 14px;background:var(--s);border-radius:14px;box-shadow:0 1px 2px rgba(40,10,70,.05)}
+  .nota{margin-top:18px;padding:12px 14px;border-left:4px solid var(--p);background:#f2ecf9;border-radius:0 12px 12px 0;font-size:15px}
+  b,strong{font-weight:650}
+  .k{font-family:ui-monospace,Menlo,monospace;background:#ece4f7;padding:1px 7px;border-radius:6px;font-size:.92em;color:var(--pd)}
+  /* Moldura de telemóvel */
+  .tel{position:relative;width:270px;flex:none;margin:0 auto;padding:12px;border-radius:46px;background:#16121d;box-shadow:0 30px 60px -20px rgba(60,10,110,.45),0 0 0 2px #2c2536 inset}
+  .tel::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:92px;height:26px;border-radius:20px;background:#16121d;z-index:2}
+  .tel img{display:block;box-sizing:content-box;width:100%;border-top:34px solid #f5f3f8;border-radius:34px;aspect-ratio:390/844;object-fit:cover;object-position:top;background:#f5f3f8}
+  .par{display:flex;gap:18px;justify-content:center}
+  .par .tel{width:220px;border-radius:38px;padding:10px}
+  .par .tel img{border-radius:28px}
+  .par .tel::before{width:72px;height:20px;top:17px}
+  .par .tel img{border-top-width:28px}
+  .instalar{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+  .so{background:var(--s);border-radius:18px;padding:18px 20px;box-shadow:0 1px 2px rgba(40,10,70,.05),0 4px 16px rgba(40,10,70,.06)}
+  .so h3{margin:0 0 10px;font-size:17px}
+  .so ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+  .faq{padding:64px 0}
+  details{background:var(--s);border-radius:14px;padding:14px 18px;margin-bottom:10px;box-shadow:0 1px 2px rgba(40,10,70,.05)}
+  summary{cursor:pointer;font-weight:600}
+  details p{margin:10px 0 0;color:var(--m)}
+  footer{padding:36px 0 60px;color:var(--m);font-size:14px;text-align:center}
+  @media(max-width:820px){
+    section.passo,section.passo:nth-of-type(even){grid-template-columns:1fr;gap:28px;padding:48px 0}
+    section.passo:nth-of-type(even) .texto{order:0}
+    .tel{width:260px}
+    .par .tel{width:46%;}
+    .par{gap:10px}
+    .instalar{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="marca"><img src="icon-192.png" alt=""> Zazzou's Finance</div>
+    <h1>Como usar o seu app<br>em 7 passos</h1>
+    <p>Do token de ativação ao primeiro mês organizado. Leva cerca de 5 minutos.</p>
+    <div class="cta">
+      <a class="btn btn-w" href="index.html">Abrir o app</a>
+      <a class="btn btn-o" href="#instalar">📲 Baixar no telemóvel</a>
+    </div>
+  </div>
+</header>
+
+<nav class="indice"><div class="wrap">
+  <a href="#ativar">1 · Ativar</a><a href="#instalar">2 · Baixar o app</a><a href="#resumo">3 · Resumo</a><a href="#lancar">4 · Lançar contas</a><a href="#pagar">5 · Confirmar pagamentos</a><a href="#metas">6 · Metas</a><a href="#privacidade">7 · Privacidade e cópias</a><a href="#faq">Dúvidas</a>
+</div></nav>
+
+<main class="wrap">
+
+  <section class="passo" id="ativar">
+    <div class="texto">
+      <span class="num">1</span>
+      <h2>Ative com o seu token</h2>
+      <p class="lead">O token chega com a compra e libera o app no seu aparelho.</p>
+      <ol class="passos">
+        <li>Abra o link do app no navegador do telemóvel.</li>
+        <li>Escreva as 12 letras e números do token. O <span class="k">ZF-</span> e os traços entram sozinhos.</li>
+        <li>Toque em <b>Ativar</b>. Só esta primeira vez precisa de internet.</li>
+        <li>Escreva o seu nome, escolha a moeda e crie uma <b>senha</b> com pelo menos 4 caracteres.</li>
+      </ol>
+      <p class="nota">A senha é pedida sempre que abrir o app. Guarde-a bem: ela não pode ser recuperada.</p>
+    </div>
+    <div class="par">
+      <div class="tel"><img src="manual/01-ativar.jpg" alt="Ecrã de ativação com o campo do token" loading="lazy"></div>
+      <div class="tel"><img src="manual/02-configurar.jpg" alt="Ecrã de configuração com nome, moeda e senha" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="passo" id="instalar">
+    <div class="texto">
+      <span class="num">2</span>
+      <h2>Baixe o app no telemóvel</h2>
+      <p class="lead">Com o app no ecrã inicial, ele abre em ecrã inteiro, como qualquer outro app.</p>
+      <p>Toque em <b>📲 Baixar o app no telemóvel</b> na tela de entrada ou em <b>Dados</b>. No Android a instalação é direta; no iPhone o app mostra os passos.</p>
+      <div class="instalar">
+        <div class="so"><h3>📱 iPhone (Safari)</h3><ol><li>Abra o link no <b>Safari</b>.</li><li>Toque em <b>Partilhar</b> (quadrado com seta).</li><li><b>Adicionar ao ecrã principal</b> → <b>Adicionar</b>.</li></ol></div>
+        <div class="so"><h3>🤖 Android (Chrome)</h3><ol><li>Toque em <b>Baixar o app</b>.</li><li>Confirme em <b>Instalar</b>.</li><li>Sem o botão: menu <b>⋮</b> → <b>Instalar app</b>.</li></ol></div>
+      </div>
+    </div>
+    <div class="tel"><img src="manual/11-instalar.jpg" alt="Instruções para baixar o app no iPhone" loading="lazy"></div>
+  </section>
+
+  <section class="passo" id="resumo">
+    <div class="texto">
+      <span class="num">3</span>
+      <h2>Entenda o Resumo</h2>
+      <p class="lead">É o primeiro ecrã: mostra o mês atual de um só olhar.</p>
+      <ul class="dicas">
+        <li><b>Saldo real</b> — o que tem na conta agora. Toque em <b>Atualizar</b> para o acertar com o banco.</li>
+        <li><b>Previsto fim do mês</b> — o saldo real mais o que ainda falta pagar e receber.</li>
+        <li><b>A confirmar</b> — contas atrasadas e as dos próximos 7 dias.</li>
+        <li><b>Gráficos</b> — receitas × despesas dos últimos meses e para onde vai o dinheiro.</li>
+      </ul>
+    </div>
+    <div class="par">
+      <div class="tel"><img src="manual/03-resumo.jpg" alt="Ecrã Resumo com saldo real e contas a confirmar" loading="lazy"></div>
+      <div class="tel"><img src="manual/04-graficos.jpg" alt="Cartões do mês e gráficos" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="passo" id="lancar">
+    <div class="texto">
+      <span class="num">4</span>
+      <h2>Lance as suas contas</h2>
+      <p class="lead">Cada conta a pagar ou a receber é um lançamento.</p>
+      <ol class="passos">
+        <li>Abra o separador <b>Lançamentos</b> e escolha <b>Despesa</b> ou <b>Receita</b>.</li>
+        <li>Preencha data, descrição, categoria e valor.</li>
+        <li>Contas fixas (renda, internet, salário): marque <b>Repetir todos os meses</b>.</li>
+        <li><b>Já está pago</b> vem marcado para datas de hoje ou passadas: o valor sai logo do saldo.</li>
+        <li>Toque em <b>Adicionar</b>.</li>
+      </ol>
+    </div>
+    <div class="tel"><img src="manual/08-lancamento.jpg" alt="Formulário de novo lançamento" loading="lazy"></div>
+  </section>
+
+  <section class="passo" id="pagar">
+    <div class="texto">
+      <span class="num">5</span>
+      <h2>Confirme os pagamentos</h2>
+      <p class="lead">Um toque no círculo e o saldo real atualiza sozinho.</p>
+      <ol class="passos">
+        <li>Toque no <b>○</b> ao lado do valor.</li>
+        <li>Confira o valor pago e a data. Se a conta veio diferente, corrija aqui.</li>
+        <li>Toque em <b>Pago ✓</b>.</li>
+      </ol>
+      <p class="nota">O <b>conselheiro</b> (o logo no canto inferior direito) avisa das contas que vencem e diz se o mês fecha no positivo.</p>
+    </div>
+    <div class="par">
+      <div class="tel"><img src="manual/05-confirmar.jpg" alt="Janela para confirmar um pagamento" loading="lazy"></div>
+      <div class="tel"><img src="manual/07-conselheiro.jpg" alt="Conselheiro com os alertas do dia" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="passo" id="metas">
+    <div class="texto">
+      <span class="num">6</span>
+      <h2>Crie metas e acompanhe as dívidas</h2>
+      <p class="lead">Cada meta tem uma barra de progresso.</p>
+      <ul class="dicas">
+        <li><b>Poupança</b> — reserva de emergência, viagem: valor alvo e prazo.</li>
+        <li><b>Dívida ou empréstimo</b> — saldo, parcela e juros: o app calcula quando acaba.</li>
+        <li><b>Ligar aos lançamentos</b> — cada parcela paga conta para a meta, sozinha.</li>
+      </ul>
+    </div>
+    <div class="tel"><img src="manual/09-metas.jpg" alt="Ecrã de metas com barras de progresso" loading="lazy"></div>
+  </section>
+
+  <section class="passo" id="privacidade">
+    <div class="texto">
+      <span class="num">7</span>
+      <h2>Privacidade e cópias de segurança</h2>
+      <p class="lead">Os seus dados ficam só no seu aparelho.</p>
+      <ul class="dicas">
+        <li><b>👁 Ocultar valores</b> — o olho na faixa roxa borra todos os números.</li>
+        <li><b>🔒 Sair</b> — bloqueia o app na hora.</li>
+        <li><b>Dados → Exportar</b> — faça uma cópia pelo menos uma vez por mês e guarde no e-mail ou na nuvem.</li>
+        <li><b>Dados → Importar</b> — recupera a cópia num telemóvel novo.</li>
+        <li><b>Dados → Aparência</b> — tema claro ou escuro, nome e moeda.</li>
+      </ul>
+    </div>
+    <div class="par">
+      <div class="tel"><img src="manual/06-privado.jpg" alt="Valores borrados no modo privado" loading="lazy"></div>
+      <div class="tel"><img src="manual/10-dados.jpg" alt="Ecrã Dados com aparência e cópias" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2>Dúvidas frequentes</h2>
+    <details><summary>Esqueci a senha. E agora?</summary><p>A senha não pode ser recuperada. Contacte quem lhe vendeu o app; com uma cópia exportada, os dados voltam num navegador limpo.</p></details>
+    <details><summary>O token diz "inválido ou desativado".</summary><p>Confira as 12 letras e números (o token não usa I, L, O nem U). Se continuar, contacte quem lhe vendeu o app.</p></details>
+    <details><summary>Troquei de telemóvel. Perco tudo?</summary><p>Não, se tiver uma cópia: no aparelho novo, ative com o mesmo token e use Dados → Importar.</p></details>
+    <details><summary>Uso no telemóvel e no computador?</summary><p>Sim, ative nos dois. Os dados não sincronizam sozinhos: exporte num e importe no outro.</p></details>
+    <details><summary>Funciona sem internet?</summary><p>Sim, depois da ativação. Só a primeira ativação precisa de internet.</p></details>
+  </section>
+</main>
+<footer>Zazzou's Finance · as imagens usam dados de exemplo.</footer>
+</body>
+</html>
