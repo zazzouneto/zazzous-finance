@@ -417,3 +417,19 @@ details.plano tr.pago td { opacity: .5; }
 .link-manual { text-align: center; font-size: 14px; color: var(--brand); text-decoration: none; }
 .passos-ios { display: grid; gap: 10px; margin: 0; padding-left: 20px; }
 .passos-ios b { color: var(--brand); }
+
+/* Mercado: criptomoedas */
+.cripto-lista { display: grid; gap: 10px; }
+.cripto { display: grid; grid-template-columns: 40px minmax(0, 1fr) 96px auto; gap: 12px; align-items: center; padding: 12px 4px; border-bottom: 1px solid var(--border); }
+.cripto:last-child { border-bottom: 0; }
+.cripto img { width: 36px; height: 36px; border-radius: 50%; background: var(--surface-2); }
+.cripto .nome { font-weight: 600; }
+.cripto .nome small { display: block; color: var(--muted); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.cripto .precos { text-align: right; font-variant-numeric: tabular-nums; }
+.cripto .precos b { display: block; font-size: 16px; }
+.cripto .precos small { color: var(--muted); font-size: 12px; }
+.cripto .var { display: inline-block; margin-top: 2px; font-size: 12px; font-weight: 600; }
+.cripto svg { width: 96px; height: 34px; }
+.cripto-vazio { padding: 24px 0; text-align: center; color: var(--muted); }
+.mercado-aviso { margin-top: 8px; }
+@media (max-width: 480px) { .cripto { grid-template-columns: 34px minmax(0, 1fr) 64px auto; gap: 8px; } .cripto svg { width: 64px; } .cripto .precos b { font-size: 15px; } }

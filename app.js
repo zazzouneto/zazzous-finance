@@ -1362,7 +1362,7 @@ function mostrarView(v) {
   viewAtual = v;
   document.querySelectorAll(".view").forEach(s => (s.hidden = s.id !== `view-${v}`));
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("active", b.dataset.view === v));
-  $("monthbar").hidden = v === "metas" || v === "dados";
+  $("monthbar").hidden = v === "metas" || v === "dados" || v === "mercado";
   render();
   window.scrollTo({ top: 0 });
 }
@@ -1374,6 +1374,72 @@ function render() {
   if (viewAtual === "lancamentos") renderLancamentos();
   if (viewAtual === "metas") renderMetas();
   if (viewAtual === "dados") renderDados();
+  if (viewAtual === "mercado") renderMercado();
+}
+
+/* ---------- Mercado: as 6 maiores criptomoedas (CoinGecko, API pública) ---------- */
+// Preço na moeda escolhida pela pessoa e em dólar. Stablecoins ficam de fora (valem sempre ~1 dólar).
+const CG = "https://api.coingecko.com/api/v3";
+const STABLES = new Set(["tether", "usd-coin", "dai", "first-digital-usd", "ethena-usde", "usds", "true-usd", "paypal-usd", "binance-usd", "usd1-wlfi", "frax", "pax-dollar"]);
+const CRIPTO_KEY = "zf_cripto_cache";
+let criptoCarregando = false;
+function lerCacheCripto() { try { return JSON.parse(LS.get(CRIPTO_KEY) || "null"); } catch (e) { return null; } }
+async function buscarCripto() {
+  const moeda = MOEDA.toLowerCase();
+  const r = await fetch(`${CG}/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1&sparkline=true&price_change_percentage=24h`);
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const lista = (await r.json()).filter(c => !STABLES.has(c.id) && !/usd/i.test(c.symbol)).slice(0, 6);
+  let local = {};
+  if (moeda !== "usd") {
+    const r2 = await fetch(`${CG}/simple/price?ids=${lista.map(c => c.id).join(",")}&vs_currencies=${moeda}`);
+    if (r2.ok) local = await r2.json();
+  }
+  const itens = lista.map(c => ({
+    id: c.id, nome: c.name, simbolo: c.symbol, img: c.image,
+    usd: c.current_price, local: moeda === "usd" ? c.current_price : (local[c.id] && local[c.id][moeda]),
+    var24: c.price_change_percentage_24h, spark: (c.sparkline_in_7d && c.sparkline_in_7d.price || []).filter((_, i, a) => i % 4 === 0 || i === a.length - 1),
+  }));
+  const dados = { moeda: MOEDA, em: new Date().toISOString(), itens };
+  LS.set(CRIPTO_KEY, JSON.stringify(dados));
+  return dados;
+}
+function sparkSVG(v, sobe) {
+  if (!v || v.length < 2) return "";
+  const mn = Math.min(...v), mx = Math.max(...v), rg = (mx - mn) || 1, W = 96, H = 34;
+  const d = v.map((p, i) => `${i ? "L" : "M"}${(i / (v.length - 1) * W).toFixed(1)},${(H - 3 - (p - mn) / rg * (H - 6)).toFixed(1)}`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Últimos 7 dias"><path d="${d}" fill="none" stroke="${sobe ? "var(--pos)" : "var(--neg)"}" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
+}
+const fmtUSD = (v) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: v < 10 ? 4 : 2 }).format(v || 0);
+function fmtLocal(v) { return new Intl.NumberFormat(MOEDAS[MOEDA][0], { style: "currency", currency: MOEDA, maximumFractionDigits: v < 10 ? 4 : 2 }).format(v || 0); }
+function desenharCripto(dados, erro) {
+  const el = $("cripto-lista");
+  if (!dados || !dados.itens || !dados.itens.length) {
+    el.innerHTML = `<p class="cripto-vazio">${erro ? "Não foi possível obter as cotações. Verifique a internet e toque em Atualizar." : "A carregar cotações…"}</p>`;
+    return;
+  }
+  const mesmaMoeda = dados.moeda === MOEDA;
+  el.innerHTML = dados.itens.map(c => {
+    const sobe = (c.var24 || 0) >= 0;
+    const principal = MOEDA === "USD" ? fmtUSD(c.usd) : (mesmaMoeda && c.local != null ? fmtLocal(c.local) : "—");
+    return `<div class="cripto">
+      <img src="${esc(c.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">
+      <div class="nome">${esc(c.nome)}<small>${esc(c.simbolo)}</small></div>
+      ${sparkSVG(c.spark, sobe)}
+      <div class="precos"><b>${principal}</b>${MOEDA === "USD" ? "" : `<small>${fmtUSD(c.usd)}</small><br>`}<span class="var ${sobe ? "pos" : "neg"}">${sobe ? "▲" : "▼"} ${Math.abs(c.var24 || 0).toFixed(2).replace(".", ",")}%</span></div>
+    </div>`;
+  }).join("");
+  const quando = new Date(dados.em);
+  $("mercado-info").textContent = `As 6 maiores por valor de mercado (sem stablecoins) · atualizado ${quando.toLocaleDateString("pt-PT")} às ${quando.toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" })}${erro ? " · sem ligação, a mostrar a última leitura" : ""}.`;
+}
+async function renderMercado(forcar = false) {
+  const cache = lerCacheCripto();
+  const fresco = cache && cache.moeda === MOEDA && (Date.now() - new Date(cache.em).getTime() < 5 * 60 * 1000);
+  desenharCripto(cache);
+  if ((fresco && !forcar) || criptoCarregando) return;
+  criptoCarregando = true; $("btn-mercado").disabled = true; $("btn-mercado").textContent = "A atualizar…";
+  try { desenharCripto(await buscarCripto()); }
+  catch (e) { desenharCripto(cache, true); }
+  finally { criptoCarregando = false; $("btn-mercado").disabled = false; $("btn-mercado").textContent = "Atualizar"; }
 }
 
 /* ---------- Login ---------- */
@@ -1436,7 +1502,7 @@ $("btn-logout").addEventListener("click", () => bloquear());
 /* ---------- Ocultar valores (borrar) ---------- */
 // Marca cada valor em € ou R$ do ecrã com <span class="money">; com o modo privado ligado ficam borrados.
 const RE_VALOR = /(?:[+\-−]\s?)?(?:(?:R\$|US\$|\$|£|€)\s?\d[\d.,\u00a0\u202f]*\d|\d[\d.,\u00a0\u202f]*\d?\s?(?:€|£|US\$|R\$|\$))/g;
-const SALTAR = ".vz,script,style,svg,input,textarea,select,option,.euro-card,#fx-pill,#modal,#login-section";
+const SALTAR = ".vz,.mercado,script,style,svg,input,textarea,select,option,.euro-card,#fx-pill,#modal,#login-section";
 function marcarValores(raiz) {
   const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, { acceptNode: (n) => {
     if (!n.nodeValue || !/\d/.test(n.nodeValue) || !/[€$£]/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
@@ -1536,6 +1602,7 @@ $("fx-pill").addEventListener("click", () => mostrarView("dados"));
 function aplicarTema(t) { document.documentElement.dataset.tema = t; LS.set("fin_tema", t); document.querySelectorAll("#tema-opcoes button").forEach(b => b.classList.toggle("on", b.dataset.tema === t)); try { render(); } catch (e) {} }
 $("pref-nome").addEventListener("change", () => { state.config.nome = $("pref-nome").value.trim(); salvar(); render(); });
 $("pref-moeda").addEventListener("change", () => { state.config.moeda = $("pref-moeda").value; definirMoeda(state.config.moeda); salvar(); render(); toast("Moeda alterada. Os valores não são convertidos, só o símbolo."); });
+$("btn-mercado").addEventListener("click", () => renderMercado(true));
 $("tema-opcoes").addEventListener("click", (e) => { const b = e.target.closest("button[data-tema]"); if (b) aplicarTema(b.dataset.tema); });
 document.querySelectorAll("#tema-opcoes button").forEach(b => b.classList.toggle("on", b.dataset.tema === (document.documentElement.dataset.tema || "roxo")));
 $("euro-periodos").addEventListener("click", (e) => { const b = e.target.closest("button[data-p]"); if (!b) return; euroPeriodo = Number(b.dataset.p); LS.set("fin_euro_periodo", String(euroPeriodo)); renderEuro(); });

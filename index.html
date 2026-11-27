@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0b0f0d">
-  <link rel="stylesheet" href="styles.css?v=30">
+  <link rel="stylesheet" href="styles.css?v=31">
   <script>try{document.documentElement.dataset.tema=localStorage.getItem("fin_tema")||"roxo"}catch(e){document.documentElement.dataset.tema="roxo"}</script>
 </head>
 <body>
@@ -52,6 +52,7 @@
         <button data-view="dashboard" class="active">Resumo</button>
         <button data-view="lancamentos">Lançamentos</button>
         <button data-view="metas">Metas</button>
+        <button data-view="mercado">Cripto</button>
         <button data-view="dados">Dados</button>
       </nav>
       <span id="nuvem-pill" class="nuvem-pill" hidden></span>
@@ -225,6 +226,15 @@
     </section>
 
     <!-- DADOS -->
+    <section class="view mercado" id="view-mercado" hidden>
+      <div class="card">
+        <div class="card-head"><h3>Principais criptomoedas</h3><button class="btn btn-sm" id="btn-mercado" type="button">Atualizar</button></div>
+        <p class="muted small" id="mercado-info">As 6 maiores por valor de mercado (sem stablecoins), com a variação das últimas 24 horas.</p>
+        <div class="cripto-lista" id="cripto-lista"></div>
+        <p class="muted small mercado-aviso">Dados: <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>. Cotações informativas, podem ter alguns minutos de atraso. Não é recomendação de investimento.</p>
+      </div>
+    </section>
+
     <section class="view" id="view-dados" hidden>
       <div class="card">
         <div class="card-head"><h3>Aparência</h3></div>
@@ -320,6 +330,6 @@
     </form>
   </div>
   <div id="toast" class="toast" hidden></div>
-  <script src="app.js?v=30"></script>
+  <script src="app.js?v=31"></script>
 </body>
 </html>
