@@ -1059,7 +1059,7 @@ function renderRumo() {
   if (min < 0) g += `<line x1="${pl}" x2="${W - pr}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--muted)"/>`;
   serie.forEach((x, i) => { if (x.ym.endsWith("-01")) { const y = Number(x.ym.slice(0, 4)); g += `<line x1="${X(i)}" x2="${X(i)}" y1="${pt}" y2="${H - pb}" stroke="var(--border)"/>${y % 2 === 0 ? `<text x="${X(i) + 3}" y="${H - 8}">${y}</text>` : ""}`; } });
   const iMeta = meses.indexOf(META_LIVRE);
-  if (iMeta >= 0) g += `<line x1="${X(iMeta)}" x2="${X(iMeta)}" y1="${pt}" y2="${H - pb}" stroke="var(--warn)" stroke-dasharray="5 4" stroke-width="1.5"/><text x="${X(iMeta) - 4}" y="${pt + 10}" text-anchor="end" style="fill:var(--warn);font-weight:600">meta 2032</text>`;
+  if (iMeta >= 0) g += `<line x1="${X(iMeta)}" x2="${X(iMeta)}" y1="${pt}" y2="${H - pb}" stroke="var(--warn)" stroke-dasharray="5 4" stroke-width="1.5"/><text x="${X(iMeta) - 4}" y="${pt + 10}" text-anchor="end" style="fill:var(--warn);font-weight:600">meta ${META_LIVRE.slice(0, 4)}</text>`;
   divs.filter(d => !d.aberto && d.fim >= inicio).forEach(d => { const i = meses.indexOf(d.fim); if (i >= 0) g += `<circle cx="${X(i)}" cy="${Y(serie[i].divida)}" r="3.5" fill="var(--neg)"><title>${esc(d.nome)} termina em ${nomeMes(d.fim)}</title></circle>`; });
   g += `<path d="${path("divida")}" fill="none" stroke="var(--neg)" stroke-width="2.2"/><path d="${path("reserva")}" fill="none" stroke="var(--pos)" stroke-width="2.2"/><path d="${path("saldo")}" fill="none" stroke="var(--c2)" stroke-width="1.6" stroke-dasharray="4 3"/>`;
   const ult = serie[serie.length - 1];
