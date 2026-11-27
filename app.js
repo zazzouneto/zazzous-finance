@@ -1002,7 +1002,7 @@ function renderMetas() {
 
 /* ---------- Rumo a 2032 ---------- */
 const HORIZONTE = "2045-12";   // fim do gráfico
-const META_LIVRE = "2032-12";  // objetivo: sem dívidas
+const META_LIVRE = (new Date().getFullYear() + 5) + "-12";  // objetivo: sem dívidas em 5 anos
 function emEUR(v, moeda) { return moeda === "BRL" ? paraEUR(v) : v; }
 function dividasRumo() {
   const hoje = hojeISO(), out = [];
@@ -1064,7 +1064,7 @@ function renderRumo() {
   g += `<path d="${path("divida")}" fill="none" stroke="var(--neg)" stroke-width="2.2"/><path d="${path("reserva")}" fill="none" stroke="var(--pos)" stroke-width="2.2"/><path d="${path("saldo")}" fill="none" stroke="var(--c2)" stroke-width="1.6" stroke-dasharray="4 3"/>`;
   const ult = serie[serie.length - 1];
   g += `<text x="${W - pr}" y="${Y(ult.reserva) - 6}" text-anchor="end" style="fill:var(--pos);font-weight:600">${fmt(ult.reserva)}</text>`;
-  $("rumo-chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Projeção até 2032">${g}</svg>`;
+  $("rumo-chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Projeção sem dívidas">${g}</svg>`;
   // lista
   $("rumo-dividas").innerHTML = divs.map(d => `<li class="${d.aberto || d.tarde ? "aberto" : d.fim < inicio ? "feito" : ""}">
       <strong>${esc(d.nome)}</strong><span class="fim">${d.aberto ? "sem data de fim" : nomeMes(d.fim)}</span>
@@ -1073,7 +1073,7 @@ function renderRumo() {
   const st = $("rumo-status");
   if (abertos.length) { st.className = "cons-score atencao"; st.textContent = `${abertos.length} sem data de fim`; }
   else if (livre <= META_LIVRE) { st.className = "cons-score bom"; st.textContent = `Sem dívidas em ${nomeMes(livre)}`; }
-  else { st.className = "cons-score atencao"; st.textContent = `Sem dívidas em ${nomeMes(livre)} (meta: 2032)`; }
+  else { st.className = "cons-score atencao"; st.textContent = `Sem dívidas em ${nomeMes(livre)} (meta: ${META_LIVRE.slice(0, 4)})`; }
 }
 
 /* ---------- Cumprimento dos planos ---------- */
