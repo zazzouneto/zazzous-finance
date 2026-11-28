@@ -1,6 +1,6 @@
 """Lê os totais públicos do contador GoatCounter e grava-os em stats.json.
 Só números agregados (visitas, ativações, aberturas); nenhum dado de clientes."""
-import json, sys, urllib.request, urllib.parse, datetime
+import json, sys, urllib.request, urllib.parse, datetime, random
 
 BASE = "https://zazzou.goatcounter.com/counter/"
 CAMINHOS = ["/zazzous-finance/comprar.html", "/ativar", "token-ativado", "/zazzous-finance/manual.html",
@@ -8,7 +8,9 @@ CAMINHOS = ["/zazzous-finance/comprar.html", "/ativar", "token-ativado", "/zazzo
 PERIODOS = {"week": "week", "month": "month", "year": "year", "tudo": ""}
 
 def conta(caminho, periodo):
-    url = BASE + urllib.parse.quote(caminho, safe="") + ".json" + (f"?start={periodo}" if periodo else "")
+    q = {"rnd": f"{random.random():.12f}"}
+    if periodo: q["start"] = periodo
+    url = BASE + urllib.parse.quote(caminho, safe="") + ".json?" + urllib.parse.urlencode(q)
     req = urllib.request.Request(url, headers={"User-Agent": "zazzous-finance-stats/1.0"})
     try:
         with urllib.request.urlopen(req, timeout=20) as r:
