@@ -1466,7 +1466,7 @@ function renderCartoes() {
   $("g-filtro-fatura").value = faturaFiltro.ym;
   const f = fats.get(faturaFiltro.ym), itens = f ? [...f.itens].sort((a, b) => b.g.data.localeCompare(a.g.data)) : [];
   corpo.innerHTML = itens.length ? itens.map(it => `<tr>
-      <td>${it.g.data.split("-").reverse().join("/")}</td><td>${esc(it.g.descricao)}</td><td>${esc(it.g.categoria)}</td>
+      <td>${it.g.data.slice(8, 10)}/${it.g.data.slice(5, 7)}</td><td>${esc(it.g.descricao)}</td><td>${esc(it.g.categoria)}</td>
       <td>${it.n > 1 ? `${it.k}/${it.n}` : "à vista"}</td><td class="num neg">−${fmt(it.valor)}</td>
       <td class="num"><button class="icon-btn" data-gasto-editar="${esc(it.g.id)}" aria-label="Editar">✏️</button><button class="icon-btn" data-gasto-remover="${esc(it.g.id)}" aria-label="Remover">🗑️</button></td></tr>`).join("")
     : `<tr><td colspan="6" class="muted">Nenhum gasto nesta fatura.</td></tr>`;

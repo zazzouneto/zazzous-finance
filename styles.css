@@ -455,4 +455,4 @@ details.plano tr.pago td { opacity: .5; }
 .cores-cc input:checked + span { border-color: var(--text); }
 .tag-fatura { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--brand); font-weight: 600; margin-left: 6px; }
 
-@media (max-width: 560px) { #view-cartoes table th:nth-child(3), #view-cartoes table td:nth-child(3) { display: none; } #view-cartoes tfoot td:first-child { white-space: normal; } }
+@media (max-width: 560px) { #view-cartoes table th:nth-child(3), #view-cartoes table td:nth-child(3) { display: none; } #view-cartoes table { font-size: 13px; } #view-cartoes th, #view-cartoes td { padding: 8px 5px; } #view-cartoes td.num { white-space: nowrap; } #view-cartoes .icon-btn { padding: 2px; } }

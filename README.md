@@ -6,6 +6,7 @@ Controle financeiro pessoal simples, que funciona no navegador do telemóvel e d
 - **Saldo real** sempre à vista e **previsto para o fim do mês**.
 - **Contas a pagar e a receber**: marque como pago com um toque; o saldo atualiza sozinho.
 - **Lançamentos recorrentes** (salário, renda, internet…) e organização por categoria.
+- **Cartões de crédito**: dia de fecho e de vencimento, compras parceladas e cada fatura no orçamento do mês em que vence.
 - **Metas** com barra de progresso, incluindo **financiamentos** com tabela de amortização e antecipações.
 - **Conselheiro** com alertas do dia e dicas de poupança.
 - **Gráficos** de receitas × despesas e despesas por categoria.
