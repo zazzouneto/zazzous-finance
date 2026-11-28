@@ -240,6 +240,7 @@
   (function () { try { if (location.hostname !== "zazzouneto.github.io") return;
     var q = new URLSearchParams({ p: location.pathname, t: document.title, s: String(screen.width || ""), rnd: Math.random().toString(36).slice(2) });
     if (document.referrer) q.set("r", document.referrer);
+    if (location.search) q.set("q", location.search);
     new Image().src = "https://zazzou.goatcounter.com/count?" + q.toString(); } catch (e) {} })();
 </script>
 </body>
