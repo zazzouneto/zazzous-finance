@@ -1746,7 +1746,45 @@ async function renderMercado(forcar = false) {
 
 /* ---------- Login ---------- */
 
-function mostrarApp() { $("login-section").hidden = true; $("app-section").hidden = false; $("cons-fab").hidden = false; limparForm(); irParaInicio(); }
+function mostrarApp() { $("login-section").hidden = true; $("app-section").hidden = false; $("cons-fab").hidden = false; limparForm(); irParaInicio();
+  if (acaoPendente === "gasto") { acaoPendente = null; setTimeout(gastoRapido, 80); } }
+/* ---------- Gasto rápido (atalho "Lançar gasto" no ícone do app: index.html?acao=gasto) ---------- */
+let acaoPendente = new URLSearchParams(location.search).get("acao");
+if (acaoPendente) try { history.replaceState(null, "", location.pathname); } catch (e) {}
+function gastoRapido() {
+  const hoje = hojeISO(), cats = [...new Set(state.transacoes.filter(t => t.tipo === "despesa" && t.origem !== "fatura").map(t => t.categoria).concat(state.gastosCartao.map(g => g.categoria)))].slice(0, 40);
+  const opts = `<option value="">Conta / dinheiro</option>` + state.cartoes.map(c => `<option value="${esc(c.id)}">${esc(c.nome)}${ehBeneficio(c) ? ` (${esc(c.subtipo || "benefício")}) · saldo ${fmt(saldoBeneficio(c))}` : " (crédito)"}</option>`).join("");
+  abrirModal({ titulo: "Lançar gasto", sub: "Fica registado com a data de hoje.", ok: "Lançar",
+    campos: `<label>Valor<input type="number" id="gr-valor" inputmode="decimal" step="0.01" min="0.01" placeholder="0,00" required style="font-size:28px;font-weight:700"></label>
+      <label>Descrição<input type="text" id="gr-desc" placeholder="Ex.: Almoço" required></label>
+      <label>Pago com<select id="gr-onde">${opts}</select></label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Categoria<input type="text" id="gr-cat" list="gr-cats" placeholder="Ex.: Restaurantes"><datalist id="gr-cats">${cats.map(c => `<option value="${esc(c)}">`).join("")}</datalist></label>
+      <label id="gr-parc-wrap" hidden>Parcelas<select id="gr-parc">${Array.from({ length: 24 }, (_, i) => `<option value="${i + 1}">${i ? i + 1 + "x" : "À vista"}</option>`).join("")}</select></label></div>
+      <p class="muted small" id="gr-info" style="margin:0"></p>`,
+    onOk: () => {
+      const valor = Math.round(Number($("gr-valor").value) * 100) / 100, desc = $("gr-desc").value.trim(), cat = $("gr-cat").value.trim() || "Outros", onde = $("gr-onde").value;
+      if (!(valor > 0) || !desc) { toast("Escreva o valor e a descrição."); return false; }
+      const c = state.cartoes.find(x => x.id === onde);
+      if (c) {
+        state.gastosCartao.push({ id: uid(), cartaoId: c.id, data: hoje, descricao: desc, categoria: cat, valor, parcelas: ehBeneficio(c) ? 1 : (Number($("gr-parc").value) || 1), criadoEm: new Date().toISOString() });
+        sincronizarFaturas();
+        toast(ehBeneficio(c) ? `Lançado no ${c.nome}. Saldo: ${fmt(saldoBeneficio(c))}.` : `Lançado no ${c.nome}: fatura de ${nomeMes(faturaDaCompra(c, hoje))}.`);
+      } else {
+        const t = normalizarTransacao({ id: uid(), data: hoje, descricao: desc, categoria: cat, tipo: "despesa", valor, pago: true, pagoEm: hoje });
+        if (temSaldoReal()) state.config.saldoReal.valor = Math.round((state.config.saldoReal.valor - valor) * 100) / 100;
+        state.transacoes.push(t); toast("Gasto lançado — saldo real atualizado.");
+      }
+      LS.set("zf_gr_onde", onde); salvar(); render();
+    } });
+  const atualiza = () => {
+    const c = state.cartoes.find(x => x.id === $("gr-onde").value), v = Number($("gr-valor").value) || 0;
+    $("gr-parc-wrap").hidden = !c || ehBeneficio(c);
+    $("gr-info").textContent = !c ? "Sai do saldo real da conta." : ehBeneficio(c) ? `Desconta do saldo do cartão${v ? `: fica ${fmt(saldoBeneficio(c) - v)}` : ""}. Não entra no orçamento.` : `Entra na fatura de ${nomeMes(faturaDaCompra(c, hoje))}.`;
+  };
+  const ult = LS.get("zf_gr_onde"); if (ult && state.cartoes.some(c => c.id === ult)) $("gr-onde").value = ult;
+  ["gr-onde", "gr-valor", "gr-parc"].forEach(id => $(id).addEventListener("input", atualiza)); $("gr-onde").addEventListener("change", atualiza);
+  atualiza(); setTimeout(() => $("gr-valor").focus(), 60);
+}
 function irParaInicio() { viewAtual = "dashboard"; mesAtual = mesDe(hojeISO()); mostrarView("dashboard"); window.scrollTo({ top: 0 }); }
 function mostrarLogin() { $("token-section").hidden = true; $("login-section").hidden = false; $("app-section").hidden = true; $("cons-fab").hidden = true; }
 
@@ -1800,6 +1838,7 @@ $("login-form").addEventListener("submit", async (e) => {
   mostrarApp();
 });
 $("btn-logout").addEventListener("click", () => bloquear());
+$("btn-gasto-rapido").addEventListener("click", gastoRapido);
 
 /* ---------- Ocultar valores (borrar) ---------- */
 // Marca cada valor em € ou R$ do ecrã com <span class="money">; com o modo privado ligado ficam borrados.
