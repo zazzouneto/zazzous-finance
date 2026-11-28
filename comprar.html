@@ -93,6 +93,26 @@
     .oferta{grid-template-columns:1fr;padding:32px}
     .galeria .tel{width:44%;min-width:150px}
   }
+  section.wrap{padding-top:72px;padding-bottom:72px}
+  .preco b{white-space:nowrap;flex:none}
+  .topo .btn{white-space:nowrap}
+  .btn-wa{background:#1fa855;color:#fff}
+  .btn-wa svg{width:22px;height:22px;flex:none}
+  .wa-flutuante{position:fixed;right:18px;bottom:18px;z-index:50;width:58px;height:58px;border-radius:50%;background:#1fa855;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(0,0,0,.25);text-decoration:none}
+  .wa-flutuante svg{width:30px;height:30px}
+  .so-wa[hidden]{display:none!important}
+  .oferta .acoes{display:flex;flex-direction:column;align-items:center;gap:12px}
+  @media(max-width:600px){
+    section.wrap{padding-top:48px;padding-bottom:48px}
+    .topo .btn{padding:8px 14px!important;font-size:14px!important}
+    .marca{font-size:17px}
+    .preco{flex-wrap:wrap;row-gap:2px}
+    .preco b{font-size:46px}
+    .ctas{flex-direction:column;align-items:stretch}
+    .ctas .btn{width:100%}
+    .oferta{padding:28px 22px}
+    .oferta .acoes .btn{width:100%}
+  }
 </style>
 </head>
 <body>
@@ -109,6 +129,7 @@
         <div class="preco"><b>10 €</b><span>pagamento único · sem mensalidade</span></div>
         <div class="ctas">
           <a class="btn btn-w comprar" href="#comprar">Quero o meu acesso</a>
+          <a class="btn btn-wa so-wa whatsapp" href="#" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.6z"/><path d="M9 8.6c.2-.4.5-.5.8-.5h.4c.2 0 .4.1.5.4l.6 1.4c.1.2 0 .5-.1.6l-.5.6c.6 1.1 1.5 2 2.7 2.6l.6-.5c.2-.1.4-.2.6-.1l1.4.6c.3.1.4.3.4.5v.4c0 .3-.2.6-.5.8-.6.4-1.5.5-2.5.1-2.2-.8-4-2.6-4.8-4.8-.3-1-.3-1.9.4-2.5z"/></svg>Falar no WhatsApp</a>
           <a class="btn btn-o" href="manual.html">Ver como funciona</a>
         </div>
         <p class="mini">Funciona em iPhone, Android e computador. Os seus dados ficam só no seu aparelho.</p>
@@ -184,9 +205,10 @@
           <li>Atualizações incluídas</li>
         </ul>
       </div>
-      <div style="text-align:center">
-        <div class="preco" style="justify-content:center"><b>10 €</b></div>
+      <div class="acoes" style="text-align:center">
+        <div class="preco" style="justify-content:center;margin-bottom:6px"><b>10 €</b></div>
         <a class="btn btn-w comprar" id="btn-comprar" href="#comprar">Quero o meu acesso</a>
+        <a class="btn btn-wa so-wa whatsapp" href="#" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.6z"/><path d="M9 8.6c.2-.4.5-.5.8-.5h.4c.2 0 .4.1.5.4l.6 1.4c.1.2 0 .5-.1.6l-.5.6c.6 1.1 1.5 2 2.7 2.6l.6-.5c.2-.1.4-.2.6-.1l1.4.6c.3.1.4.3.4.5v.4c0 .3-.2.6-.5.8-.6.4-1.5.5-2.5.1-2.2-.8-4-2.6-4.8-4.8-.3-1-.3-1.9.4-2.5z"/></svg>Falar no WhatsApp</a>
         <p class="mini" style="margin-top:12px">Pagamento único · token enviado após o pagamento</p>
       </div>
     </div>
@@ -201,12 +223,17 @@
     <details><summary>Isto é aconselhamento financeiro?</summary><p>Não. O app organiza as suas contas e dá dicas gerais; as decisões são suas.</p></details>
   </section>
 </main>
+<a class="wa-flutuante so-wa whatsapp" href="#" hidden aria-label="Falar no WhatsApp" title="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.6z"/><path d="M9 8.6c.2-.4.5-.5.8-.5h.4c.2 0 .4.1.5.4l.6 1.4c.1.2 0 .5-.1.6l-.5.6c.6 1.1 1.5 2 2.7 2.6l.6-.5c.2-.1.4-.2.6-.1l1.4.6c.3.1.4.3.4.5v.4c0 .3-.2.6-.5.8-.6.4-1.5.5-2.5.1-2.2-.8-4-2.6-4.8-4.8-.3-1-.3-1.9.4-2.5z"/></svg></a>
 <footer>Zazzou's Finance · <a href="manual.html">Manual</a> · <a href="index.html">Abrir o app</a></footer>
 <script>
   // Contacto para compra: troque pelo seu número de WhatsApp (só dígitos, com indicativo, ex.: 351912345678).
   const WHATSAPP = "";
   const msg = encodeURIComponent("Olá! Quero comprar o Zazzou's Finance (10 €).");
-  if (WHATSAPP) document.querySelectorAll(".comprar").forEach(a => { a.href = "https://wa.me/" + WHATSAPP + "?text=" + msg; a.target = "_blank"; a.rel = "noopener"; });
+  const msgDuvida = encodeURIComponent("Olá! Tenho uma dúvida sobre o Zazzou's Finance.");
+  if (WHATSAPP) {
+    document.querySelectorAll(".comprar").forEach(a => { a.href = "https://wa.me/" + WHATSAPP + "?text=" + msg; a.target = "_blank"; a.rel = "noopener"; });
+    document.querySelectorAll(".whatsapp").forEach(a => { a.href = "https://wa.me/" + WHATSAPP + "?text=" + msgDuvida; a.target = "_blank"; a.rel = "noopener"; a.hidden = false; });
+  }
 </script>
 <script>
   // Estatísticas anónimas (GoatCounter): só conta a visita, sem cookies.
