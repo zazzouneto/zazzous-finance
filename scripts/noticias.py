@@ -7,7 +7,8 @@ import xml.etree.ElementTree as ET
 FONTES = {
     "pt": {"nome": "Portugal", "feeds": [("Jornal de Negócios", "https://www.jornaldenegocios.pt/rss")]},
     "br": {"nome": "Brasil", "feeds": [("InfoMoney", "https://www.infomoney.com.br/economia/feed/"),
-                                       ("InfoMoney", "https://www.infomoney.com.br/mercados/feed/")]},
+                                       ("InfoMoney", "https://www.infomoney.com.br/mercados/feed/"),
+                                       ("InfoMoney", "https://www.infomoney.com.br/feed/")]},
 }
 MAX = 8
 UA = "Mozilla/5.0 (ZazzousFinance noticias; +https://zazzouneto.github.io/zazzous-finance/)"
@@ -37,7 +38,9 @@ def main(saida="noticias.json"):
     for chave, cfg in FONTES.items():
         lista, vistos = [], set()
         for fonte, url in cfg["feeds"]:
-            try: lista += itens(ler(url), fonte)
+            try:
+                bruto = ler(url); achados = itens(bruto, fonte); lista += achados
+                print(f"{url}: {len(achados)} itens ({len(bruto)} bytes, início: {bruto[:80]!r})")
             except Exception as e: print(f"aviso: {url}: {e}", file=sys.stderr)
         lista.sort(key=lambda x: x["d"], reverse=True)
         uniq = [x for x in lista if not (x["l"] in vistos or vistos.add(x["l"]))][:MAX]
