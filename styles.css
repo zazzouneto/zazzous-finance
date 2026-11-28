@@ -283,16 +283,13 @@ tr.pago td { opacity: .6; }
   .saldobar { gap: 12px; padding: 8px 12px; flex-wrap: wrap; }
   .sb-nota { display: none; }
   .sb-valor { font-size: 19px; } .sb-valor.sb-sec { font-size: 15px; }
+  #btn-saldo-real { margin-left: auto; }
   .cons-fab { right: 12px; bottom: 12px; }
   .cons-avatar-btn .avatar { width: 50px; height: 50px; }
   .topbar { padding: 10px 0 8px; }
 }
 @media (max-width: 600px) {
-  .saldobar { flex-wrap: wrap; gap: 8px; row-gap: 6px; }
-  .saldobar .olho-btn { width: 32px; height: 32px; }
-  .sb-acoes { gap: 8px; }
-  .saldobar .olho-btn svg { width: 18px; height: 18px; }
-  #btn-saldo-real { padding: 6px 11px; font-size: 13px; flex: none; }
+  .saldobar { flex-wrap: nowrap; }
   .sb-label { font-size: 10px; }
   .cons-head { flex-wrap: nowrap; }
   .cons-score { order: 0; flex-basis: auto; }
@@ -390,7 +387,6 @@ details.plano tr.pago td { opacity: .5; }
 :root[data-tema="roxo"] .cons-avatar-btn { box-shadow: 0 8px 22px rgba(106,18,196,.35); }
 
 /* Ocultar valores */
-.sb-acoes { display: flex; align-items: center; gap: 10px; margin-left: auto; flex: none; }
 .olho-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: inherit; cursor: pointer; display: grid; place-items: center; flex: none; }
 .olho-btn svg { width: 20px; height: 20px; }
 :root[data-tema="roxo"] .saldobar .olho-btn { border-color: rgba(255,255,255,.45); color: #fff; }
