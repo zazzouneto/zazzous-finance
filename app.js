@@ -323,7 +323,7 @@ function posicionarModal() {
   card.style.marginTop = Math.max(8, Math.min(y, alturaDoc - h - 24)) + "px";
   try { card.scrollIntoView({ block: "nearest" }); } catch (e) {}
 }
-function fecharModal() { $("modal").hidden = true; abrirModal._ok = null; }
+function fecharModal() { $("modal").hidden = true; abrirModal._ok = null; $("modal-cancelar").hidden = false; }
 
 // confirm() não funciona dentro do claude.ai: pergunta num modal próprio.
 function perguntar(texto, ok = "Sim", nao = "Cancelar") {
@@ -706,15 +706,73 @@ function calcularInsights() {
     add(45, cAt > cAnt ? "medio" : "bom", "💱", `O euro está a ${fmtTaxa(cAt)} (antes ${fmtTaxa(cAnt)}). ${salBRL ? `O que recebe em reais rende <strong>${fmt(Math.abs(dif))} ${dif > 0 ? "a menos" : "a mais"}</strong> este mês.` : ""}`);
   }
 
-  // 9) Cópia de segurança
+  // 9) Análise de anomalias: gasto por categoria este mês vs. média dos 3 meses anteriores
+  analiseCategorias(mesH).slice(0, 2).forEach(a => {
+    if (a.tipo === "acima") add(a.pct >= 60 ? 82 : 66, a.pct >= 60 ? "alto" : "medio", "📊",
+      `Este mês já gastou <strong>${a.pct}% a mais em ${esc(a.cat)}</strong> do que a sua média dos últimos 3 meses (${fmt(a.atual)} contra ${fmt(a.media)}).`,
+      `<button class="btn btn-sm" data-goto-cat="${esc(a.cat)}">Ver</button>`);
+    else add(28, "bom", "👏", `Boa! Em <strong>${esc(a.cat)}</strong> está a gastar ${a.pct}% menos do que a média dos últimos 3 meses.`);
+  });
+
+  // 10) Comprometimento da renda: contas fixas + faturas de cartão vs. receita prevista
+  const cm = comprometimento(mesH), cmProx = comprometimento(somarMeses(mesH, 1));
+  if (cm && cm.pct > 70) add(88, "alto", "🧮", `<strong>${cm.pct}% da sua receita</strong> deste mês já está comprometida com contas fixas e cartões (${fmt(cm.fixo)} de ${fmt(cm.receita)}). O recomendado é ficar abaixo de 70%.`, `<button class="btn btn-sm" data-cons-renda>Detalhe</button>`);
+  else if (cmProx && cmProx.pct > 70) add(72, "medio", "🧮", `Em <strong>${nomeMes(cmProx.ym)}</strong>, contas fixas e cartões vão comprometer ${cmProx.pct}% da receita prevista. Evite novas compras parceladas.`, `<button class="btn btn-sm" data-cons-renda="${cmProx.ym}">Detalhe</button>`);
+  else if (cm && cm.pct <= 50) add(26, "bom", "🧮", `Só ${cm.pct}% da receita deste mês está presa a contas fixas e cartões. Há espaço para poupar.`);
+
+  // 11) Cópia de segurança
   const ub = state.config.ultimoBackup, dB = ub ? Math.floor((Date.parse(hoje) - Date.parse(ub)) / 864e5) : null;
-  if (dB === null || dB >= 14) add(dB === null ? 68 : 52, "medio", "💾", `${dB === null ? "Ainda não fez nenhuma cópia de segurança" : `Última cópia de segurança há ${dB} dias`}. Sem o Excel, este app é o seu único registo.`, `<button class="btn btn-sm" data-backup>Exportar</button>`);
+  if (dB === null || dB >= 14) add(dB === null ? 68 : 52, "medio", "💾", `${dB === null ? "Ainda não fez nenhuma cópia de segurança" : `Última cópia de segurança há ${dB} dias`}. Os dados ficam só neste aparelho: uma cópia protege-os se trocar de telemóvel.`, `<button class="btn btn-sm" data-backup>Exportar</button>`);
 
   ins.sort((a, b) => b.p - a.p);
   // nota de saúde
   const altos = ins.filter(i => i.tom === "alto").length, medios = ins.filter(i => i.tom === "medio").length;
   const score = altos ? ["critico", "Precisa de atenção"] : medios >= 2 ? ["atencao", "Apertado mas no plano"] : ["bom", "No caminho certo"];
   return { ins, score };
+}
+
+/* ---------- Análises do conselheiro ---------- */
+const CAT_IGNORAR = /^(cart[ãa]o de cr[ée]dito|investimento|transfer)/i;
+// Gasto por categoria num mês: despesas normais (sem as faturas) + compras no cartão pelo mês da compra (parcela mensal).
+function gastoPorCategoria(ym) {
+  const m = {};
+  state.transacoes.filter(t => t.tipo === "despesa" && t.origem !== "fatura" && mesDe(t.data) === ym && !CAT_IGNORAR.test(t.categoria))
+    .forEach(t => { m[t.categoria] = (m[t.categoria] || 0) + t.valor; });
+  (state.gastosCartao || []).forEach(g => {
+    const n = Math.max(1, Number(g.parcelas) || 1), k = (Number(ym.slice(0, 4)) - Number(g.data.slice(0, 4))) * 12 + Number(ym.slice(5, 7)) - Number(g.data.slice(5, 7));
+    if (k >= 0 && k < n && !CAT_IGNORAR.test(g.categoria)) m[g.categoria] = (m[g.categoria] || 0) + g.valor / n;
+  });
+  return m;
+}
+function analiseCategorias(ym) {
+  const atual = gastoPorCategoria(ym), ant = [1, 2, 3].map(i => gastoPorCategoria(somarMeses(ym, -i)));
+  const res = [];
+  for (const cat of new Set([...Object.keys(atual), ...ant.flatMap(o => Object.keys(o))])) {
+    const meses = ant.filter(o => o[cat] > 0); if (meses.length < 2) continue; // precisa de histórico
+    const media = ant.reduce((a, o) => a + (o[cat] || 0), 0) / 3, v = atual[cat] || 0;
+    if (media < 20) continue;
+    const pct = Math.round((v / media - 1) * 100);
+    if (pct >= 25 && v - media >= 15) res.push({ tipo: "acima", cat, pct, atual: v, media });
+    else if (pct <= -25 && ym < mesDe(hojeISO())) res.push({ tipo: "abaixo", cat, pct: -pct, atual: v, media });
+  }
+  return res.sort((a, b) => (b.tipo === "acima") - (a.tipo === "acima") || (b.atual - b.media) - (a.atual - a.media));
+}
+// Contas fixas (lançamentos que se repetem) + faturas de cartão do mês, contra a receita prevista do mês.
+function comprometimento(ym) {
+  const doM = state.transacoes.filter(t => mesDe(t.data) === ym);
+  const receita = soma(doM, "receita"); if (receita <= 0) return null;
+  const fixas = doM.filter(t => t.tipo === "despesa" && t.serieId && t.origem !== "fatura"), faturas = doM.filter(t => t.origem === "fatura");
+  const fixo = soma(fixas) + soma(faturas);
+  return { ym, receita, fixo, fixas: soma(fixas), faturas: soma(faturas), pct: Math.round(fixo / receita * 100), itens: [...fixas, ...faturas].sort((a, b) => b.valor - a.valor) };
+}
+function detalheRenda(ym) {
+  const c = comprometimento(ym || mesDe(hojeISO())); if (!c) return;
+  abrirModal({ titulo: "Renda comprometida", sub: `${nomeMes(c.ym)} · recomendado: abaixo de 70%`, ok: "Fechar", onOk: () => true,
+    campos: `<div class="renda-barra"><i style="width:${Math.min(100, c.pct)}%" class="${c.pct > 70 ? "neg" : c.pct > 50 ? "warn" : "pos"}"></i><b style="left:70%"></b></div>
+      <p style="margin:6px 0 12px"><strong>${c.pct}%</strong> da receita prevista (${fmt(c.receita)}) vai para contas fixas (${fmt(c.fixas)}) e faturas de cartão (${fmt(c.faturas)}). Sobram ${fmt(c.receita - c.fixo)} para o dia a dia.</p>
+      <table><tbody>${c.itens.slice(0, 8).map(t => `<tr><td>${esc(t.descricao)}</td><td class="num">${fmt(t.valor)}</td><td class="num muted">${Math.round(t.valor / c.receita * 100)}%</td></tr>`).join("")}</tbody></table>
+      ${c.itens.length > 8 ? `<p class="muted small">e mais ${c.itens.length - 8}…</p>` : ""}` });
+  $("modal-cancelar").hidden = true;
 }
 
 let consMostrarTodos = false;
@@ -726,6 +784,9 @@ function renderConselheiro() {
   $("cons-sub").textContent = new Date().toLocaleDateString("pt-PT", { weekday: "long", day: "numeric", month: "long" });
   const { ins, score } = calcularInsights();
   const sc = $("cons-score"); sc.className = "cons-score " + score[0]; sc.textContent = score[1];
+  const cm = comprometimento(mesDe(hojeISO())), rd = $("cons-renda");
+  rd.hidden = !cm;
+  if (cm) rd.innerHTML = `<span>Renda comprometida</span><div class="renda-barra"><i style="width:${Math.min(100, cm.pct)}%" class="${cm.pct > 70 ? "neg" : cm.pct > 50 ? "warn" : "pos"}"></i><b style="left:70%"></b></div><strong class="${cm.pct > 70 ? "neg" : ""}">${cm.pct}%</strong>`;
   const lista = consMostrarTodos ? ins : ins.slice(0, 1);
   $("cons-lista").innerHTML = lista.map(i => `<li class="${i.tom}"><span class="ic">${i.ic}</span><span>${i.txt}</span>${i.acao ? `<span class="acao">${i.acao}</span>` : ""}</li>`).join("")
     || `<li class="bom"><span class="ic">🌱</span><span>Tudo em dia. Bom trabalho!</span></li>`;
@@ -746,31 +807,6 @@ function alternarConselheiro(abrir) {
   renderConselheiro();
 }
 
-// Resumo do mês em texto, para conversar com o conselheiro no Claude
-function resumoParaClaude() {
-  const hoje = hojeISO(), mesH = mesDe(hoje), l = doMes(mesH);
-  const linhas = [`Conselheiro financeiro da família: rever o meu mês (${nomeMes(mesH)}). Dados do app Finanças Família em ${dataCurta(hoje)}:`];
-  linhas.push(`- Saldo real: ${temSaldoReal() ? fmt(state.config.saldoReal.valor) : "não definido"}; saldo previsto no fim do mês: ${fmt(saldoPrevisto(fimDoMes(mesH)))}`);
-  linhas.push(`- Receitas do mês: ${fmt(soma(l, "receita"))} (recebido ${fmt(soma(l.filter(t => t.pago), "receita"))}); despesas: ${fmt(soma(l, "despesa"))} (pago ${fmt(soma(l.filter(t => t.pago), "despesa"))})`);
-  const pend = pendentesAte(fimDoMes(mesH));
-  if (pend.length) linhas.push(`- Pendentes até ao fim do mês: ${pend.map(t => `${dataCurta(dataVenc(t)).slice(0, 5)} ${t.descricao} ${t.tipo === "receita" ? "+" : "-"}${fmt(t.valor)}`).join("; ")}`);
-  const prox = [1, 2, 3].map(i => somarMeses(mesH, i)).map(ym => `${nomeMes(ym)} ${fmt(saldoPrevisto(fimDoMes(ym)))}`).join("; ");
-  linhas.push(`- Saldo previsto nos próximos meses: ${prox}`);
-  state.metas.forEach(m => { const p = progressoMeta(m); linhas.push(`- ${m.nome}: pago ${fmtMoeda(p.atual, m.moeda)} de ${fmtMoeda(m.alvo, m.moeda)}${p.quitacao ? `, quitação prevista ${nomeMes(mesDe(p.quitacao))}` : ""}`); });
-  linhas.push(`- Câmbio: 1 € = ${fmtTaxa(cambio())}`);
-  linhas.push("O que devo fazer esta semana para manter o plano e fechar 2027 no verde?");
-  return linhas.join("\n");
-}
-async function conversarComConselheiro() {
-  const txt = resumoParaClaude();
-  try { await navigator.clipboard.writeText(txt); } catch (e) { /* sem permissão: segue só com o link */ }
-  abrirLinkClaude(txt);
-}
-function abrirLinkClaude(txt) {
-  const url = "https://claude.ai/new?q=" + encodeURIComponent(txt);
-  abrirModal({ titulo: "Conversar com o conselheiro", sub: "O resumo já foi copiado.", ok: "Fechar", onOk: () => true,
-    campos: `<p style="margin:0">Toque no link para abrir uma conversa nova com o resumo. Se abrir vazia, cole (Ctrl+V) e envie.</p><p><a class="btn btn-primary" href="${esc(url)}" target="_blank" rel="noopener">Abrir o Claude</a></p>` });
-}
 
 /* ---------- Render: Lançamentos ---------- */
 function renderLancamentos() {
@@ -1219,19 +1255,6 @@ function renderInvestir() {
   const cores = ["var(--muted)", "var(--c2)", "var(--pos)"];
   cen.forEach((c, k) => { g += `<path d="${c.map((v, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("")}" fill="none" stroke="${cores[k]}" stroke-width="2"/><text x="${W - pr + 6}" y="${Y(c[c.length - 1]) + 4}" style="fill:${cores[k]};font-weight:600">${fmt(c[c.length - 1]).replace(/,\d\d/, "")}</text>`; });
   $("inv-chart").innerHTML = meses.length > 1 ? `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Simulação de investimentos">${g}</svg>` : `<p class="empty">Ainda sem investimentos planeados.</p>`;
-}
-async function conversarInvestimentos() {
-  const inv = state.transacoes.filter(t => t.descricao.startsWith(INV_DESC));
-  const pagos = inv.filter(t => t.pago).reduce((a, t) => a + t.valor, 0);
-  const fins = state.metas.filter(m => m.tipo === "financiamento").map(m => `${m.nome} ${String(m.taxa).replace(".", ",")}% a.m. (quitação ${progressoFinanciamento(m).quitacao || "?"})`).join("; ");
-  const txt = `Investidor iniciante em Portugal: quero orientação para investir. Invisto ${inv[0] ? fmt(inv[0].valor) : "€10"}/mês desde ${inv[0] ? nomeMes(mesDe(inv[0].data)) : "novembro 2026"}; já investido e confirmado: ${fmt(pagos)}. Tenho reserva de emergência em construção e estas dívidas: ${fins}. Onde devo pôr estes valores agora e como evoluir o plano quando as dívidas acabarem?`;
-  try { await navigator.clipboard.writeText(txt); } catch (e) {}
-  abrirLinkClaude(txt);
-}
-function abrirLinkClaude(txt) {
-  const url = "https://claude.ai/new?q=" + encodeURIComponent(txt);
-  abrirModal({ titulo: "Conversar com o conselheiro", sub: "O resumo já foi copiado.", ok: "Fechar", onOk: () => true,
-    campos: `<p style="margin:0">Toque no link para abrir uma conversa nova com o resumo. Se abrir vazia, cole (Ctrl+V) e envie.</p><p><a class="btn btn-primary" href="${esc(url)}" target="_blank" rel="noopener">Abrir o Claude</a></p>` });
 }
 
 function cardFinanciamento(m) {
@@ -1790,11 +1813,13 @@ $("btn-saldo-real").addEventListener("click", editarSaldoReal);
 $("cons-mais").addEventListener("click", () => { consMostrarTodos = !consMostrarTodos; renderConselheiro(); });
 $("cons-fechar").addEventListener("click", () => alternarConselheiro(false));
 $("cons-toggle").addEventListener("click", () => alternarConselheiro());
-$("cons-claude").addEventListener("click", conversarComConselheiro);
-$("inv-claude").addEventListener("click", conversarInvestimentos);
+$("cons-renda").addEventListener("click", () => detalheRenda());
 $("cons-lista").addEventListener("click", (e) => {
   if (e.target.closest("[data-acao-cons=saldo]")) editarSaldoReal();
   if (e.target.closest("[data-backup]")) exportarJSON();
+  const rd = e.target.closest("[data-cons-renda]"); if (rd) detalheRenda(rd.dataset.consRenda || "");
+  const gc = e.target.closest("[data-goto-cat]");
+  if (gc) { mostrarView("lancamentos"); $("filtro-categoria").value = gc.dataset.gotoCat; renderLancamentos(); }
   if (e.target.closest("[data-goto-pend]")) { $("mov-filtro").value = "pendentes"; mesAtual = mesDe(hojeISO()); mostrarView("dashboard"); document.getElementById("dash-confirmar").scrollIntoView({ behavior: "smooth", block: "center" }); }
 });
 $("mov-filtro").addEventListener("change", renderDashboard);

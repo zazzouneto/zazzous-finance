@@ -456,3 +456,11 @@ details.plano tr.pago td { opacity: .5; }
 .tag-fatura { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--brand); font-weight: 600; margin-left: 6px; }
 
 @media (max-width: 560px) { #view-cartoes table th:nth-child(3), #view-cartoes table td:nth-child(3) { display: none; } #view-cartoes table { font-size: 13px; } #view-cartoes th, #view-cartoes td { padding: 8px 5px; } #view-cartoes td.num { white-space: nowrap; } #view-cartoes .icon-btn { padding: 2px; } }
+
+/* Conselheiro analítico */
+.cons-renda { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; width: 100%; margin: 0 0 10px; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; text-align: left; }
+.cons-renda span { color: var(--muted); }
+.renda-barra { position: relative; height: 8px; border-radius: 999px; background: var(--border); }
+.renda-barra i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; }
+.renda-barra i.pos { background: var(--pos); } .renda-barra i.warn { background: var(--warn); } .renda-barra i.neg { background: var(--neg); }
+.renda-barra b { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); opacity: .55; border-radius: 2px; }
