@@ -1773,7 +1773,7 @@ async function renderMercado(forcar = false) {
 
 /* ---------- Login ---------- */
 
-function mostrarApp() { $("login-section").hidden = true; $("app-section").hidden = false; $("cons-fab").hidden = false; limparForm(); irParaInicio();
+function mostrarApp() { contarUmaVez("uso", "/app", "Usou o app"); $("login-section").hidden = true; $("app-section").hidden = false; $("cons-fab").hidden = false; limparForm(); irParaInicio();
   if (acaoPendente === "gasto") { acaoPendente = null; setTimeout(gastoRapido, 80); } }
 /* ---------- Gasto rápido (atalho "Lançar gasto" no ícone do app: index.html?acao=gasto) ---------- */
 let acaoPendente = new URLSearchParams(location.search).get("acao");
@@ -2050,8 +2050,9 @@ function atualizarBotoesInstalar() {
   document.querySelectorAll(".instalar-btn").forEach(b => { b.hidden = jaInstalado(); });
 }
 window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); pedidoInstalar = e; atualizarBotoesInstalar(); });
-window.addEventListener("appinstalled", () => { pedidoInstalar = null; atualizarBotoesInstalar(); toast("App instalado! Procure o ícone Zazzou's Finance no ecrã inicial."); });
+window.addEventListener("appinstalled", () => { contar("app-instalado", "App instalado", true); pedidoInstalar = null; atualizarBotoesInstalar(); toast("App instalado! Procure o ícone Zazzou's Finance no ecrã inicial."); });
 async function instalarApp() {
+  contar("clique-instalar", "Tocou em Baixar app", true);
   if (jaInstalado()) { toast("O app já está instalado neste aparelho."); return; }
   if (pedidoInstalar) {
     pedidoInstalar.prompt();
@@ -2085,10 +2086,27 @@ async function listaTokens() {
   if (!r.ok) throw new Error("HTTP " + r.status);
   const j = await r.json(); return new Set(j.hashes || []);
 }
+/* ---------- Estatísticas anónimas (GoatCounter) ----------
+   Só contadores: visitas, ativações, instalações e uma abertura por dia.
+   Nenhum valor, lançamento, nome, senha ou token sai do aparelho. */
+const GC_URL = "https://zazzou.goatcounter.com/count";
+function contar(caminho, titulo, evento) {
+  try {
+    if (location.hostname !== "zazzouneto.github.io") return;
+    const q = new URLSearchParams({ p: caminho, t: titulo, e: evento ? "true" : "false", s: String(screen.width || ""), rnd: Math.random().toString(36).slice(2) });
+    if (!evento && document.referrer) q.set("r", document.referrer);
+    new Image().src = GC_URL + "?" + q.toString();
+  } catch (e) {}
+}
+function contarUmaVez(chave, caminho, titulo, evento) {
+  const k = "zf_gc_" + chave, hoje = new Date().toISOString().slice(0, 10);
+  if (LS.get(k) === hoje) return; LS.set(k, hoje); contar(caminho, titulo, evento);
+}
 async function tokenValido(t) { return (await listaTokens()).has(await sha256(TOKEN_SAL + normToken(t))); }
 function mostrarToken(msg) {
   $("token-section").hidden = false; $("login-section").hidden = true; $("app-section").hidden = true; $("cons-fab").hidden = true;
   $("token-msg").textContent = msg || ""; $("token-msg").style.color = "var(--neg)";
+  if (!msg) contarUmaVez("ativar", "/ativar", "Ecrã de ativação");
   setTimeout(() => { try { $("token-input").focus(); } catch (e) {} }, 50);
 }
 $("token-input").addEventListener("input", (e) => {
@@ -2100,7 +2118,7 @@ $("token-form").addEventListener("submit", async (e) => {
   const t = $("token-input").value; if (corpoToken(t).length < 12) return mostrarToken("Escreva o token completo: 12 letras e números.");
   $("token-btn").disabled = true; $("token-btn").textContent = "A verificar…";
   try {
-    if (await tokenValido(t)) { LS.set(TOKEN_KEY, normToken(t)); $("token-section").hidden = true; bloquear(); }
+    if (await tokenValido(t)) { LS.set(TOKEN_KEY, normToken(t)); $("token-section").hidden = true; contar("token-ativado", "Token ativado", true); bloquear(); }
     else mostrarToken("Token inválido ou desativado. Confira com quem lhe vendeu o app.");
   } catch (err) { mostrarToken("Sem ligação à internet. A ativação precisa de internet só desta vez."); }
   finally { $("token-btn").disabled = false; $("token-btn").textContent = "Ativar"; }

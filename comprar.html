@@ -198,5 +198,12 @@
   const msg = encodeURIComponent("Olá! Quero comprar o Zazzou's Finance (10 €).");
   if (WHATSAPP) document.querySelectorAll(".comprar").forEach(a => { a.href = "https://wa.me/" + WHATSAPP + "?text=" + msg; a.target = "_blank"; a.rel = "noopener"; });
 </script>
+<script>
+  // Estatísticas anónimas (GoatCounter): só conta a visita, sem cookies.
+  (function () { try { if (location.hostname !== "zazzouneto.github.io") return;
+    var q = new URLSearchParams({ p: location.pathname, t: document.title, s: String(screen.width || ""), rnd: Math.random().toString(36).slice(2) });
+    if (document.referrer) q.set("r", document.referrer);
+    new Image().src = "https://zazzou.goatcounter.com/count?" + q.toString(); } catch (e) {} })();
+</script>
 </body>
 </html>

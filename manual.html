@@ -216,6 +216,7 @@
       <ul class="dicas">
         <li><b>👁 Ocultar valores</b> — o olho na faixa roxa borra todos os números.</li>
         <li><b>🔒 Sair</b> — bloqueia o app na hora.</li>
+        <li><b>Estatísticas</b> — o app envia apenas contadores anónimos (abriu hoje, ativou, instalou), sem cookies. Valores, lançamentos, nomes e senhas nunca saem do aparelho.</li>
         <li><b>Dados → Exportar</b> — faça uma cópia pelo menos uma vez por mês e guarde no e-mail ou na nuvem.</li>
         <li><b>Dados → Importar</b> — recupera a cópia num telemóvel novo.</li>
         <li><b>Dados → Aparência</b> — tema claro ou escuro, nome e moeda.</li>
@@ -238,5 +239,12 @@
   </section>
 </main>
 <footer>Zazzou's Finance · as imagens usam dados de exemplo.</footer>
+<script>
+  // Estatísticas anónimas (GoatCounter): só conta a visita, sem cookies.
+  (function () { try { if (location.hostname !== "zazzouneto.github.io") return;
+    var q = new URLSearchParams({ p: location.pathname, t: document.title, s: String(screen.width || ""), rnd: Math.random().toString(36).slice(2) });
+    if (document.referrer) q.set("r", document.referrer);
+    new Image().src = "https://zazzou.goatcounter.com/count?" + q.toString(); } catch (e) {} })();
+</script>
 </body>
 </html>
