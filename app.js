@@ -1343,6 +1343,7 @@ function limparFormMeta() {
 /* ---------- Render: Dados ---------- */
 function renderDados() {
   $("pref-nome").value = state.config.nome || ""; $("pref-moeda").value = MOEDA;
+  $("pref-banco").textContent = state.config.banco?.nome || "nenhum";
   const ub = state.config.ultimoBackup;
   $("backup-info").textContent = ub ? `Última cópia: ${dataCurta(ub)}` : "Ainda sem cópias de segurança.";
   const c = state.config.cambio || {};
@@ -2142,3 +2143,79 @@ document.addEventListener("visibilitychange", () => {
 });
 window.addEventListener("pageshow", (e) => { if (e.persisted && desbloqueado) bloquear(); });
 
+
+
+/* ---------- Atalho para o app do banco ----------
+   Android: abre a app pelo nome do pacote (intent); se não estiver instalada, abre o site.
+   iPhone e computador: abre o site do banco (alguns bancos abrem a app a partir do site). */
+const BANCOS = [
+  { id: "cgd", r: "pt", nome: "Caixa Geral de Depósitos", pkg: "cgd.pt.caixadirectaparticulares", site: "https://www.cgd.pt" },
+  { id: "millennium", r: "pt", nome: "Millennium bcp", pkg: "wit.android.bcpBankingApp.millennium", site: "https://ind.millenniumbcp.pt" },
+  { id: "novobanco", r: "pt", nome: "novobanco", pkg: "pt.novobanco.nbsmarter", site: "https://www.novobanco.pt" },
+  { id: "santander-pt", r: "pt", nome: "Santander Portugal", pkg: "pt.santander.oneappparticulares", site: "https://www.santander.pt" },
+  { id: "bpi", r: "pt", nome: "BPI", pkg: "", site: "https://bancobpi.pt" },
+  { id: "nubank", r: "br", nome: "Nubank", pkg: "com.nu.production", site: "https://nubank.com.br" },
+  { id: "itau", r: "br", nome: "Itaú", pkg: "com.itau", site: "https://www.itau.com.br" },
+  { id: "bradesco", r: "br", nome: "Bradesco", pkg: "com.bradesco", site: "https://banco.bradesco" },
+  { id: "bb", r: "br", nome: "Banco do Brasil", pkg: "br.com.bb.android", site: "https://www.bb.com.br" },
+  { id: "caixa", r: "br", nome: "Caixa", pkg: "br.com.gabba.Caixa", site: "https://www.caixa.gov.br" },
+  { id: "santander-br", r: "br", nome: "Santander Brasil", pkg: "com.santander.app", site: "https://www.santander.com.br" },
+  { id: "inter", r: "br", nome: "Inter", pkg: "br.com.intermedium", site: "https://inter.co" },
+  { id: "c6", r: "br", nome: "C6 Bank", pkg: "com.c6bank.app", site: "https://www.c6bank.com.br" },
+  { id: "mercadopago", r: "br", nome: "Mercado Pago", pkg: "com.mercadopago.wallet", site: "https://www.mercadopago.com.br" },
+  { id: "picpay", r: "br", nome: "PicPay", pkg: "com.picpay", site: "https://picpay.com" },
+  { id: "revolut", r: "int", nome: "Revolut", pkg: "com.revolut.revolut", site: "https://app.revolut.com" },
+  { id: "wise", r: "int", nome: "Wise", pkg: "com.transferwise.android", site: "https://wise.com" },
+];
+function irPara(url) { location.href = url; }
+const ehAndroid = () => /android/i.test(navigator.userAgent);
+function bancoDeLink(link) {
+  link = String(link || "").trim(); if (!link) return null;
+  if (!/^https?:\/\//i.test(link)) link = "https://" + link;
+  let u; try { u = new URL(link); } catch (e) { return null; }
+  if (u.protocol !== "https:" && u.protocol !== "http:") return null;
+  const pkg = /(^|\.)play\.google\.com$/i.test(u.hostname) ? (u.searchParams.get("id") || "") : "";
+  if (pkg && !/^[A-Za-z][\w]*(\.[A-Za-z_][\w]*)+$/.test(pkg)) return null;
+  return { pkg, site: pkg ? "" : u.href };
+}
+function abrirBanco() {
+  const b = state.config.banco;
+  if (!b) { escolherBanco(true); return; }
+  if (ehAndroid() && b.pkg) {
+    const volta = b.site || `https://play.google.com/store/apps/details?id=${b.pkg}`;
+    irPara(`intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=${b.pkg};S.browser_fallback_url=${encodeURIComponent(volta)};end`);
+    return;
+  }
+  const url = b.site || `https://play.google.com/store/apps/details?id=${b.pkg}`;
+  const w = window.open(url, "_blank", "noopener"); if (!w) irPara(url);
+}
+function escolherBanco(abrirDepois) {
+  const atual = state.config.banco || {}, reg = REGIAO_MOEDA[MOEDA] || "pt";
+  const grupos = [[reg, reg === "br" ? "Brasil" : "Portugal"], [reg === "br" ? "pt" : "br", reg === "br" ? "Portugal" : "Brasil"], ["int", "Internacionais"]];
+  const opts = grupos.map(([r, nome]) => `<optgroup label="${nome}">${BANCOS.filter(x => x.r === r).map(x => `<option value="${x.id}" ${x.id === atual.id ? "selected" : ""}>${esc(x.nome)}</option>`).join("")}</optgroup>`).join("");
+  abrirModal({ titulo: "O meu banco", ok: abrirDepois ? "Guardar e abrir" : "Guardar",
+    sub: ehIOS() ? "No iPhone abre o site do banco; muitos bancos passam daí para a app." : "Um toque no botão 🏦 abre a app do seu banco.",
+    campos: `<label>Banco<select id="bk-sel"><option value="">— escolha —</option>${opts}<option value="outro" ${atual.id === "outro" ? "selected" : ""}>Outro banco…</option></select></label>
+      <div id="bk-outro" ${atual.id === "outro" ? "" : "hidden"}>
+        <label>Nome<input type="text" id="bk-nome" value="${atual.id === "outro" ? esc(atual.nome) : ""}" placeholder="Ex.: Crédito Agrícola"></label>
+        <label>Link do site ou da Google Play<input type="url" id="bk-link" value="${atual.id === "outro" ? esc(atual.link || "") : ""}" placeholder="https://…"></label>
+        <p class="muted small" style="margin:4px 0 0">No Android, cole o link da app na Google Play (Partilhar → Copiar link) para abrir a app diretamente.</p>
+      </div>
+      ${atual.id ? `<button type="button" class="btn btn-ghost" id="bk-remover" style="color:var(--neg);margin-top:6px">Remover atalho</button>` : ""}`,
+    onOk: () => {
+      const v = $("bk-sel").value; let novo;
+      if (!v) { toast("Escolha o seu banco."); return false; }
+      if (v === "outro") {
+        const nome = $("bk-nome").value.trim(), dados = bancoDeLink($("bk-link").value);
+        if (!nome || !dados) { toast("Indique o nome e um link válido."); return false; }
+        novo = { id: "outro", nome, link: $("bk-link").value.trim(), ...dados };
+      } else { const b = BANCOS.find(x => x.id === v); novo = { id: b.id, nome: b.nome, pkg: b.pkg, site: b.site }; }
+      state.config.banco = novo; salvar(); renderDados();
+      if (abrirDepois) setTimeout(abrirBanco, 50); else toast(`Atalho para ${novo.nome} guardado.`);
+    } });
+  $("bk-sel").addEventListener("change", () => { $("bk-outro").hidden = $("bk-sel").value !== "outro"; });
+  const rm = $("bk-remover");
+  if (rm) rm.addEventListener("click", () => { delete state.config.banco; salvar(); renderDados(); fecharModal(); toast("Atalho do banco removido."); });
+}
+$("btn-banco").addEventListener("click", abrirBanco);
+$("btn-mudar-banco").addEventListener("click", () => escolherBanco(false));

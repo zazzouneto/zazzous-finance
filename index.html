@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0b0f0d">
-  <link rel="stylesheet" href="styles.css?v=37">
+  <link rel="stylesheet" href="styles.css?v=38">
   <script>try{document.documentElement.dataset.tema=localStorage.getItem("fin_tema")||"roxo"}catch(e){document.documentElement.dataset.tema="roxo"}</script>
 </head>
 <body>
@@ -70,8 +70,11 @@
         <strong id="sb-previsto" class="sb-valor sb-sec">—</strong>
       </div>
       <small class="muted sb-nota" id="saldo-real-nota">Ainda não definido.</small>
-      <button class="olho-btn" id="btn-privado" type="button" title="Ocultar valores" aria-label="Ocultar valores"></button>
-      <button class="btn btn-sm btn-primary" id="btn-saldo-real">Atualizar<span class="hide-sm"> saldo</span></button>
+      <div class="sb-acoes">
+        <button class="olho-btn" id="btn-banco" type="button" title="Abrir o app do banco" aria-label="Abrir o app do banco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v7M9.5 10v7M14.5 10v7M19 10v7"/><path d="M3 20h18"/></svg></button>
+        <button class="olho-btn" id="btn-privado" type="button" title="Ocultar valores" aria-label="Ocultar valores"></button>
+        <button class="btn btn-sm btn-primary" id="btn-saldo-real">Atualizar<span class="hide-sm"> saldo</span></button>
+      </div>
     </div>
     </div>
 
@@ -288,6 +291,7 @@
         </div>
         <div class="btn-row" style="margin-top:12px"><button type="button" class="btn btn-ghost instalar-btn">📲 Baixar o app no telemóvel</button><a class="btn btn-ghost" href="manual.html" target="_blank" rel="noopener">📖 Manual</a></div>
         <label class="pref-linha">O seu nome <input type="text" id="pref-nome" placeholder="Como quer ser tratado"></label>
+        <div class="pref-linha">O meu banco <span><span id="pref-banco" class="muted">—</span> <button type="button" class="btn btn-sm btn-ghost" id="btn-mudar-banco">Escolher</button></span></div>
         <label class="pref-linha">Moeda <select id="pref-moeda"><option value="EUR">Euro (€)</option><option value="BRL">Real (R$)</option><option value="USD">Dólar (US$)</option><option value="GBP">Libra (£)</option></select></label>
       </div>
       <div class="grid-2">
@@ -376,6 +380,6 @@
     </form>
   </div>
   <div id="toast" class="toast" hidden></div>
-  <script src="app.js?v=37"></script>
+  <script src="app.js?v=38"></script>
 </body>
 </html>
