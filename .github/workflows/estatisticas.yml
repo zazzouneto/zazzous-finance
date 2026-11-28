@@ -1,0 +1,22 @@
+name: Estatísticas do contador
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/estatisticas.py stats.json
+      - run: |
+          if git status --porcelain stats.json | grep -q .; then
+            git config user.name "zazzous-finance-bot"
+            git config user.email "zazzous-finance-bot@users.noreply.github.com"
+            git add stats.json
+            git commit -m "Estatísticas atualizadas"
+            git pull --rebase
+            git push
+          fi
