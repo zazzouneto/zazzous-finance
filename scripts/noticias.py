@@ -6,9 +6,7 @@ import xml.etree.ElementTree as ET
 
 FONTES = {
     "pt": {"nome": "Portugal", "feeds": [("Jornal de Negócios", "https://www.jornaldenegocios.pt/rss")]},
-    "br": {"nome": "Brasil", "feeds": [("InfoMoney", "https://www.infomoney.com.br/economia/feed/"),
-                                       ("InfoMoney", "https://www.infomoney.com.br/mercados/feed/"),
-                                       ("InfoMoney", "https://www.infomoney.com.br/feed/")]},
+    "br": {"nome": "Brasil", "feeds": [("InfoMoney", "https://www.infomoney.com.br/feed/")]},
 }
 MAX = 8
 UA = "Mozilla/5.0 (ZazzousFinance noticias; +https://zazzouneto.github.io/zazzous-finance/)"
