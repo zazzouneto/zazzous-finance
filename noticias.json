@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-11-28T10:10:58+00:00",
+ "atualizado": "2026-11-28T10:12:19+00:00",
  "regioes": {
   "pt": {
    "nome": "Portugal",
@@ -56,7 +56,56 @@
   },
   "br": {
    "nome": "Brasil",
-   "itens": []
+   "itens": [
+    {
+     "t": "Resiliência do mercado de fundos marca contagem regressiva para o “Oscar das Assets”",
+     "l": "https://www.infomoney.com.br/onde-investir/outliers-infomoney-industria-fundos-captacao-2026/",
+     "f": "InfoMoney",
+     "d": "2026-11-28T10:05:00+00:00"
+    },
+    {
+     "t": "Como o Brasil ficou pequeno para a Smart Fit: 17 países e negócios além das academias",
+     "l": "https://www.infomoney.com.br/business/expansao-smartfit-17-paises-novos-negocios/",
+     "f": "InfoMoney",
+     "d": "2026-11-28T10:00:00+00:00"
+    },
+    {
+     "t": "Lula I ou Dilma II? Mercado vê ecos dos dois momentos na chegada de Trabuco à Fazenda",
+     "l": "https://www.infomoney.com.br/mercados/lula-i-ou-dilma-ii-mercado-ve-ecos-dos-dois-momentos-na-chegada-de-trabuco-a-fazenda/",
+     "f": "InfoMoney",
+     "d": "2026-11-28T09:00:00+00:00"
+    },
+    {
+     "t": "“Juros futuros são expectativas”: o que esperar das taxas depois do efeito Trabuco",
+     "l": "https://www.infomoney.com.br/onde-investir/juros-futuros-sao-expectativas-o-que-esperar-das-taxas-depois-do-efeito-trabuco/",
+     "f": "InfoMoney",
+     "d": "2026-11-28T08:00:00+00:00"
+    },
+    {
+     "t": "Apoio político, dívida e mais: quais os principais desafios de Trabuco na Fazenda?",
+     "l": "https://www.infomoney.com.br/economia/quais-os-desafios-que-luiz-trabuco-tera-de-enfrentar-na-fazenda/",
+     "f": "InfoMoney",
+     "d": "2026-11-28T08:00:00+00:00"
+    },
+    {
+     "t": "Fortune lista as 5 tendências que definirão 2027 — e diz como investir nelas",
+     "l": "https://www.infomoney.com.br/business/global/fortune-lista-as-5-tendencias-que-definirao-2027-e-diz-como-investir-nelas/",
+     "f": "InfoMoney",
+     "d": "2026-11-28T08:00:00+00:00"
+    },
+    {
+     "t": "Sucessão: como ponderar entre os perfis emergencial e de longo prazo",
+     "l": "https://www.infomoney.com.br/business/global/sucessao-como-ponderar-entre-os-perfis-emergencial-e-de-longo-prazo/",
+     "f": "InfoMoney",
+     "d": "2026-11-28T08:00:00+00:00"
+    },
+    {
+     "t": "Alemanha vai devolver às Testemunhas de Jeová arquivo sobre abusos nazistas",
+     "l": "https://www.infomoney.com.br/business/global/alemanha-vai-devolver-as-testemunhas-de-jeova-arquivo-sobre-abusos-nazistas/",
+     "f": "InfoMoney",
+     "d": "2026-11-28T08:00:00+00:00"
+    }
+   ]
   }
  }
 }
