@@ -1836,6 +1836,7 @@ function atualizarLogin() {
   $("login-password").placeholder = criar ? "Crie uma senha (mín. 4)" : "Senha";
   $("login-sub").textContent = espera ? "A verificar…" : criar ? "Bem-vindo! Configure o seu app e crie uma senha." : (state.config.nome ? `Olá, ${state.config.nome}!` : "As suas finanças, organizadas.");
   $("login-btn").textContent = criar ? "Criar senha e entrar" : "Entrar";
+  $("btn-esqueci").hidden = criar || !LS.get(TOKEN_KEY);
   $("login-btn").disabled = espera;
 }
 function bloquear() {
@@ -1865,6 +1866,41 @@ $("login-form").addEventListener("submit", async (e) => {
   mostrarApp();
 });
 $("btn-logout").addEventListener("click", () => bloquear());
+
+/* ---------- Esqueci a senha ----------
+   Sem servidor: prova-se a posse do app com o token de ativação guardado neste aparelho.
+   Os dados ficam intactos; só a senha é trocada. 5 tentativas erradas → espera 5 minutos. */
+function esqueciSenha() {
+  const k = "zf_recuperar";
+  const lerB = () => { try { return JSON.parse(LS.get(k)) || { n: 0, ate: 0 }; } catch (e) { return { n: 0, ate: 0 }; } };
+  const bloq = lerB();
+  if (bloq.ate > Date.now()) { $("login-msg").textContent = `Muitas tentativas. Tente de novo daqui a ${Math.ceil((bloq.ate - Date.now()) / 60000)} min.`; return; }
+  abrirModal({ titulo: "Criar uma senha nova", ok: "Guardar e entrar",
+    sub: "Escreva o token de ativação que recebeu na compra (começa por ZF-). Os seus dados ficam como estão.",
+    campos: `<label>Token de ativação<input type="text" id="rec-token" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ZF-XXXXXXXXXXXX"></label>
+      <label>Senha nova<input type="password" id="rec-senha" autocomplete="new-password" placeholder="Mín. 4 caracteres"></label>
+      <label>Repita a senha nova<input type="password" id="rec-senha2" autocomplete="new-password"></label>`,
+    onOk: () => {
+      const b = lerB();
+      if (b.ate > Date.now()) { toast(`Muitas tentativas. Espere ${Math.ceil((b.ate - Date.now()) / 60000)} min.`); return false; }
+      if (normToken($("rec-token").value) !== LS.get(TOKEN_KEY)) {
+        b.n++; if (b.n >= 5) { b.n = 0; b.ate = Date.now() + 5 * 60000; }
+        LS.set(k, JSON.stringify(b)); toast(b.ate > Date.now() ? "Token errado. Espere 5 minutos para tentar de novo." : "Este não é o token deste aparelho."); return false;
+      }
+      const senha = $("rec-senha").value;
+      if (senha.length < 4) { toast("A senha precisa de pelo menos 4 caracteres."); return false; }
+      if (senha !== $("rec-senha2").value) { toast("As duas senhas não são iguais."); return false; }
+      const salt = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      hashSenha(senha, salt).then((hash) => {
+        state.config.acesso = { salt, hash, criadaEm: new Date().toISOString() };
+        salvar(); LS.del(k);
+        desbloqueado = true; $("login-msg").textContent = ""; $("login-password").value = "";
+        mostrarApp(); toast("Senha nova guardada.");
+      }).catch((e) => { registarErro("recuperar", e); toast("Não consegui guardar a senha. Tente de novo."); });
+      return true;
+    } });
+}
+$("btn-esqueci").addEventListener("click", esqueciSenha);
 $("btn-gasto-rapido").addEventListener("click", gastoRapido);
 
 /* ---------- Ocultar valores (borrar) ---------- */

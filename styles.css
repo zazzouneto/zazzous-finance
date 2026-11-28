@@ -486,3 +486,5 @@ details.plano tr.pago td { opacity: .5; }
 .cn-item:hover { background: var(--surface-2); }
 .cn-item span { font-size: 14px; line-height: 1.35; font-weight: 500; }
 .cn-item small { font-size: 12px; color: var(--muted); }
+
+.link-esqueci { background: none; border: 0; color: var(--muted); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; padding: 2px; align-self: center; }
