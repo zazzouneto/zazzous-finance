@@ -464,3 +464,12 @@ details.plano tr.pago td { opacity: .5; }
 .renda-barra i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; }
 .renda-barra i.pos { background: var(--pos); } .renda-barra i.warn { background: var(--warn); } .renda-barra i.neg { background: var(--neg); }
 .renda-barra b { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); opacity: .55; border-radius: 2px; }
+
+/* Zuli, o conselheiro */
+.avatar-zuli { display: grid; place-items: center; padding: 4px; border: 3px solid var(--surface); background: #fff; overflow: hidden; }
+.avatar-zuli .zuli { width: 100%; height: 100%; }
+.cons-avatar-btn .avatar-zuli .zuli { animation: zuli-boia 3.2s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes zuli-boia { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-2px) rotate(-3deg); } }
+@media (prefers-reduced-motion: reduce) { .cons-avatar-btn .avatar-zuli .zuli { animation: none; } }
+.cons-mini { width: 42px; height: 42px; flex: none; border-radius: 50%; background: #f3eaff; display: grid; place-items: center; padding: 3px; }
+.cons-mini .zuli { width: 100%; height: 100%; }

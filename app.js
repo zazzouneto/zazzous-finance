@@ -775,15 +775,33 @@ function detalheRenda(ym) {
   $("modal-cancelar").hidden = true;
 }
 
+/* ---------- Zuli, o conselheiro: um passarinho tirado do logo Z (a crista são os traços do Z) ---------- */
+const NOME_CONSELHEIRO = "Zuli";
+function mascote(humor = "normal") {
+  const olhos = humor === "feliz"
+    ? `<path d="M33 45 q6 -7 12 0" fill="none" stroke="#1f1629" stroke-width="3.2" stroke-linecap="round"/><path d="M55 45 q6 -7 12 0" fill="none" stroke="#1f1629" stroke-width="3.2" stroke-linecap="round"/>`
+    : `<circle cx="39" cy="45" r="8" fill="#fff"/><circle cx="61" cy="45" r="8" fill="#fff"/><circle cx="${humor === "alerta" ? 39 : 40.5}" cy="${humor === "alerta" ? 45.5 : 46}" r="4" fill="#1f1629"/><circle cx="${humor === "alerta" ? 61 : 62.5}" cy="${humor === "alerta" ? 45.5 : 46}" r="4" fill="#1f1629"/><circle cx="41.5" cy="44" r="1.3" fill="#fff"/><circle cx="63.5" cy="44" r="1.3" fill="#fff"/>`;
+  const sobr = humor === "alerta" ? `<path d="M31 37 L44 32" stroke="#1f1629" stroke-width="3" stroke-linecap="round"/><path d="M69 37 L56 32" stroke="#1f1629" stroke-width="3" stroke-linecap="round"/>` : "";
+  const bico = humor === "alerta" ? `<ellipse cx="50" cy="57" rx="5" ry="4" fill="#f2bb5c"/>` : `<path d="M44 53 L56 53 L50 60 Z" fill="#f2bb5c"/>`;
+  return `<svg class="zuli" viewBox="0 0 100 100" aria-hidden="true">
+  <path d="M38 14 L41 8 Q52 5 63 6 L64 11 Q52 11 41 16 Z" fill="#9a4cf0"/><path d="M44 20 L48 13 Q57 11 66 13 L66 18 Q57 18 48 22 Z" fill="#b57cf5"/>
+  <ellipse cx="50" cy="56" rx="35" ry="33" fill="#6a12c4"/><ellipse cx="50" cy="46" rx="33" ry="25" fill="#7a22d6" opacity=".55"/>
+  <ellipse cx="17" cy="62" rx="7" ry="13" fill="#5a0fb5" transform="rotate(18 17 62)"/><ellipse cx="83" cy="62" rx="7" ry="13" fill="#5a0fb5" transform="rotate(-18 83 62)"/>
+  <ellipse cx="50" cy="71" rx="20" ry="15" fill="#f3eaff"/><path d="M41 65 L58 65 L45 77 L59 77" fill="none" stroke="#6a12c4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  ${sobr}${olhos}${bico}<path d="M41 88 v5 M38 93 h7 M59 88 v5 M56 93 h7" stroke="#f2bb5c" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+}
+
 let consMostrarTodos = false;
 const CONS_KEY = "fin_conselheiro_fechado";
 function renderConselheiro() {
   const h = new Date().getHours();
   const nome = state.config.nome || "";
   $("cons-saudacao").textContent = `${h < 12 ? "Bom dia" : h < 19 ? "Boa tarde" : "Boa noite"}${nome ? ", " + nome : ""}!`;
-  $("cons-sub").textContent = new Date().toLocaleDateString("pt-PT", { weekday: "long", day: "numeric", month: "long" });
+  $("cons-sub").textContent = `${NOME_CONSELHEIRO}, o seu conselheiro · ` + new Date().toLocaleDateString("pt-PT", { weekday: "long", day: "numeric", month: "long" });
   const { ins, score } = calcularInsights();
   const sc = $("cons-score"); sc.className = "cons-score " + score[0]; sc.textContent = score[1];
+  const humor = score[0] === "critico" ? "alerta" : score[0] === "bom" ? "feliz" : "normal";
+  if ($("cons-avatar").dataset.humor !== humor) { $("cons-avatar").innerHTML = mascote(humor); $("cons-avatar").dataset.humor = humor; $("cons-mini").innerHTML = mascote(humor); }
   const cm = comprometimento(mesDe(hojeISO())), rd = $("cons-renda");
   rd.hidden = !cm;
   if (cm) rd.innerHTML = `<span>Renda comprometida</span><div class="renda-barra"><i style="width:${Math.min(100, cm.pct)}%" class="${cm.pct > 70 ? "neg" : cm.pct > 50 ? "warn" : "pos"}"></i><b style="left:70%"></b></div><strong class="${cm.pct > 70 ? "neg" : ""}">${cm.pct}%</strong>`;
