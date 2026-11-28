@@ -64,6 +64,19 @@
   summary{cursor:pointer;font-weight:650}
   details p{margin:10px 0 0;color:var(--m)}
   footer{padding:30px 0 60px;color:var(--m);font-size:14px;text-align:center}
+  .zuli-sec{background:#fff;border-radius:28px;padding:48px;display:grid;grid-template-columns:300px 1fr;gap:44px;align-items:center;box-shadow:0 1px 2px rgba(40,10,70,.05),0 10px 30px rgba(40,10,70,.07)}
+  .zuli-sec .zuli-img{width:260px;margin:0 auto;display:block;filter:drop-shadow(0 18px 24px rgba(90,15,181,.25))}
+  .falas{display:grid;gap:14px;margin-top:22px}
+  .fala{position:relative;background:#f5f0fc;border:1.5px solid #e2d3f7;border-radius:18px 18px 18px 6px;padding:14px 18px;font-size:17px;line-height:1.45}
+  .fala b{color:var(--pd)}
+  .fala.alerta{background:#fff3f2;border-color:#f5c9c6}
+  .fala.alerta b{color:#c2312f}
+  .fala .rot{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--m);margin-bottom:4px}
+  .medidor{display:flex;align-items:center;gap:10px;margin-top:8px}
+  .medidor div{position:relative;flex:1;height:9px;border-radius:999px;background:#eadfe0}
+  .medidor i{position:absolute;inset:0 auto 0 0;width:72%;border-radius:999px;background:#d93a3f}
+  .medidor em{position:absolute;left:70%;top:-4px;bottom:-4px;width:2px;background:#1f1629;opacity:.5}
+  @media(max-width:860px){.zuli-sec{grid-template-columns:1fr;padding:30px;gap:20px}.zuli-sec .zuli-img{width:190px}}
   @media(max-width:860px){
     .hero-grid{grid-template-columns:1fr;padding-bottom:50px}
     .cards,.passos{grid-template-columns:1fr}
@@ -108,6 +121,22 @@
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6c0 4-2 5-2 5h16s-2-1-2-5a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0"/></svg></div><h3>Zuli, o conselheiro</h3><p>Um passarinho que analisa os seus gastos: avisa quando gasta acima da sua média numa categoria e quando contas fixas e cartões passam de 70% da renda.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5"/></svg></div><h3>Cripto ao vivo</h3><p>As 6 maiores criptomoedas na sua moeda e em dólar.</p></div>
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Privado de verdade</h3><p>Senha, botão para borrar os valores e dados só no seu aparelho.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="zuli">
+    <div class="zuli-sec">
+      <img class="zuli-img" src="manual/zuli-alerta.svg" alt="Zuli, o passarinho conselheiro do app, com ar preocupado">
+      <div>
+        <h2>Conheça o Zuli, o conselheiro que repara no que você não vê.</h2>
+        <p class="lead" style="margin-bottom:0">Ele analisa os seus gastos todos os dias e avisa antes de o mês apertar.</p>
+        <div class="falas">
+          <div class="fala alerta"><span class="rot">Gasto fora do normal</span>Este mês já gastou <b>35% a mais em Restaurantes</b> do que a sua média dos últimos 3 meses.</div>
+          <div class="fala alerta"><span class="rot">Renda comprometida</span><b>72% da sua receita</b> já está presa a contas fixas e cartões. O recomendado é ficar abaixo de 70%.
+            <div class="medidor" aria-hidden="true"><div><i></i><em></em></div><strong style="color:#c2312f">72%</strong></div></div>
+          <div class="fala"><span class="rot">Lembrete</span>Amanhã vence a <b>fatura do cartão</b>: 248,50 €.</div>
+        </div>
+      </div>
     </div>
   </section>
 
