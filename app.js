@@ -739,6 +739,7 @@ function gastoPorCategoria(ym) {
   state.transacoes.filter(t => t.tipo === "despesa" && t.origem !== "fatura" && mesDe(t.data) === ym && !CAT_IGNORAR.test(t.categoria))
     .forEach(t => { m[t.categoria] = (m[t.categoria] || 0) + t.valor; });
   (state.gastosCartao || []).forEach(g => {
+    if (ehBeneficio(state.cartoes.find(c => c.id === g.cartaoId))) return; // benefícios ficam fora do orçamento
     const n = Math.max(1, Number(g.parcelas) || 1), k = (Number(ym.slice(0, 4)) - Number(g.data.slice(0, 4))) * 12 + Number(ym.slice(5, 7)) - Number(g.data.slice(5, 7));
     if (k >= 0 && k < n && !CAT_IGNORAR.test(g.categoria)) m[g.categoria] = (m[g.categoria] || 0) + g.valor / n;
   });
@@ -1425,13 +1426,20 @@ function render() {
   if (viewAtual === "cartoes") renderCartoes();
 }
 
-/* ---------- Cartões de crédito ----------
-   state.cartoes: {id, nome, fecho (dia), vencimento (dia), limite, cor}
+/* ---------- Cartões: crédito e benefícios ----------
+   state.cartoes: {id, nome, tipo: "credito"|"beneficio", cor,
+     crédito: fecho (dia), vencimento (dia), limite;
+     benefício: subtipo (Alimentação, Refeição, Presente, Outro), saldoInicial, saldoData, recarga {valor, dia}}
    state.gastosCartao: {id, cartaoId, data, descricao, categoria, valor (total), parcelas}
-   Cada fatura com gastos vira uma despesa normal em state.transacoes (origem "fatura"),
-   no dia do vencimento: entra no previsto do mês, nos alertas, na agenda e pode ser marcada como paga. */
+   Cartão de crédito: cada fatura com gastos vira uma despesa normal em state.transacoes (origem "fatura"),
+   no dia do vencimento — entra no previsto, nos alertas, na agenda e pode ser marcada como paga.
+   Cartão de benefício: só controla o saldo do cartão; os gastos NÃO entram no orçamento. */
 const CORES_CC = ["#6a12c4", "#0f766e", "#1d4ed8", "#b45309", "#be123c", "#111827"];
+const SUBTIPOS_BEN = ["Refeição", "Alimentação", "Presente", "Combustível", "Outro"];
+const ehCredito = (c) => !c || c.tipo !== "beneficio";
+const ehBeneficio = (c) => !!c && c.tipo === "beneficio";
 const nomeMesCurto = (ym) => nomeMes(ym);
+const dataBR = (d) => d.split("-").reverse().join("/");
 function diaNoMes(ym, dia) { const [a, m] = ym.split("-").map(Number); const ult = new Date(a, m, 0).getDate(); return `${ym}-${String(Math.min(dia, ult)).padStart(2, "0")}`; }
 function mesSeguinte(ym, n = 1) { return somarMesesData(ym + "-01", n).slice(0, 7); }
 // Mês em que fecha a fatura onde cai uma compra feita em `data`.
@@ -1445,6 +1453,7 @@ function parcelasDoGasto(c, g) {
 }
 function faturasDoCartao(c) {
   const m = new Map();
+  if (!ehCredito(c)) return m;
   state.gastosCartao.filter(g => g.cartaoId === c.id).forEach(g => parcelasDoGasto(c, g).forEach(p => {
     const f = m.get(p.ym) || { ym: p.ym, total: 0, itens: [] };
     f.total = Math.round((f.total + p.valor) * 100) / 100; f.itens.push({ g, ...p }); m.set(p.ym, f);
@@ -1454,12 +1463,12 @@ function faturasDoCartao(c) {
 const idFatura = (cid, ym) => `fat-${cid}-${ym}`;
 function sincronizarFaturas() {
   const vivos = new Set();
-  for (const c of state.cartoes) {
+  for (const c of state.cartoes.filter(ehCredito)) {
     for (const f of faturasDoCartao(c).values()) {
       const id = idFatura(c.id, f.ym), venc = vencimentoFatura(c, f.ym); vivos.add(id);
       let t = state.transacoes.find(x => x.id === id);
       const dados = { data: venc, descricao: `Fatura ${c.nome}`, tipo: "despesa", categoria: "Cartão de crédito", vencimento: Number(venc.slice(8, 10)), origem: "fatura", cartaoId: c.id, faturaMes: f.ym };
-      if (!t) { state.transacoes.push(normalizarTransacao({ id, ...dados, valor: f.total, nota: `Fecha em ${diaNoMes(f.ym, Number(c.fecho)).split("-").reverse().join("/")}` })); continue; }
+      if (!t) { state.transacoes.push(normalizarTransacao({ id, ...dados, valor: f.total, nota: `Fecha em ${dataBR(diaNoMes(f.ym, Number(c.fecho)))}` })); continue; }
       Object.assign(t, dados);
       if (!t.pago) t.valor = f.total;
       else if (Math.abs(t.valor - f.total) > 0.004) t.nota = `Paga ${fmt(t.valor)}; gastos lançados somam ${fmt(f.total)}`;
@@ -1467,73 +1476,132 @@ function sincronizarFaturas() {
   }
   state.transacoes = state.transacoes.filter(t => t.origem !== "fatura" || vivos.has(t.id) || t.pago);
 }
+/* Cartões de benefício: saldo = saldo informado + recargas mensais desde então − gastos desde então. */
+function recargasDesde(c, desde, ate) {
+  const r = c.recarga || {}; if (!(r.valor > 0) || !(r.dia >= 1)) return [];
+  const lista = []; let ym = desde.slice(0, 7);
+  for (let i = 0; i < 120 && ym <= ate.slice(0, 7); i++, ym = mesSeguinte(ym)) { const d = diaNoMes(ym, Number(r.dia)); if (d > desde && d <= ate) lista.push(d); }
+  return lista;
+}
+function saldoBeneficio(c, ate = hojeISO()) {
+  const desde = c.saldoData || "0000-00-00";
+  // gastos do próprio dia do acerto só contam se foram lançados depois do acerto (o saldo informado já inclui os anteriores)
+  const conta = (g) => g.data > desde || (g.data === desde && c.saldoEm && g.criadoEm && g.criadoEm > c.saldoEm);
+  const gastos = state.gastosCartao.filter(g => g.cartaoId === c.id && conta(g) && g.data <= ate).reduce((a, g) => a + g.valor, 0);
+  const rec = recargasDesde(c, desde, ate).length * (Number(c.recarga?.valor) || 0);
+  return Math.round(((Number(c.saldoInicial) || 0) + rec - gastos) * 100) / 100;
+}
+function proximaRecarga(c) {
+  const r = c.recarga || {}; if (!(r.valor > 0) || !(r.dia >= 1)) return null;
+  const h = hojeISO(), d = diaNoMes(h.slice(0, 7), Number(r.dia));
+  return d > h ? d : diaNoMes(mesSeguinte(h.slice(0, 7)), Number(r.dia));
+}
 let gastoEditando = null, faturaFiltro = { cartao: null, ym: null };
 function abrirFatura(cid, ym) { faturaFiltro = { cartao: cid, ym }; mostrarView("cartoes"); setTimeout(() => document.querySelector("#lista-gastos")?.closest(".card")?.scrollIntoView({ behavior: "smooth" }), 60); }
 function usoDoCartao(c) {
   let usado = 0; for (const f of faturasDoCartao(c).values()) { const t = state.transacoes.find(x => x.id === idFatura(c.id, f.ym)); if (!t || !t.pago) usado += f.total; }
   return Math.round(usado * 100) / 100;
 }
+function cartaoCredito(c, hoje) {
+  const ym = faturaDaCompra(c, hoje), f = faturasDoCartao(c).get(ym), venc = vencimentoFatura(c, ym), usado = usoDoCartao(c);
+  const pct = c.limite > 0 ? Math.min(100, usado / c.limite * 100) : 0;
+  return `<div class="cc" style="--cc:${esc(c.cor || CORES_CC[0])}">
+    <div class="cc-top"><div><div class="cc-nome">${esc(c.nome)}</div><div class="cc-dias">Crédito · fecha dia ${c.fecho} · vence dia ${c.vencimento}</div></div>
+      <div class="cc-acoes"><button type="button" data-cc-ver="${esc(c.id)}">Ver gastos</button><button type="button" data-cc-editar="${esc(c.id)}" aria-label="Editar ${esc(c.nome)}">✏️</button></div></div>
+    <div><div class="cc-sub">Fatura aberta (${nomeMesCurto(ym)})</div><div class="cc-valor">${fmt(f ? f.total : 0)}</div><div class="cc-sub">Vence a ${dataBR(venc)}</div></div>
+    ${c.limite > 0 ? `<div><div class="cc-barra"><i style="width:${pct.toFixed(1)}%"></i></div><div class="cc-sub" style="margin-top:4px">Usado ${fmt(usado)} de ${fmt(c.limite)} · disponível ${fmt(Math.max(0, c.limite - usado))}</div></div>` : ""}
+  </div>`;
+}
+function cartaoBeneficio(c, hoje) {
+  const saldo = saldoBeneficio(c), prox = proximaRecarga(c), mes = hoje.slice(0, 7);
+  const gastoMes = state.gastosCartao.filter(g => g.cartaoId === c.id && g.data.slice(0, 7) === mes).reduce((a, g) => a + g.valor, 0);
+  const rec = Number(c.recarga?.valor) || 0, pct = rec > 0 ? Math.max(0, Math.min(100, saldo / rec * 100)) : 0;
+  return `<div class="cc cc-ben" style="--cc:${esc(c.cor || CORES_CC[1])}">
+    <div class="cc-top"><div><div class="cc-nome">${esc(c.nome)}</div><div class="cc-dias">${esc(c.subtipo || "Benefício")} · fora do orçamento</div></div>
+      <div class="cc-acoes"><button type="button" data-cc-ver="${esc(c.id)}">Ver gastos</button><button type="button" data-cc-saldo="${esc(c.id)}">Acertar saldo</button><button type="button" data-cc-editar="${esc(c.id)}" aria-label="Editar ${esc(c.nome)}">✏️</button></div></div>
+    <div><div class="cc-sub">Saldo disponível</div><div class="cc-valor">${fmt(saldo)}</div><div class="cc-sub">Gasto este mês: ${fmt(gastoMes)}</div></div>
+    ${rec > 0 ? `<div><div class="cc-barra"><i style="width:${pct.toFixed(1)}%"></i></div><div class="cc-sub" style="margin-top:4px">Recarga de ${fmt(rec)} a ${dataBR(prox)}</div></div>` : ""}
+  </div>`;
+}
 function renderCartoes() {
   const hoje = hojeISO(), grid = $("cartoes-grid");
-  grid.innerHTML = state.cartoes.length ? state.cartoes.map(c => {
-    const ym = faturaDaCompra(c, hoje), f = faturasDoCartao(c).get(ym), venc = vencimentoFatura(c, ym), usado = usoDoCartao(c);
-    const pct = c.limite > 0 ? Math.min(100, usado / c.limite * 100) : 0;
-    return `<div class="cc" style="--cc:${esc(c.cor || CORES_CC[0])}">
-      <div class="cc-top"><div><div class="cc-nome">${esc(c.nome)}</div><div class="cc-dias">Fecha dia ${c.fecho} · vence dia ${c.vencimento}</div></div>
-        <div class="cc-acoes"><button type="button" data-cc-ver="${esc(c.id)}">Ver gastos</button><button type="button" data-cc-editar="${esc(c.id)}" aria-label="Editar ${esc(c.nome)}">✏️</button></div></div>
-      <div><div class="cc-sub">Fatura aberta (${nomeMesCurto(ym)})</div><div class="cc-valor">${fmt(f ? f.total : 0)}</div><div class="cc-sub">Vence a ${venc.split("-").reverse().join("/")}</div></div>
-      ${c.limite > 0 ? `<div><div class="cc-barra"><i style="width:${pct.toFixed(1)}%"></i></div><div class="cc-sub" style="margin-top:4px">Usado ${fmt(usado)} de ${fmt(c.limite)} · disponível ${fmt(Math.max(0, c.limite - usado))}</div></div>` : ""}
-    </div>`;
-  }).join("") : `<div class="cc-vazio">Ainda não tem cartões. Toque em <b>+ Novo cartão</b> para começar.</div>`;
+  const cred = state.cartoes.filter(ehCredito), ben = state.cartoes.filter(ehBeneficio);
+  grid.innerHTML = state.cartoes.length
+    ? [...cred.map(c => cartaoCredito(c, hoje)), ...ben.map(c => cartaoBeneficio(c, hoje))].join("")
+    : `<div class="cc-vazio">Ainda não tem cartões. Toque em <b>+ Novo cartão</b> para adicionar um cartão de crédito ou de benefício (refeição, alimentação, presente…).</div>`;
   // formulário
   $("card-gasto").hidden = !state.cartoes.length;
   const selC = $("g-cartao"), atual = selC.value;
-  selC.innerHTML = state.cartoes.map(c => `<option value="${esc(c.id)}">${esc(c.nome)}</option>`).join("");
+  const opt = (c) => `<option value="${esc(c.id)}">${esc(c.nome)}${ehBeneficio(c) ? ` (${esc(c.subtipo || "benefício")})` : ""}</option>`;
+  selC.innerHTML = (cred.length ? `<optgroup label="Crédito">${cred.map(opt).join("")}</optgroup>` : "") + (ben.length ? `<optgroup label="Benefícios">${ben.map(opt).join("")}</optgroup>` : "");
   if (atual && state.cartoes.some(c => c.id === atual)) selC.value = atual;
   if (!$("g-parcelas").options.length) $("g-parcelas").innerHTML = Array.from({ length: 24 }, (_, i) => `<option value="${i + 1}">${i ? i + 1 + "x" : "À vista (1x)"}</option>`).join("");
   if (!$("g-data").value) $("g-data").value = hoje;
   previsaoGasto();
-  // tabela da fatura
+  // tabela
   const fc = $("g-filtro-cartao");
   if (!faturaFiltro.cartao || !state.cartoes.some(c => c.id === faturaFiltro.cartao)) faturaFiltro.cartao = state.cartoes[0]?.id || null;
-  fc.innerHTML = state.cartoes.map(c => `<option value="${esc(c.id)}">${esc(c.nome)}</option>`).join(""); fc.value = faturaFiltro.cartao || "";
+  fc.innerHTML = state.cartoes.map(opt).join(""); fc.value = faturaFiltro.cartao || "";
   const c = state.cartoes.find(x => x.id === faturaFiltro.cartao);
   const corpo = $("lista-gastos");
-  if (!c) { $("g-filtro-fatura").innerHTML = ""; corpo.innerHTML = `<tr><td colspan="6" class="muted">Sem cartões.</td></tr>`; $("gastos-total").textContent = ""; $("gastos-resumo").textContent = ""; return; }
+  if (!c) { $("g-filtro-fatura").innerHTML = ""; corpo.innerHTML = `<tr><td colspan="6" class="muted">Sem cartões.</td></tr>`; $("gastos-total").textContent = ""; $("gastos-resumo").textContent = ""; $("gastos-titulo").textContent = "Gastos do cartão"; return; }
+  const linha = (g, parcela, valor) => `<tr>
+      <td>${g.data.slice(8, 10)}/${g.data.slice(5, 7)}</td><td>${esc(g.descricao)}</td><td>${esc(g.categoria)}</td>
+      <td>${parcela}</td><td class="num neg">−${fmt(valor)}</td>
+      <td class="num"><button class="icon-btn" data-gasto-editar="${esc(g.id)}" aria-label="Editar">✏️</button><button class="icon-btn" data-gasto-remover="${esc(g.id)}" aria-label="Remover">🗑️</button></td></tr>`;
+  if (ehBeneficio(c)) {
+    $("gastos-titulo").textContent = "Gastos do cartão";
+    const gs = state.gastosCartao.filter(g => g.cartaoId === c.id);
+    const meses = [...new Set([...gs.map(g => g.data.slice(0, 7)), hoje.slice(0, 7)])].sort();
+    if (!faturaFiltro.ym || !meses.includes(faturaFiltro.ym)) faturaFiltro.ym = hoje.slice(0, 7);
+    const doMesB = (ym) => gs.filter(g => g.data.slice(0, 7) === ym);
+    $("g-filtro-fatura").innerHTML = meses.map(ym => `<option value="${ym}">${nomeMesCurto(ym)} · ${fmt(doMesB(ym).reduce((a, g) => a + g.valor, 0))}</option>`).join("");
+    $("g-filtro-fatura").value = faturaFiltro.ym;
+    const itens = doMesB(faturaFiltro.ym).sort((a, b) => b.data.localeCompare(a.data));
+    corpo.innerHTML = itens.length ? itens.map(g => linha(g, "—", g.valor)).join("") : `<tr><td colspan="6" class="muted">Nenhum gasto neste mês.</td></tr>`;
+    $("gastos-resumo").innerHTML = `${itens.length} gasto(s) · saldo atual ${fmt(saldoBeneficio(c))} <span class="tag-fatura">fora do orçamento</span>`;
+    $("gastos-total").textContent = fmt(itens.reduce((a, g) => a + g.valor, 0));
+    return;
+  }
+  $("gastos-titulo").textContent = "Gastos da fatura";
   const fats = faturasDoCartao(c), aberta = faturaDaCompra(c, hoje);
   const meses = [...new Set([...fats.keys(), aberta])].sort();
   if (!faturaFiltro.ym || !meses.includes(faturaFiltro.ym)) faturaFiltro.ym = aberta;
   $("g-filtro-fatura").innerHTML = meses.map(ym => `<option value="${ym}">Fatura ${nomeMesCurto(ym)}${ym === aberta ? " (aberta)" : ym < aberta ? " (fechada)" : ""} · ${fmt(fats.get(ym)?.total || 0)}</option>`).join("");
   $("g-filtro-fatura").value = faturaFiltro.ym;
   const f = fats.get(faturaFiltro.ym), itens = f ? [...f.itens].sort((a, b) => b.g.data.localeCompare(a.g.data)) : [];
-  corpo.innerHTML = itens.length ? itens.map(it => `<tr>
-      <td>${it.g.data.slice(8, 10)}/${it.g.data.slice(5, 7)}</td><td>${esc(it.g.descricao)}</td><td>${esc(it.g.categoria)}</td>
-      <td>${it.n > 1 ? `${it.k}/${it.n}` : "à vista"}</td><td class="num neg">−${fmt(it.valor)}</td>
-      <td class="num"><button class="icon-btn" data-gasto-editar="${esc(it.g.id)}" aria-label="Editar">✏️</button><button class="icon-btn" data-gasto-remover="${esc(it.g.id)}" aria-label="Remover">🗑️</button></td></tr>`).join("")
-    : `<tr><td colspan="6" class="muted">Nenhum gasto nesta fatura.</td></tr>`;
+  corpo.innerHTML = itens.length ? itens.map(it => linha(it.g, it.n > 1 ? `${it.k}/${it.n}` : "à vista", it.valor)).join("") : `<tr><td colspan="6" class="muted">Nenhum gasto nesta fatura.</td></tr>`;
   const t = state.transacoes.find(x => x.id === idFatura(c.id, faturaFiltro.ym)), venc = vencimentoFatura(c, faturaFiltro.ym);
-  $("gastos-resumo").innerHTML = `${itens.length} gasto(s) · vence a ${venc.split("-").reverse().join("/")}${t && t.pago ? ' <span class="tag-fatura">paga</span>' : ""}`;
+  $("gastos-resumo").innerHTML = `${itens.length} gasto(s) · vence a ${dataBR(venc)}${t && t.pago ? ' <span class="tag-fatura">paga</span>' : ""}`;
   $("gastos-total").textContent = fmt(f ? f.total : 0);
 }
 function previsaoGasto() {
   const c = state.cartoes.find(x => x.id === $("g-cartao").value), d = $("g-data").value, v = Number($("g-valor").value), n = Number($("g-parcelas").value) || 1;
+  $("g-parcelas-wrap").hidden = ehBeneficio(c);
   if (!c || !d) { $("g-previsao").textContent = ""; return; }
-  const ym = faturaDaCompra(c, d), venc = vencimentoFatura(c, ym).split("-").reverse().join("/");
+  if (ehBeneficio(c)) {
+    const s = saldoBeneficio(c) + (gastoEditando ? (state.gastosCartao.find(x => x.id === gastoEditando)?.valor || 0) : 0), fica = s - (v || 0);
+    $("g-previsao").innerHTML = `Desconta do saldo do cartão${v > 0 ? `: fica com <strong class="${fica < 0 ? "neg" : ""}">${fmt(fica)}</strong>` : ` (saldo ${fmt(s)})`}. Não entra no orçamento.${fica < 0 && v > 0 ? " O saldo não chega: a diferença sai de outro meio de pagamento." : ""}`;
+    return;
+  }
+  const ym = faturaDaCompra(c, d), venc = dataBR(vencimentoFatura(c, ym));
   $("g-previsao").textContent = n > 1
     ? `Entra na fatura de ${nomeMesCurto(ym)} (vence a ${venc}) e nas ${n - 1} seguintes${v > 0 ? `: ${n}x de ${fmt(Math.round(v / n * 100) / 100)}` : ""}.`
     : `Entra na fatura de ${nomeMesCurto(ym)}, que vence a ${venc}.`;
 }
 ["g-cartao", "g-data", "g-valor", "g-parcelas"].forEach(id => $(id).addEventListener("input", previsaoGasto));
+$("g-cartao").addEventListener("change", previsaoGasto);
 $("form-gasto").addEventListener("submit", (e) => {
   e.preventDefault();
-  const g = { cartaoId: $("g-cartao").value, data: $("g-data").value, descricao: $("g-descricao").value.trim(), categoria: $("g-categoria").value.trim(), valor: Math.round(Number($("g-valor").value) * 100) / 100, parcelas: Number($("g-parcelas").value) || 1 };
-  if (!g.cartaoId || !g.data || !g.descricao || !(g.valor > 0)) { toast("Preencha cartão, data, descrição e valor."); return; }
+  const c = state.cartoes.find(x => x.id === $("g-cartao").value);
+  const g = { cartaoId: $("g-cartao").value, data: $("g-data").value, descricao: $("g-descricao").value.trim(), categoria: $("g-categoria").value.trim(), valor: Math.round(Number($("g-valor").value) * 100) / 100, parcelas: ehBeneficio(c) ? 1 : (Number($("g-parcelas").value) || 1) };
+  if (!c || !g.data || !g.descricao || !(g.valor > 0)) { toast("Preencha cartão, data, descrição e valor."); return; }
   if (gastoEditando) { const i = state.gastosCartao.findIndex(x => x.id === gastoEditando); if (i > -1) state.gastosCartao[i] = { ...state.gastosCartao[i], ...g }; toast("Gasto atualizado."); }
-  else { state.gastosCartao.push({ id: uid(), ...g }); toast(g.parcelas > 1 ? `Gasto lançado em ${g.parcelas} parcelas.` : "Gasto lançado no cartão."); }
-  const c = state.cartoes.find(x => x.id === g.cartaoId); faturaFiltro = { cartao: g.cartaoId, ym: faturaDaCompra(c, g.data) };
+  else { state.gastosCartao.push({ id: uid(), ...g, criadoEm: new Date().toISOString() }); toast(ehBeneficio(c) ? `Gasto lançado. Saldo do ${c.nome}: ${fmt(saldoBeneficio(c))}.` : g.parcelas > 1 ? `Gasto lançado em ${g.parcelas} parcelas.` : "Gasto lançado no cartão."); }
+  faturaFiltro = { cartao: g.cartaoId, ym: ehBeneficio(c) ? g.data.slice(0, 7) : faturaDaCompra(c, g.data) };
   limparGasto(); sincronizarFaturas(); salvar(); render();
 });
-function limparGasto() { gastoEditando = null; ["g-descricao", "g-categoria", "g-valor"].forEach(id => $(id).value = ""); $("g-parcelas").value = "1"; $("g-data").value = hojeISO(); $("g-salvar").textContent = "Lançar gasto"; $("g-cancelar").hidden = true; $("gasto-titulo").textContent = "Lançar gasto no cartão"; }
+function limparGasto() { gastoEditando = null; ["g-descricao", "g-categoria", "g-valor"].forEach(id => $(id).value = ""); $("g-parcelas").value = "1"; $("g-data").value = hojeISO(); $("g-salvar").textContent = "Lançar gasto"; $("g-cancelar").hidden = true; $("gasto-titulo").textContent = "Lançar gasto num cartão"; }
 $("g-cancelar").addEventListener("click", () => { limparGasto(); previsaoGasto(); });
 $("g-filtro-cartao").addEventListener("change", (e) => { faturaFiltro = { cartao: e.target.value, ym: null }; renderCartoes(); });
 $("g-filtro-fatura").addEventListener("change", (e) => { faturaFiltro.ym = e.target.value; renderCartoes(); });
@@ -1551,36 +1619,64 @@ $("lista-gastos").addEventListener("click", async (e) => {
     state.gastosCartao = state.gastosCartao.filter(x => x.id !== g.id); sincronizarFaturas(); salvar(); render(); toast("Gasto removido.");
   }
 });
-function formCartao(c) {
-  const cor = c?.cor || CORES_CC[state.cartoes.length % CORES_CC.length];
-  abrirModal({ titulo: c ? "Editar cartão" : "Novo cartão de crédito", sub: "A fatura entra no orçamento no dia do vencimento.", ok: c ? "Guardar" : "Adicionar cartão",
-    campos: `<label>Nome do cartão<input type="text" id="cc-nome" placeholder="Ex.: Visa do banco" value="${esc(c?.nome || "")}" required></label>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Dia do fecho<input type="number" id="cc-fecho" min="1" max="31" value="${c?.fecho || ""}" required></label>
+function formCartao(c, tipoNovo) {
+  const tipo = c ? (c.tipo || "credito") : (tipoNovo || "credito"), ben = tipo === "beneficio";
+  const cor = c?.cor || CORES_CC[(state.cartoes.length + (ben ? 1 : 0)) % CORES_CC.length];
+  abrirModal({ titulo: c ? "Editar cartão" : ben ? "Novo cartão de benefício" : "Novo cartão de crédito",
+    sub: ben ? "Refeição, alimentação, presente… Só controla o saldo: os gastos não entram no orçamento." : "A fatura entra no orçamento no dia do vencimento.",
+    ok: c ? "Guardar" : "Adicionar cartão",
+    campos: `${c ? "" : `<div class="seg" role="radiogroup" style="margin-bottom:4px"><label><input type="radio" name="cc-tipo" value="credito" ${ben ? "" : "checked"}><span>Crédito</span></label><label><input type="radio" name="cc-tipo" value="beneficio" ${ben ? "checked" : ""}><span>Benefício</span></label></div>`}
+      <label>Nome do cartão<input type="text" id="cc-nome" placeholder="${ben ? "Ex.: Cartão refeição da empresa" : "Ex.: Visa do banco"}" value="${esc(c?.nome || "")}" required></label>
+      ${ben ? `<label>Tipo de benefício<select id="cc-subtipo">${SUBTIPOS_BEN.map(x => `<option ${x === (c?.subtipo || "Refeição") ? "selected" : ""}>${x}</option>`).join("")}</select></label>
+      <label>Saldo atual do cartão<input type="number" id="cc-saldo" min="0" step="0.01" value="${c ? saldoBeneficio(c) : ""}" placeholder="0,00"></label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Recarga mensal (opcional)<input type="number" id="cc-rec" min="0" step="0.01" value="${c?.recarga?.valor || ""}" placeholder="0,00"></label>
+      <label>Dia da recarga<input type="number" id="cc-recdia" min="1" max="31" value="${c?.recarga?.dia || ""}"></label></div>`
+      : `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Dia do fecho<input type="number" id="cc-fecho" min="1" max="31" value="${c?.fecho || ""}" required></label>
       <label>Dia do vencimento<input type="number" id="cc-venc" min="1" max="31" value="${c?.vencimento || ""}" required></label></div>
-      <label>Limite (opcional)<input type="number" id="cc-limite" min="0" step="0.01" value="${c?.limite || ""}" placeholder="0,00"></label>
+      <label>Limite (opcional)<input type="number" id="cc-limite" min="0" step="0.01" value="${c?.limite || ""}" placeholder="0,00"></label>`}
       <div><span class="muted small">Cor</span><div class="cores-cc">${CORES_CC.map(x => `<label><input type="radio" name="cc-cor" value="${x}" ${x === cor ? "checked" : ""}><span style="background:${x}"></span></label>`).join("")}</div></div>
       ${c ? `<button type="button" class="btn btn-ghost" id="cc-apagar" style="color:var(--neg);margin-top:6px">Apagar este cartão</button>` : ""}`,
     onOk: () => {
-      const nome = $("cc-nome").value.trim(), fecho = Number($("cc-fecho").value), venc = Number($("cc-venc").value);
-      if (!nome || !(fecho >= 1 && fecho <= 31) || !(venc >= 1 && venc <= 31)) { toast("Preencha o nome e os dias (1 a 31)."); return false; }
-      const dados = { nome, fecho, vencimento: venc, limite: Number($("cc-limite").value) || 0, cor: (document.querySelector('input[name="cc-cor"]:checked') || {}).value || cor };
+      const nome = $("cc-nome").value.trim(), corSel = (document.querySelector('input[name="cc-cor"]:checked') || {}).value || cor;
+      if (!nome) { toast("Dê um nome ao cartão."); return false; }
+      let dados;
+      if (ben) {
+        const rec = Number($("cc-rec").value) || 0, dia = Number($("cc-recdia").value) || 0;
+        if (rec > 0 && !(dia >= 1 && dia <= 31)) { toast("Indique o dia da recarga (1 a 31)."); return false; }
+        const novoSaldo = Number($("cc-saldo").value) || 0;
+        dados = { nome, tipo: "beneficio", subtipo: $("cc-subtipo").value, cor: corSel, recarga: { valor: rec, dia } };
+        // só reinicia o saldo se a pessoa o mudou (ou se é um cartão novo)
+        if (!c || Math.abs(novoSaldo - saldoBeneficio(c)) > 0.004) Object.assign(dados, { saldoInicial: novoSaldo, saldoData: hojeISO(), saldoEm: new Date().toISOString() });
+      } else {
+        const fecho = Number($("cc-fecho").value), venc = Number($("cc-venc").value);
+        if (!(fecho >= 1 && fecho <= 31) || !(venc >= 1 && venc <= 31)) { toast("Preencha os dias do fecho e do vencimento (1 a 31)."); return false; }
+        dados = { nome, tipo: "credito", fecho, vencimento: venc, limite: Number($("cc-limite").value) || 0, cor: corSel };
+      }
       if (c) Object.assign(c, dados); else { const novo = { id: uid(), ...dados }; state.cartoes.push(novo); faturaFiltro = { cartao: novo.id, ym: null }; }
-      sincronizarFaturas(); salvar(); render(); toast(c ? "Cartão atualizado." : "Cartão adicionado. Já pode lançar gastos.");
+      sincronizarFaturas(); salvar(); render();
+      toast(c ? "Cartão atualizado." : ben ? "Cartão de benefício adicionado. Lance os gastos para acompanhar o saldo." : "Cartão adicionado. Já pode lançar gastos.");
     } });
+  document.querySelectorAll('input[name="cc-tipo"]').forEach(r => r.addEventListener("change", () => { fecharModal(); formCartao(null, r.value); }));
   const ap = $("cc-apagar");
   if (ap) ap.addEventListener("click", async () => {
     fecharModal();
     const n = state.gastosCartao.filter(g => g.cartaoId === c.id).length;
-    if (!await perguntar(`Apagar o cartão "${c.nome}"${n ? ` e os ${n} gastos lançados nele` : ""}? As faturas já pagas ficam no histórico.`, "Apagar")) return;
+    if (!await perguntar(`Apagar o cartão "${c.nome}"${n ? ` e os ${n} gastos lançados nele` : ""}?${ehCredito(c) ? " As faturas já pagas ficam no histórico." : ""}`, "Apagar")) return;
     state.cartoes = state.cartoes.filter(x => x.id !== c.id); state.gastosCartao = state.gastosCartao.filter(g => g.cartaoId !== c.id);
     sincronizarFaturas(); salvar(); render(); toast("Cartão apagado.");
   });
 }
+function acertarSaldoBeneficio(c) {
+  abrirModal({ titulo: `Saldo do ${c.nome}`, sub: "Escreva o saldo que aparece na app do cartão.", ok: "Guardar",
+    campos: `<label>Saldo atual<input type="number" id="cb-saldo" min="0" step="0.01" value="${saldoBeneficio(c)}"></label>`,
+    onOk: () => { c.saldoInicial = Number($("cb-saldo").value) || 0; c.saldoData = hojeISO(); c.saldoEm = new Date().toISOString(); salvar(); render(); toast("Saldo do cartão atualizado."); } });
+}
 $("btn-novo-cartao").addEventListener("click", () => formCartao(null));
 $("cartoes-grid").addEventListener("click", (e) => {
-  const ed = e.target.closest("[data-cc-editar]"), ver = e.target.closest("[data-cc-ver]");
+  const ed = e.target.closest("[data-cc-editar]"), ver = e.target.closest("[data-cc-ver]"), sd = e.target.closest("[data-cc-saldo]");
   if (ed) formCartao(state.cartoes.find(c => c.id === ed.dataset.ccEditar));
   if (ver) abrirFatura(ver.dataset.ccVer, null);
+  if (sd) acertarSaldoBeneficio(state.cartoes.find(c => c.id === sd.dataset.ccSaldo));
 });
 
 /* ---------- Mercado: as 6 maiores criptomoedas (CoinGecko, API pública) ---------- */

@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0b0f0d">
-  <link rel="stylesheet" href="styles.css?v=34">
+  <link rel="stylesheet" href="styles.css?v=35">
   <script>try{document.documentElement.dataset.tema=localStorage.getItem("fin_tema")||"roxo"}catch(e){document.documentElement.dataset.tema="roxo"}</script>
 </head>
 <body>
@@ -182,19 +182,19 @@
     <section class="view" id="view-cartoes" hidden>
       <div class="card">
         <div class="card-head"><h3>Os meus cartões</h3><button class="btn btn-sm btn-primary" id="btn-novo-cartao" type="button">+ Novo cartão</button></div>
-        <p class="muted small">Cada fatura entra no orçamento como uma despesa no dia do vencimento. Compras a partir do dia do fecho vão para a fatura seguinte.</p>
+        <p class="muted small"><b>Crédito:</b> cada fatura entra no orçamento como uma despesa no dia do vencimento; compras a partir do dia do fecho vão para a fatura seguinte. <b>Benefícios</b> (refeição, alimentação, presente…): só controlam o saldo do cartão, os gastos não entram no orçamento.</p>
         <div class="cartoes-grid" id="cartoes-grid"></div>
       </div>
 
       <div class="card" id="card-gasto">
-        <div class="card-head"><h3 id="gasto-titulo">Lançar gasto no cartão</h3></div>
+        <div class="card-head"><h3 id="gasto-titulo">Lançar gasto num cartão</h3></div>
         <form id="form-gasto" class="form-grid">
           <label>Cartão<select id="g-cartao" required></select></label>
           <label>Data da compra<input type="date" id="g-data" required></label>
           <label>Descrição<input type="text" id="g-descricao" placeholder="Ex.: Supermercado" required></label>
           <label>Categoria<input type="text" id="g-categoria" list="lista-categorias" placeholder="Ex.: Mercado" required></label>
           <label>Valor total<input type="number" step="0.01" min="0.01" id="g-valor" placeholder="0,00" required></label>
-          <label>Parcelas<select id="g-parcelas"></select></label>
+          <label id="g-parcelas-wrap">Parcelas<select id="g-parcelas"></select></label>
           <p class="muted small wide" id="g-previsao" style="margin:0"></p>
           <div class="form-actions">
             <button type="button" class="btn btn-ghost" id="g-cancelar" hidden>Cancelar</button>
@@ -205,7 +205,7 @@
 
       <div class="card">
         <div class="card-head">
-          <h3>Gastos da fatura</h3>
+          <h3 id="gastos-titulo">Gastos da fatura</h3>
           <div class="filters">
             <select id="g-filtro-cartao" aria-label="Cartão"></select>
             <select id="g-filtro-fatura" aria-label="Fatura"></select>
@@ -374,6 +374,6 @@
     </form>
   </div>
   <div id="toast" class="toast" hidden></div>
-  <script src="app.js?v=34"></script>
+  <script src="app.js?v=35"></script>
 </body>
 </html>

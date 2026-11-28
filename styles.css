@@ -473,3 +473,8 @@ details.plano tr.pago td { opacity: .5; }
 @media (prefers-reduced-motion: reduce) { .cons-avatar-btn .avatar-zuli .zuli { animation: none; } }
 .cons-mini { width: 42px; height: 42px; flex: none; border-radius: 50%; background: #f3eaff; display: grid; place-items: center; padding: 3px; }
 .cons-mini .zuli { width: 100%; height: 100%; }
+
+.cc-ben { background: linear-gradient(135deg, color-mix(in srgb, var(--cc) 85%, #fff), var(--cc)); }
+.cc-ben .cc-nome::before { content: "🎟 "; }
+.cc-acoes { flex-wrap: wrap; justify-content: flex-end; }
+.seg input[value="credito"]:checked + span, .seg input[value="beneficio"]:checked + span { background: var(--brand); color: #fff; }
