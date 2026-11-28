@@ -792,6 +792,32 @@ function mascote(humor = "normal") {
   ${sobr}${olhos}${bico}<path d="M41 88 v5 M38 93 h7 M59 88 v5 M56 93 h7" stroke="#f2bb5c" stroke-width="2.6" stroke-linecap="round"/></svg>`;
 }
 
+/* ---------- Notícias do Zuli: títulos de economia da região da moeda (noticias.json, gerado pelo GitHub Actions) ---------- */
+const REGIAO_MOEDA = { EUR: "pt", GBP: "pt", BRL: "br", USD: "br" };
+const NOT_KEY = "zf_noticias";
+let noticiasCarregando = false;
+function haQuanto(iso) {
+  if (!iso) return ""; const min = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  return min < 60 ? `há ${min || 1} min` : min < 60 * 24 ? `há ${Math.round(min / 60)} h` : new Date(iso).toLocaleDateString("pt-PT", { day: "numeric", month: "short" });
+}
+function desenharNoticias(dados) {
+  const el = $("cons-noticias"), reg = dados && dados.regioes && dados.regioes[REGIAO_MOEDA[MOEDA] || "pt"];
+  const itens = (reg && reg.itens || []).slice(0, 3);
+  el.hidden = !itens.length; if (!itens.length) return;
+  el.innerHTML = `<div class="cn-head">📰 Notícias de economia · ${esc(reg.nome)}</div>` + itens.map(n =>
+    `<a class="cn-item" href="${esc(n.l)}" target="_blank" rel="noopener noreferrer"><span>${esc(n.t)}</span><small>${esc(n.f)}${n.d ? " · " + haQuanto(n.d) : ""}</small></a>`).join("");
+}
+async function carregarNoticias() {
+  let cache = null; try { cache = JSON.parse(LS.get(NOT_KEY) || "null"); } catch (e) {}
+  desenharNoticias(cache && cache.dados);
+  if (noticiasCarregando || (cache && Date.now() - cache.em < 60 * 60 * 1000)) return;
+  noticiasCarregando = true;
+  try {
+    const r = await fetch("noticias.json?t=" + Date.now(), { cache: "no-store" });
+    if (r.ok) { const dados = await r.json(); LS.set(NOT_KEY, JSON.stringify({ em: Date.now(), dados })); desenharNoticias(dados); }
+  } catch (e) {} finally { noticiasCarregando = false; }
+}
+
 let consMostrarTodos = false;
 const CONS_KEY = "fin_conselheiro_fechado";
 function renderConselheiro() {
@@ -803,6 +829,7 @@ function renderConselheiro() {
   const sc = $("cons-score"); sc.className = "cons-score " + score[0]; sc.textContent = score[1];
   const humor = score[0] === "critico" ? "alerta" : score[0] === "bom" ? "feliz" : "normal";
   if ($("cons-avatar").dataset.humor !== humor) { $("cons-avatar").innerHTML = mascote(humor); $("cons-avatar").dataset.humor = humor; $("cons-mini").innerHTML = mascote(humor); }
+  carregarNoticias();
   const cm = comprometimento(mesDe(hojeISO())), rd = $("cons-renda");
   rd.hidden = !cm || cm.fixo <= 0;
   if (cm && cm.fixo > 0) rd.innerHTML = `<span>Renda comprometida</span><div class="renda-barra"><i style="width:${Math.min(100, cm.pct)}%" class="${cm.pct > 70 ? "neg" : cm.pct > 50 ? "warn" : "pos"}"></i><b style="left:70%"></b></div><strong class="${cm.pct > 70 ? "neg" : ""}">${cm.pct}%</strong>`;
@@ -1843,7 +1870,7 @@ $("btn-gasto-rapido").addEventListener("click", gastoRapido);
 /* ---------- Ocultar valores (borrar) ---------- */
 // Marca cada valor em € ou R$ do ecrã com <span class="money">; com o modo privado ligado ficam borrados.
 const RE_VALOR = /(?:[+\-−]\s?)?(?:(?:R\$|US\$|\$|£|€)\s?\d[\d.,\u00a0\u202f]*\d|\d[\d.,\u00a0\u202f]*\d?\s?(?:€|£|US\$|R\$|\$))/g;
-const SALTAR = ".vz,.mercado,script,style,svg,input,textarea,select,option,.euro-card,#fx-pill,#modal,#login-section";
+const SALTAR = ".vz,.mercado,.cons-noticias,script,style,svg,input,textarea,select,option,.euro-card,#fx-pill,#modal,#login-section";
 function marcarValores(raiz) {
   const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, { acceptNode: (n) => {
     if (!n.nodeValue || !/\d/.test(n.nodeValue) || !/[€$£]/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
@@ -1942,7 +1969,7 @@ $("fx-pill").addEventListener("click", () => mostrarView("dados"));
 // Tema (guardado neste aparelho)
 function aplicarTema(t) { document.documentElement.dataset.tema = t; LS.set("fin_tema", t); document.querySelectorAll("#tema-opcoes button").forEach(b => b.classList.toggle("on", b.dataset.tema === t)); try { render(); } catch (e) {} }
 $("pref-nome").addEventListener("change", () => { state.config.nome = $("pref-nome").value.trim(); salvar(); render(); });
-$("pref-moeda").addEventListener("change", () => { state.config.moeda = $("pref-moeda").value; definirMoeda(state.config.moeda); salvar(); render(); toast("Moeda alterada. Os valores não são convertidos, só o símbolo."); });
+$("pref-moeda").addEventListener("change", () => { state.config.moeda = $("pref-moeda").value; definirMoeda(state.config.moeda); LS.del(NOT_KEY); salvar(); render(); toast("Moeda alterada. Os valores não são convertidos, só o símbolo."); });
 $("btn-mercado").addEventListener("click", () => renderMercado(true));
 $("tema-opcoes").addEventListener("click", (e) => { const b = e.target.closest("button[data-tema]"); if (b) aplicarTema(b.dataset.tema); });
 document.querySelectorAll("#tema-opcoes button").forEach(b => b.classList.toggle("on", b.dataset.tema === (document.documentElement.dataset.tema || "roxo")));

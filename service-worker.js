@@ -1,5 +1,5 @@
 // Cache simples para o app funcionar offline. Os dados ficam no localStorage, não aqui.
-const CACHE = "zazzoufinance-v7";
+const CACHE = "zazzoufinance-v8";
 const FICHEIROS = ["./", "./index.html", "./styles.css?v=31", "./app.js?v=31", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -10,7 +10,7 @@ self.addEventListener("activate", (e) => {
 });
 // Rede primeiro (para receber atualizações), cache se estiver offline.
 self.addEventListener("fetch", (e) => {
-  if (e.request.method !== "GET" || e.request.url.includes("tokens.json") || e.request.url.includes("coingecko")) return;
+  if (e.request.method !== "GET" || e.request.url.includes("tokens.json") || e.request.url.includes("noticias.json") || e.request.url.includes("coingecko")) return;
   e.respondWith(
     fetch(e.request)
       .then((r) => { const copia = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copia)); return r; })
