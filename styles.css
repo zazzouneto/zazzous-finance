@@ -433,3 +433,26 @@ details.plano tr.pago td { opacity: .5; }
 .cripto-vazio { padding: 24px 0; text-align: center; color: var(--muted); }
 .mercado-aviso { margin-top: 8px; }
 @media (max-width: 480px) { .cripto { grid-template-columns: 34px minmax(0, 1fr) 64px auto; gap: 8px; } .cripto svg { width: 64px; } .cripto .precos b { font-size: 15px; } }
+
+/* Cartões de crédito */
+.cartoes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 12px; }
+.cc { position: relative; border-radius: 18px; padding: 18px; color: #fff; background: linear-gradient(135deg, var(--cc, #6a12c4), color-mix(in srgb, var(--cc, #6a12c4) 70%, #000)); box-shadow: 0 10px 24px rgba(40,10,70,.18); display: grid; gap: 10px; min-height: 170px; }
+.cc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.cc-nome { font-weight: 700; font-size: 17px; }
+.cc-dias { font-size: 12px; opacity: .85; }
+.cc-valor { font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+.cc-sub { font-size: 12.5px; opacity: .9; }
+.cc-barra { height: 6px; border-radius: 999px; background: rgba(255,255,255,.25); overflow: hidden; }
+.cc-barra i { display: block; height: 100%; background: #fff; border-radius: 999px; }
+.cc-acoes { display: flex; gap: 6px; }
+.cc-acoes button { background: rgba(255,255,255,.18); color: #fff; border: 0; border-radius: 999px; padding: 6px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+.cc-acoes button:hover { background: rgba(255,255,255,.3); }
+.cc-vazio { padding: 22px; border: 1.5px dashed var(--border); border-radius: 18px; text-align: center; color: var(--muted); }
+.cores-cc { display: flex; gap: 8px; flex-wrap: wrap; }
+.cores-cc label { display: inline-flex !important; cursor: pointer; }
+.cores-cc input { position: absolute; opacity: 0; }
+.cores-cc span { width: 28px; height: 28px; border-radius: 50%; border: 3px solid transparent; }
+.cores-cc input:checked + span { border-color: var(--text); }
+.tag-fatura { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--brand); font-weight: 600; margin-left: 6px; }
+
+@media (max-width: 560px) { #view-cartoes table th:nth-child(3), #view-cartoes table td:nth-child(3) { display: none; } #view-cartoes tfoot td:first-child { white-space: normal; } }

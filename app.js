@@ -57,7 +57,7 @@ const dataCurta = (d) => `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}`;
 
 /* ---------- Estado ---------- */
 function estadoVazio() {
-  return { versao: 2, transacoes: [], orcamentos: [], metas: [], config: { saldoInicial: { valor: 0, data: "" }, cambio: { valor: 6, data: "", fonte: "" }, saldoReal: null, ultimoBackup: "" } };
+  return { versao: 2, transacoes: [], orcamentos: [], metas: [], cartoes: [], gastosCartao: [], config: { saldoInicial: { valor: 0, data: "" }, cambio: { valor: 6, data: "", fonte: "" }, saldoReal: null, ultimoBackup: "" } };
 }
 function normalizarTransacao(t) {
   return {
@@ -75,6 +75,7 @@ function normalizarTransacao(t) {
     pago: !!t.pago,
     pagoEm: t.pagoEm || "",
     valorPrevisto: t.valorPrevisto != null ? Number(t.valorPrevisto) : null,
+    ...(t.cartaoId ? { cartaoId: String(t.cartaoId), faturaMes: String(t.faturaMes || "") } : {}),
   };
 }
 function normalizarMeta(m) {
@@ -90,7 +91,7 @@ function carregar() {
     if (raw) {
       const s = JSON.parse(raw);
       const base = estadoVazio();
-      return { ...base, ...s, config: { ...base.config, ...(s.config || {}) }, transacoes: (s.transacoes || []).map(normalizarTransacao), metas: (s.metas || []).map(normalizarMeta) };
+      return { ...base, ...s, config: { ...base.config, ...(s.config || {}) }, transacoes: (s.transacoes || []).map(normalizarTransacao), metas: (s.metas || []).map(normalizarMeta), cartoes: s.cartoes || [], gastosCartao: s.gastosCartao || [] };
     }
     // migração da versão antiga (chave "transacoes")
     const antigas = JSON.parse(LS.get("transacoes") || "[]");
@@ -831,6 +832,7 @@ function atualizarConv() {
 function editarTransacao(id) {
   const t = state.transacoes.find(x => x.id === id);
   if (!t) return;
+  if (t.origem === "fatura") { abrirFatura(t.cartaoId, t.faturaMes); return; }
   document.querySelector(`input[name="tipo"][value="${t.tipo}"]`).checked = true;
   $("f-data").value = t.data; $("f-pago-wrap").hidden = true;
   $("f-descricao").value = t.descricao;
@@ -1341,6 +1343,10 @@ async function importar() {
       i === -1 ? state.metas.push(item) : (state.metas[i] = item);
     });
     if (dados.config && dados.config.saldoInicial) state.config.saldoInicial = dados.config.saldoInicial;
+    for (const [k, lista] of [["cartoes", dados.cartoes], ["gastosCartao", dados.gastosCartao]]) (lista || []).forEach(x => {
+      const i = state[k].findIndex(y => y.id === x.id); i === -1 ? state[k].push(x) : (state[k][i] = x);
+    });
+    sincronizarFaturas();
     if (dados.config && dados.config.saldoReal) state.config.saldoReal = dados.config.saldoReal;
     if (dados.config && dados.config.cambio && substituir) state.config.cambio = dados.config.cambio;
     aplicarCambio();
@@ -1362,7 +1368,7 @@ function mostrarView(v) {
   viewAtual = v;
   document.querySelectorAll(".view").forEach(s => (s.hidden = s.id !== `view-${v}`));
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("active", b.dataset.view === v));
-  $("monthbar").hidden = v === "metas" || v === "dados" || v === "mercado";
+  $("monthbar").hidden = v === "metas" || v === "dados" || v === "mercado" || v === "cartoes";
   render();
   window.scrollTo({ top: 0 });
 }
@@ -1375,7 +1381,166 @@ function render() {
   if (viewAtual === "metas") renderMetas();
   if (viewAtual === "dados") renderDados();
   if (viewAtual === "mercado") renderMercado();
+  if (viewAtual === "cartoes") renderCartoes();
 }
+
+/* ---------- Cartões de crédito ----------
+   state.cartoes: {id, nome, fecho (dia), vencimento (dia), limite, cor}
+   state.gastosCartao: {id, cartaoId, data, descricao, categoria, valor (total), parcelas}
+   Cada fatura com gastos vira uma despesa normal em state.transacoes (origem "fatura"),
+   no dia do vencimento: entra no previsto do mês, nos alertas, na agenda e pode ser marcada como paga. */
+const CORES_CC = ["#6a12c4", "#0f766e", "#1d4ed8", "#b45309", "#be123c", "#111827"];
+const nomeMesCurto = (ym) => nomeMes(ym);
+function diaNoMes(ym, dia) { const [a, m] = ym.split("-").map(Number); const ult = new Date(a, m, 0).getDate(); return `${ym}-${String(Math.min(dia, ult)).padStart(2, "0")}`; }
+function mesSeguinte(ym, n = 1) { return somarMesesData(ym + "-01", n).slice(0, 7); }
+// Mês em que fecha a fatura onde cai uma compra feita em `data`.
+function faturaDaCompra(c, data) { const ym = data.slice(0, 7), dia = Number(data.slice(8, 10)); return dia >= Number(c.fecho) ? mesSeguinte(ym) : ym; }
+// Data de vencimento da fatura que fecha no mês `ym`.
+function vencimentoFatura(c, ym) { return diaNoMes(Number(c.vencimento) > Number(c.fecho) ? ym : mesSeguinte(ym), Number(c.vencimento)); }
+function parcelasDoGasto(c, g) {
+  const n = Math.max(1, Number(g.parcelas) || 1), total = Math.round(g.valor * 100), base = Math.floor(total / n);
+  const ym0 = faturaDaCompra(c, g.data);
+  return Array.from({ length: n }, (_, k) => ({ ym: mesSeguinte(ym0, k), k: k + 1, n, valor: (k === n - 1 ? total - base * (n - 1) : base) / 100 }));
+}
+function faturasDoCartao(c) {
+  const m = new Map();
+  state.gastosCartao.filter(g => g.cartaoId === c.id).forEach(g => parcelasDoGasto(c, g).forEach(p => {
+    const f = m.get(p.ym) || { ym: p.ym, total: 0, itens: [] };
+    f.total = Math.round((f.total + p.valor) * 100) / 100; f.itens.push({ g, ...p }); m.set(p.ym, f);
+  }));
+  return m;
+}
+const idFatura = (cid, ym) => `fat-${cid}-${ym}`;
+function sincronizarFaturas() {
+  const vivos = new Set();
+  for (const c of state.cartoes) {
+    for (const f of faturasDoCartao(c).values()) {
+      const id = idFatura(c.id, f.ym), venc = vencimentoFatura(c, f.ym); vivos.add(id);
+      let t = state.transacoes.find(x => x.id === id);
+      const dados = { data: venc, descricao: `Fatura ${c.nome}`, tipo: "despesa", categoria: "Cartão de crédito", vencimento: Number(venc.slice(8, 10)), origem: "fatura", cartaoId: c.id, faturaMes: f.ym };
+      if (!t) { state.transacoes.push(normalizarTransacao({ id, ...dados, valor: f.total, nota: `Fecha em ${diaNoMes(f.ym, Number(c.fecho)).split("-").reverse().join("/")}` })); continue; }
+      Object.assign(t, dados);
+      if (!t.pago) t.valor = f.total;
+      else if (Math.abs(t.valor - f.total) > 0.004) t.nota = `Paga ${fmt(t.valor)}; gastos lançados somam ${fmt(f.total)}`;
+    }
+  }
+  state.transacoes = state.transacoes.filter(t => t.origem !== "fatura" || vivos.has(t.id) || t.pago);
+}
+let gastoEditando = null, faturaFiltro = { cartao: null, ym: null };
+function abrirFatura(cid, ym) { faturaFiltro = { cartao: cid, ym }; mostrarView("cartoes"); setTimeout(() => document.querySelector("#lista-gastos")?.closest(".card")?.scrollIntoView({ behavior: "smooth" }), 60); }
+function usoDoCartao(c) {
+  let usado = 0; for (const f of faturasDoCartao(c).values()) { const t = state.transacoes.find(x => x.id === idFatura(c.id, f.ym)); if (!t || !t.pago) usado += f.total; }
+  return Math.round(usado * 100) / 100;
+}
+function renderCartoes() {
+  const hoje = hojeISO(), grid = $("cartoes-grid");
+  grid.innerHTML = state.cartoes.length ? state.cartoes.map(c => {
+    const ym = faturaDaCompra(c, hoje), f = faturasDoCartao(c).get(ym), venc = vencimentoFatura(c, ym), usado = usoDoCartao(c);
+    const pct = c.limite > 0 ? Math.min(100, usado / c.limite * 100) : 0;
+    return `<div class="cc" style="--cc:${esc(c.cor || CORES_CC[0])}">
+      <div class="cc-top"><div><div class="cc-nome">${esc(c.nome)}</div><div class="cc-dias">Fecha dia ${c.fecho} · vence dia ${c.vencimento}</div></div>
+        <div class="cc-acoes"><button type="button" data-cc-ver="${esc(c.id)}">Ver gastos</button><button type="button" data-cc-editar="${esc(c.id)}" aria-label="Editar ${esc(c.nome)}">✏️</button></div></div>
+      <div><div class="cc-sub">Fatura aberta (${nomeMesCurto(ym)})</div><div class="cc-valor">${fmt(f ? f.total : 0)}</div><div class="cc-sub">Vence a ${venc.split("-").reverse().join("/")}</div></div>
+      ${c.limite > 0 ? `<div><div class="cc-barra"><i style="width:${pct.toFixed(1)}%"></i></div><div class="cc-sub" style="margin-top:4px">Usado ${fmt(usado)} de ${fmt(c.limite)} · disponível ${fmt(Math.max(0, c.limite - usado))}</div></div>` : ""}
+    </div>`;
+  }).join("") : `<div class="cc-vazio">Ainda não tem cartões. Toque em <b>+ Novo cartão</b> para começar.</div>`;
+  // formulário
+  $("card-gasto").hidden = !state.cartoes.length;
+  const selC = $("g-cartao"), atual = selC.value;
+  selC.innerHTML = state.cartoes.map(c => `<option value="${esc(c.id)}">${esc(c.nome)}</option>`).join("");
+  if (atual && state.cartoes.some(c => c.id === atual)) selC.value = atual;
+  if (!$("g-parcelas").options.length) $("g-parcelas").innerHTML = Array.from({ length: 24 }, (_, i) => `<option value="${i + 1}">${i ? i + 1 + "x" : "À vista (1x)"}</option>`).join("");
+  if (!$("g-data").value) $("g-data").value = hoje;
+  previsaoGasto();
+  // tabela da fatura
+  const fc = $("g-filtro-cartao");
+  if (!faturaFiltro.cartao || !state.cartoes.some(c => c.id === faturaFiltro.cartao)) faturaFiltro.cartao = state.cartoes[0]?.id || null;
+  fc.innerHTML = state.cartoes.map(c => `<option value="${esc(c.id)}">${esc(c.nome)}</option>`).join(""); fc.value = faturaFiltro.cartao || "";
+  const c = state.cartoes.find(x => x.id === faturaFiltro.cartao);
+  const corpo = $("lista-gastos");
+  if (!c) { $("g-filtro-fatura").innerHTML = ""; corpo.innerHTML = `<tr><td colspan="6" class="muted">Sem cartões.</td></tr>`; $("gastos-total").textContent = ""; $("gastos-resumo").textContent = ""; return; }
+  const fats = faturasDoCartao(c), aberta = faturaDaCompra(c, hoje);
+  const meses = [...new Set([...fats.keys(), aberta])].sort();
+  if (!faturaFiltro.ym || !meses.includes(faturaFiltro.ym)) faturaFiltro.ym = aberta;
+  $("g-filtro-fatura").innerHTML = meses.map(ym => `<option value="${ym}">Fatura ${nomeMesCurto(ym)}${ym === aberta ? " (aberta)" : ym < aberta ? " (fechada)" : ""} · ${fmt(fats.get(ym)?.total || 0)}</option>`).join("");
+  $("g-filtro-fatura").value = faturaFiltro.ym;
+  const f = fats.get(faturaFiltro.ym), itens = f ? [...f.itens].sort((a, b) => b.g.data.localeCompare(a.g.data)) : [];
+  corpo.innerHTML = itens.length ? itens.map(it => `<tr>
+      <td>${it.g.data.split("-").reverse().join("/")}</td><td>${esc(it.g.descricao)}</td><td>${esc(it.g.categoria)}</td>
+      <td>${it.n > 1 ? `${it.k}/${it.n}` : "à vista"}</td><td class="num neg">−${fmt(it.valor)}</td>
+      <td class="num"><button class="icon-btn" data-gasto-editar="${esc(it.g.id)}" aria-label="Editar">✏️</button><button class="icon-btn" data-gasto-remover="${esc(it.g.id)}" aria-label="Remover">🗑️</button></td></tr>`).join("")
+    : `<tr><td colspan="6" class="muted">Nenhum gasto nesta fatura.</td></tr>`;
+  const t = state.transacoes.find(x => x.id === idFatura(c.id, faturaFiltro.ym)), venc = vencimentoFatura(c, faturaFiltro.ym);
+  $("gastos-resumo").innerHTML = `${itens.length} gasto(s) · vence a ${venc.split("-").reverse().join("/")}${t && t.pago ? ' <span class="tag-fatura">paga</span>' : ""}`;
+  $("gastos-total").textContent = fmt(f ? f.total : 0);
+}
+function previsaoGasto() {
+  const c = state.cartoes.find(x => x.id === $("g-cartao").value), d = $("g-data").value, v = Number($("g-valor").value), n = Number($("g-parcelas").value) || 1;
+  if (!c || !d) { $("g-previsao").textContent = ""; return; }
+  const ym = faturaDaCompra(c, d), venc = vencimentoFatura(c, ym).split("-").reverse().join("/");
+  $("g-previsao").textContent = n > 1
+    ? `Entra na fatura de ${nomeMesCurto(ym)} (vence a ${venc}) e nas ${n - 1} seguintes${v > 0 ? `: ${n}x de ${fmt(Math.round(v / n * 100) / 100)}` : ""}.`
+    : `Entra na fatura de ${nomeMesCurto(ym)}, que vence a ${venc}.`;
+}
+["g-cartao", "g-data", "g-valor", "g-parcelas"].forEach(id => $(id).addEventListener("input", previsaoGasto));
+$("form-gasto").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const g = { cartaoId: $("g-cartao").value, data: $("g-data").value, descricao: $("g-descricao").value.trim(), categoria: $("g-categoria").value.trim(), valor: Math.round(Number($("g-valor").value) * 100) / 100, parcelas: Number($("g-parcelas").value) || 1 };
+  if (!g.cartaoId || !g.data || !g.descricao || !(g.valor > 0)) { toast("Preencha cartão, data, descrição e valor."); return; }
+  if (gastoEditando) { const i = state.gastosCartao.findIndex(x => x.id === gastoEditando); if (i > -1) state.gastosCartao[i] = { ...state.gastosCartao[i], ...g }; toast("Gasto atualizado."); }
+  else { state.gastosCartao.push({ id: uid(), ...g }); toast(g.parcelas > 1 ? `Gasto lançado em ${g.parcelas} parcelas.` : "Gasto lançado no cartão."); }
+  const c = state.cartoes.find(x => x.id === g.cartaoId); faturaFiltro = { cartao: g.cartaoId, ym: faturaDaCompra(c, g.data) };
+  limparGasto(); sincronizarFaturas(); salvar(); render();
+});
+function limparGasto() { gastoEditando = null; ["g-descricao", "g-categoria", "g-valor"].forEach(id => $(id).value = ""); $("g-parcelas").value = "1"; $("g-data").value = hojeISO(); $("g-salvar").textContent = "Lançar gasto"; $("g-cancelar").hidden = true; $("gasto-titulo").textContent = "Lançar gasto no cartão"; }
+$("g-cancelar").addEventListener("click", () => { limparGasto(); previsaoGasto(); });
+$("g-filtro-cartao").addEventListener("change", (e) => { faturaFiltro = { cartao: e.target.value, ym: null }; renderCartoes(); });
+$("g-filtro-fatura").addEventListener("change", (e) => { faturaFiltro.ym = e.target.value; renderCartoes(); });
+$("lista-gastos").addEventListener("click", async (e) => {
+  const ed = e.target.closest("[data-gasto-editar]"), rm = e.target.closest("[data-gasto-remover]");
+  if (ed) {
+    const g = state.gastosCartao.find(x => x.id === ed.dataset.gastoEditar); if (!g) return;
+    gastoEditando = g.id; $("g-cartao").value = g.cartaoId; $("g-data").value = g.data; $("g-descricao").value = g.descricao; $("g-categoria").value = g.categoria; $("g-valor").value = g.valor; $("g-parcelas").value = String(g.parcelas || 1);
+    $("g-salvar").textContent = "Guardar"; $("g-cancelar").hidden = false; $("gasto-titulo").textContent = "Editar gasto"; previsaoGasto();
+    $("card-gasto").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  if (rm) {
+    const g = state.gastosCartao.find(x => x.id === rm.dataset.gastoRemover); if (!g) return;
+    if (!await perguntar(`Remover "${g.descricao}" (${fmt(g.valor)}${g.parcelas > 1 ? `, todas as ${g.parcelas} parcelas` : ""})?`, "Remover")) return;
+    state.gastosCartao = state.gastosCartao.filter(x => x.id !== g.id); sincronizarFaturas(); salvar(); render(); toast("Gasto removido.");
+  }
+});
+function formCartao(c) {
+  const cor = c?.cor || CORES_CC[state.cartoes.length % CORES_CC.length];
+  abrirModal({ titulo: c ? "Editar cartão" : "Novo cartão de crédito", sub: "A fatura entra no orçamento no dia do vencimento.", ok: c ? "Guardar" : "Adicionar cartão",
+    campos: `<label>Nome do cartão<input type="text" id="cc-nome" placeholder="Ex.: Visa do banco" value="${esc(c?.nome || "")}" required></label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Dia do fecho<input type="number" id="cc-fecho" min="1" max="31" value="${c?.fecho || ""}" required></label>
+      <label>Dia do vencimento<input type="number" id="cc-venc" min="1" max="31" value="${c?.vencimento || ""}" required></label></div>
+      <label>Limite (opcional)<input type="number" id="cc-limite" min="0" step="0.01" value="${c?.limite || ""}" placeholder="0,00"></label>
+      <div><span class="muted small">Cor</span><div class="cores-cc">${CORES_CC.map(x => `<label><input type="radio" name="cc-cor" value="${x}" ${x === cor ? "checked" : ""}><span style="background:${x}"></span></label>`).join("")}</div></div>
+      ${c ? `<button type="button" class="btn btn-ghost" id="cc-apagar" style="color:var(--neg);margin-top:6px">Apagar este cartão</button>` : ""}`,
+    onOk: () => {
+      const nome = $("cc-nome").value.trim(), fecho = Number($("cc-fecho").value), venc = Number($("cc-venc").value);
+      if (!nome || !(fecho >= 1 && fecho <= 31) || !(venc >= 1 && venc <= 31)) { toast("Preencha o nome e os dias (1 a 31)."); return false; }
+      const dados = { nome, fecho, vencimento: venc, limite: Number($("cc-limite").value) || 0, cor: (document.querySelector('input[name="cc-cor"]:checked') || {}).value || cor };
+      if (c) Object.assign(c, dados); else { const novo = { id: uid(), ...dados }; state.cartoes.push(novo); faturaFiltro = { cartao: novo.id, ym: null }; }
+      sincronizarFaturas(); salvar(); render(); toast(c ? "Cartão atualizado." : "Cartão adicionado. Já pode lançar gastos.");
+    } });
+  const ap = $("cc-apagar");
+  if (ap) ap.addEventListener("click", async () => {
+    fecharModal();
+    const n = state.gastosCartao.filter(g => g.cartaoId === c.id).length;
+    if (!await perguntar(`Apagar o cartão "${c.nome}"${n ? ` e os ${n} gastos lançados nele` : ""}? As faturas já pagas ficam no histórico.`, "Apagar")) return;
+    state.cartoes = state.cartoes.filter(x => x.id !== c.id); state.gastosCartao = state.gastosCartao.filter(g => g.cartaoId !== c.id);
+    sincronizarFaturas(); salvar(); render(); toast("Cartão apagado.");
+  });
+}
+$("btn-novo-cartao").addEventListener("click", () => formCartao(null));
+$("cartoes-grid").addEventListener("click", (e) => {
+  const ed = e.target.closest("[data-cc-editar]"), ver = e.target.closest("[data-cc-ver]");
+  if (ed) formCartao(state.cartoes.find(c => c.id === ed.dataset.ccEditar));
+  if (ver) abrirFatura(ver.dataset.ccVer, null);
+});
 
 /* ---------- Mercado: as 6 maiores criptomoedas (CoinGecko, API pública) ---------- */
 // Preço na moeda escolhida pela pessoa e em dólar. Stablecoins ficam de fora (valem sempre ~1 dólar).
