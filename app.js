@@ -803,8 +803,8 @@ function renderConselheiro() {
   const humor = score[0] === "critico" ? "alerta" : score[0] === "bom" ? "feliz" : "normal";
   if ($("cons-avatar").dataset.humor !== humor) { $("cons-avatar").innerHTML = mascote(humor); $("cons-avatar").dataset.humor = humor; $("cons-mini").innerHTML = mascote(humor); }
   const cm = comprometimento(mesDe(hojeISO())), rd = $("cons-renda");
-  rd.hidden = !cm;
-  if (cm) rd.innerHTML = `<span>Renda comprometida</span><div class="renda-barra"><i style="width:${Math.min(100, cm.pct)}%" class="${cm.pct > 70 ? "neg" : cm.pct > 50 ? "warn" : "pos"}"></i><b style="left:70%"></b></div><strong class="${cm.pct > 70 ? "neg" : ""}">${cm.pct}%</strong>`;
+  rd.hidden = !cm || cm.fixo <= 0;
+  if (cm && cm.fixo > 0) rd.innerHTML = `<span>Renda comprometida</span><div class="renda-barra"><i style="width:${Math.min(100, cm.pct)}%" class="${cm.pct > 70 ? "neg" : cm.pct > 50 ? "warn" : "pos"}"></i><b style="left:70%"></b></div><strong class="${cm.pct > 70 ? "neg" : ""}">${cm.pct}%</strong>`;
   const lista = consMostrarTodos ? ins : ins.slice(0, 1);
   $("cons-lista").innerHTML = lista.map(i => `<li class="${i.tom}"><span class="ic">${i.ic}</span><span>${i.txt}</span>${i.acao ? `<span class="acao">${i.acao}</span>` : ""}</li>`).join("")
     || `<li class="bom"><span class="ic">🌱</span><span>Tudo em dia. Bom trabalho!</span></li>`;
