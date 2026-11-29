@@ -1,9 +1,15 @@
 {
- "atualizado": "2026-11-28T20:08:38+00:00",
+ "atualizado": "2026-11-29T02:06:49+00:00",
  "regioes": {
   "pt": {
    "nome": "Portugal",
    "itens": [
+    {
+     "t": "Governo \"perde liberdade\" no desconto do ISP após alterações ao OE",
+     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/governo-perde-liberdade-no-desconto-do-isp-apos-alteracoes-ao-oe",
+     "f": "Jornal de Negócios",
+     "d": "2026-11-28T21:00:00+00:00"
+    },
     {
      "t": "Isaltino promete apresentar em seis meses reformas em áreas essenciais",
      "l": "https://www.jornaldenegocios.pt/economia/politica/detalhe/isaltino-promete-apresentar-em-seis-meses-reformas-em-areas-essenciais",
@@ -45,12 +51,6 @@
      "l": "https://www.jornaldenegocios.pt/empresas/detalhe/greve-dos-trabalhadores-do-handling-da-sata-com-adesao-de-90-diz-sindicato",
      "f": "Jornal de Negócios",
      "d": "2026-11-28T14:06:52+00:00"
-    },
-    {
-     "t": "Startup Lampsy capta 1,1 milhões para monitorizar ataques epiléticos na Europa. EUA estão na lista",
-     "l": "https://www.jornaldenegocios.pt/empresas/pme/start-ups/detalhe/startup-lampsy-capta-1-1-milhoes-para-monitorizar-ataques-epileticos-na-europa-eua-estao-na-lista",
-     "f": "Jornal de Negócios",
-     "d": "2026-11-28T14:00:00+00:00"
     }
    ]
   },
@@ -58,52 +58,52 @@
    "nome": "Brasil",
    "itens": [
     {
-     "t": "Black Friday: comércio eletrônico movimenta R$ 5,45 bi na 6ª, alta anual de 3%",
-     "l": "https://www.infomoney.com.br/consumo/black-friday-comercio-eletronico-movimenta-r-545-bi-na-6a-alta-anual-de-3/",
+     "t": "Bolsonaro segue em melhora clínica e passou a dieta cremosa, diz boletim médico",
+     "l": "https://www.infomoney.com.br/politica/bolsonaro-segue-em-melhora-clinica-e-passou-a-dieta-cremosa-diz-boletim-medico/",
      "f": "InfoMoney",
-     "d": "2026-11-28T20:04:00+00:00"
+     "d": "2026-11-28T23:37:57+00:00"
     },
     {
-     "t": "Luciana Gimenez deixa cobertura de São Paulo: ‘Processo de mudança é doloroso’",
-     "l": "https://www.infomoney.com.br/brasil/luciana-gimenez-deixa-cobertura-de-sao-paulo-processo-de-mudanca-e-doloroso/",
+     "t": "PF prende Augusto Lima, ex-sócio de Vorcaro no Master",
+     "l": "https://www.infomoney.com.br/brasil/pf-prende-augusto-lima-ex-socio-de-vorcaro-no-master/",
      "f": "InfoMoney",
-     "d": "2026-11-28T19:57:58+00:00"
+     "d": "2026-11-28T23:34:25+00:00"
     },
     {
-     "t": "Como a estratégia de Trump em IA gerou semana de Ação de Graças turbulenta nas bolsas",
-     "l": "https://www.infomoney.com.br/mercados/como-a-estrategia-de-trump-em-ia-gerou-semana-de-acao-de-gracas-turbulenta-nas-bolsas/",
+     "t": "Palmeiras tem Sosa com herói, bate o Estudiantes e conquista o tetra da Libertadores",
+     "l": "https://www.infomoney.com.br/esportes/palmeiras-tem-sosa-com-heroi-bate-o-estudiantes-e-conquista-o-tetra-da-libertadores/",
      "f": "InfoMoney",
-     "d": "2026-11-28T19:46:21+00:00"
+     "d": "2026-11-28T22:35:11+00:00"
     },
     {
-     "t": "Mulheres perdem direito a ter nomes registrados em região do Afeganistão, diz jornal",
-     "l": "https://www.infomoney.com.br/mundo/mulheres-perdem-direito-a-ter-nomes-registrados-em-regiao-do-afeganistao-diz-jornal/",
+     "t": "Botafogo x Bahia: Onde assistir?",
+     "l": "https://www.infomoney.com.br/esportes/botafogo-bahia-onde-assistir-2/",
      "f": "InfoMoney",
-     "d": "2026-11-28T19:27:19+00:00"
+     "d": "2026-11-28T22:00:00+00:00"
     },
     {
-     "t": "Médicos Sem Fronteiras condena ataque com drone israelense que matou 2 em Gaza",
-     "l": "https://www.infomoney.com.br/mundo/medicos-sem-fronteiras-condena-ataque-com-drone-israelense-que-matou-2-em-gaza/",
+     "t": "Reino Unido: Departamento de Trabalho e Pensões confirma ciberataque a sistemas",
+     "l": "https://www.infomoney.com.br/mundo/reino-unido-departamento-de-trabalho-e-pensoes-confirma-ciberataque-a-sistemas/",
      "f": "InfoMoney",
-     "d": "2026-11-28T19:11:36+00:00"
+     "d": "2026-11-28T21:27:40+00:00"
     },
     {
-     "t": "Milei convoca sessões do Congresso para tratar do orçamento e da reforma eleitoral",
-     "l": "https://www.infomoney.com.br/mundo/milei-convoca-sessoes-do-congresso-para-tratar-do-orcamento-e-da-reforma-eleitoral/",
+     "t": "Petróleo: por que o Brent se diferencia do preço do WTI?",
+     "l": "https://www.infomoney.com.br/mercados/petroleo-por-que-o-brent-se-diferencia-do-preco-do-wti/",
      "f": "InfoMoney",
-     "d": "2026-11-28T18:59:57+00:00"
+     "d": "2026-11-28T21:22:32+00:00"
     },
     {
-     "t": "Sindicatos de aeroportos de Paris convocam greve antes do Natal por melhores salários",
-     "l": "https://www.infomoney.com.br/mundo/sindicatos-de-aeroportos-de-paris-convocam-greve-antes-do-natal-por-melhores-salarios/",
+     "t": "GLP-1: XP atualiza projeções para farmácias com chegada de alternativas mais baratas",
+     "l": "https://www.infomoney.com.br/mercados/glp-1-xp-atualiza-projecoes-para-farmacias-com-chegada-de-alternativas-mais-baratas/",
      "f": "InfoMoney",
-     "d": "2026-11-28T18:56:49+00:00"
+     "d": "2026-11-28T21:00:00+00:00"
     },
     {
-     "t": "Terremoto de magnitude 5 atinge região de Los Angeles",
-     "l": "https://www.infomoney.com.br/mundo/terremoto-de-magnitude-5-atinge-regiao-de-los-angeles/",
+     "t": "Avião aborta pouso nos EUA em tremor: ‘Arremeta, estamos tendo um terremoto’",
+     "l": "https://www.infomoney.com.br/mundo/aviao-aborta-pouso-nos-eua-em-tremor-arremeta-estamos-tendo-um-terremoto/",
      "f": "InfoMoney",
-     "d": "2026-11-28T18:45:53+00:00"
+     "d": "2026-11-28T20:56:00+00:00"
     }
    ]
   }
