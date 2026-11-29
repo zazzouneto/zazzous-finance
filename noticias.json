@@ -1,9 +1,33 @@
 {
- "atualizado": "2026-11-29T02:06:49+00:00",
+ "atualizado": "2026-11-29T11:59:44+00:00",
  "regioes": {
   "pt": {
    "nome": "Portugal",
    "itens": [
+    {
+     "t": "Novos “cheques” para elétricos até junho. Podem incluir usados",
+     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/novos-cheques-para-eletricos-ate-junho-podem-incluir-usados",
+     "f": "Jornal de Negócios",
+     "d": "2026-11-29T11:00:00+00:00"
+    },
+    {
+     "t": "Sánchez vê “mobilização histórica”. Feijóo pede que se vote “sem medo”",
+     "l": "https://www.jornaldenegocios.pt/economia/europa/detalhe/sanchez-ve-mobilizacao-historica-feijoo-pede-que-se-vote-sem-medo",
+     "f": "Jornal de Negócios",
+     "d": "2026-11-29T10:22:00+00:00"
+    },
+    {
+     "t": "Quanto dinheiro deve ter em casa no caso de ciberataque? No Reino Unido já há uma corrida aos bancos",
+     "l": "https://www.jornaldenegocios.pt/economia/detalhe/quanto-dinheiro-deve-ter-em-casa-no-caso-de-ciberataque-no-reino-unido-ja-ha-uma-corrida-aos-bancos",
+     "f": "Jornal de Negócios",
+     "d": "2026-11-29T10:00:00+00:00"
+    },
+    {
+     "t": "Governo vai verificar todas as normas orçamentais aprovadas por Chega e PS",
+     "l": "https://www.jornaldenegocios.pt/economia/politica/detalhe/governo-vai-verificar-todas-as-normas-orcamentais-aprovadas-por-chega-e-ps",
+     "f": "Jornal de Negócios",
+     "d": "2026-11-29T09:57:00+00:00"
+    },
     {
      "t": "Governo \"perde liberdade\" no desconto do ISP após alterações ao OE",
      "l": "https://www.jornaldenegocios.pt/empresas/detalhe/governo-perde-liberdade-no-desconto-do-isp-apos-alteracoes-ao-oe",
@@ -27,30 +51,6 @@
      "l": "https://www.jornaldenegocios.pt/economia/detalhe/angola-ganha-primeira-fabrica-de-fertilizantes-no-maior-investimento-nao-petrolifero",
      "f": "Jornal de Negócios",
      "d": "2026-11-28T18:29:14+00:00"
-    },
-    {
-     "t": "Explicador: Taxa de IRS das rendas moderadas",
-     "l": "https://www.jornaldenegocios.pt/multimedia/explicadores/detalhe/explicador-taxa-de-irs-das-rendas-moderadas",
-     "f": "Jornal de Negócios",
-     "d": "2026-11-28T18:00:00+00:00"
-    },
-    {
-     "t": "Empresas portuguesas querem faturar e crescer em Espanha",
-     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/empresas-portuguesas-querem-faturar-e-crescer-em-espanha",
-     "f": "Jornal de Negócios",
-     "d": "2026-11-28T17:00:00+00:00"
-    },
-    {
-     "t": "O que vai acontecer aos impostos sobre as rendas?",
-     "l": "https://www.jornaldenegocios.pt/economia/habitacao/detalhe/o-que-vai-acontecer-aos-impostos-sobre-as-rendas",
-     "f": "Jornal de Negócios",
-     "d": "2026-11-28T15:00:00+00:00"
-    },
-    {
-     "t": "Greve dos trabalhadores do \"handling\" da SATA com adesão de 90%, diz sindicato",
-     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/greve-dos-trabalhadores-do-handling-da-sata-com-adesao-de-90-diz-sindicato",
-     "f": "Jornal de Negócios",
-     "d": "2026-11-28T14:06:52+00:00"
     }
    ]
   },
@@ -58,52 +58,52 @@
    "nome": "Brasil",
    "itens": [
     {
-     "t": "Bolsonaro segue em melhora clínica e passou a dieta cremosa, diz boletim médico",
-     "l": "https://www.infomoney.com.br/politica/bolsonaro-segue-em-melhora-clinica-e-passou-a-dieta-cremosa-diz-boletim-medico/",
+     "t": "Choques de preços em série devem levar inflação a pico em quatro anos",
+     "l": "https://www.infomoney.com.br/economia/choques-de-precos-em-serie-devem-levar-inflacao-a-pico-em-quatro-anos/",
      "f": "InfoMoney",
-     "d": "2026-11-28T23:37:57+00:00"
+     "d": "2026-11-29T11:51:23+00:00"
     },
     {
-     "t": "PF prende Augusto Lima, ex-sócio de Vorcaro no Master",
-     "l": "https://www.infomoney.com.br/brasil/pf-prende-augusto-lima-ex-socio-de-vorcaro-no-master/",
+     "t": "Censo da Educação revela retomada do presencial e desafios para o EAD; veja líderes",
+     "l": "https://www.infomoney.com.br/brasil/censo-da-educacao-revela-retomada-do-presencial-e-desafios-para-o-ead-veja-lideres/",
      "f": "InfoMoney",
-     "d": "2026-11-28T23:34:25+00:00"
+     "d": "2026-11-29T10:00:00+00:00"
     },
     {
-     "t": "Palmeiras tem Sosa com herói, bate o Estudiantes e conquista o tetra da Libertadores",
-     "l": "https://www.infomoney.com.br/esportes/palmeiras-tem-sosa-com-heroi-bate-o-estudiantes-e-conquista-o-tetra-da-libertadores/",
+     "t": "O ajuste da Smart Fit para não deixar as alunas (sempre) esperando a vez",
+     "l": "https://www.infomoney.com.br/business/academias-smartfit-maquinas-mulheres/",
      "f": "InfoMoney",
-     "d": "2026-11-28T22:35:11+00:00"
+     "d": "2026-11-29T10:00:00+00:00"
     },
     {
-     "t": "Botafogo x Bahia: Onde assistir?",
-     "l": "https://www.infomoney.com.br/esportes/botafogo-bahia-onde-assistir-2/",
+     "t": "Da telemedicina à IA: como a tecnologia está mudando a relação com a saúde",
+     "l": "https://www.infomoney.com.br/consumo/telemedicina-inteligencia-artificial-saude/",
      "f": "InfoMoney",
-     "d": "2026-11-28T22:00:00+00:00"
+     "d": "2026-11-29T09:00:00+00:00"
     },
     {
-     "t": "Reino Unido: Departamento de Trabalho e Pensões confirma ciberataque a sistemas",
-     "l": "https://www.infomoney.com.br/mundo/reino-unido-departamento-de-trabalho-e-pensoes-confirma-ciberataque-a-sistemas/",
+     "t": "Eleição na Espanha pode marcar fim do governo socialista de Pedro Sánchez",
+     "l": "https://www.infomoney.com.br/mundo/eleicao-na-espanha-pode-marcar-fim-do-governo-socialista-de-pedro-sanchez/",
      "f": "InfoMoney",
-     "d": "2026-11-28T21:27:40+00:00"
+     "d": "2026-11-29T08:00:00+00:00"
     },
     {
-     "t": "Petróleo: por que o Brent se diferencia do preço do WTI?",
-     "l": "https://www.infomoney.com.br/mercados/petroleo-por-que-o-brent-se-diferencia-do-preco-do-wti/",
+     "t": "Dua Lipa definiu o que era ser cool na internet; fazer uma sucessora pode ser difícil",
+     "l": "https://www.infomoney.com.br/business/global/dua-lipa-definiu-o-que-era-ser-cool-na-internet-fazer-uma-sucessora-pode-ser-dificil/",
      "f": "InfoMoney",
-     "d": "2026-11-28T21:22:32+00:00"
+     "d": "2026-11-29T08:00:00+00:00"
     },
     {
-     "t": "GLP-1: XP atualiza projeções para farmácias com chegada de alternativas mais baratas",
-     "l": "https://www.infomoney.com.br/mercados/glp-1-xp-atualiza-projecoes-para-farmacias-com-chegada-de-alternativas-mais-baratas/",
+     "t": "Eleições na Espanha: avanço do Vox muda as contas da direita para governar",
+     "l": "https://www.infomoney.com.br/mundo/eleicoes-na-espanha-avanco-do-vox-muda-as-contas-da-direita-para-governar/",
      "f": "InfoMoney",
-     "d": "2026-11-28T21:00:00+00:00"
+     "d": "2026-11-29T08:00:00+00:00"
     },
     {
-     "t": "Avião aborta pouso nos EUA em tremor: ‘Arremeta, estamos tendo um terremoto’",
-     "l": "https://www.infomoney.com.br/mundo/aviao-aborta-pouso-nos-eua-em-tremor-arremeta-estamos-tendo-um-terremoto/",
+     "t": "Como a IA pode corroer o senso de valor das pessoas no trabalho?",
+     "l": "https://www.infomoney.com.br/business/global/como-a-ia-pode-corroer-o-senso-de-valor-das-pessoas-no-trabalho/",
      "f": "InfoMoney",
-     "d": "2026-11-28T20:56:00+00:00"
+     "d": "2026-11-29T08:00:00+00:00"
     }
    ]
   }
