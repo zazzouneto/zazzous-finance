@@ -2196,3 +2196,71 @@ document.addEventListener("visibilitychange", () => {
 });
 window.addEventListener("pageshow", (e) => { if (e.persisted && desbloqueado) bloquear(); });
 
+
+
+/* ---------- Enviar resumo do dia (WhatsApp / e-mail) ----------
+   Monta o texto no aparelho e abre o WhatsApp ou o e-mail já escrito; nada passa por servidores nossos. */
+const semHtml = (h) => { const d = document.createElement("div"); d.innerHTML = h; return (d.textContent || "").replace(/\s+/g, " ").trim(); };
+function textoResumoDia() {
+  const hoje = hojeISO(), nome = state.config.nome || "", h = new Date().getHours();
+  const L = [];
+  L.push(`${h < 12 ? "☀️ Bom dia" : h < 19 ? "🌤️ Boa tarde" : "🌙 Boa noite"}${nome ? ", " + nome : ""}!`);
+  L.push(`Resumo de ${new Date().toLocaleDateString("pt-PT", { weekday: "long", day: "numeric", month: "long" })}`);
+  L.push("");
+  if (temSaldoReal()) {
+    L.push(`💰 Saldo real: ${fmt(state.config.saldoReal.valor)}`);
+    L.push(`📅 Previsto no fim do mês: ${fmt(saldoPrevisto(fimDoMes(mesDe(hoje))))}`);
+  } else L.push(`📅 Previsto no fim do mês: ${fmt(saldoAte(fimDoMes(mesDe(hoje))))}`);
+  const pend = pendentesAte(somarDias(hoje, 3));
+  const atras = pend.filter(t => dataVenc(t) < hoje), deHoje = pend.filter(t => dataVenc(t) === hoje), prox = pend.filter(t => dataVenc(t) > hoje);
+  const linha = (t) => `• ${t.descricao}: ${t.tipo === "receita" ? "+" : "−"}${fmt(t.valor)}`;
+  if (atras.length) { L.push(""); L.push(`⏰ Em atraso (${atras.length}):`); atras.slice(0, 5).forEach(t => L.push(linha(t) + ` (${dataCurta(dataVenc(t)).slice(0, 5)})`)); }
+  L.push(""); L.push(deHoje.length ? `🧾 Hoje:` : `🧾 Hoje: nenhuma conta a vencer.`);
+  deHoje.slice(0, 6).forEach(t => L.push(linha(t)));
+  if (prox.length) { L.push(""); L.push(`🔜 Próximos 3 dias:`); prox.slice(0, 6).forEach(t => L.push(linha(t) + ` (${dataCurta(dataVenc(t)).slice(0, 5)})`)); }
+  const cm = comprometimento(mesDe(hoje));
+  if (cm && cm.fixo > 0) { L.push(""); L.push(`📊 Renda comprometida: ${cm.pct}%${cm.pct > 70 ? " ⚠️" : ""}`); }
+  const { ins } = calcularInsights();
+  // As contas já aparecem em cima: do Zuli entram só os outros alertas (gastos fora do normal, renda, etc.).
+  const alertas = ins.filter(i => (i.tom === "alto" || i.tom === "medio") && !String(i.acao || "").includes("data-confirmar")).slice(0, 3);
+  if (alertas.length) { L.push(""); L.push(`🐦 ${NOME_CONSELHEIRO} avisa:`); alertas.forEach(i => L.push(`• ${semHtml(i.txt)}`)); }
+  L.push(""); L.push("— Zazzou's Finance");
+  return L.join("\n");
+}
+function abrirEnvioResumo() {
+  const txt = textoResumoDia(), c = state.config.contato || {};
+  const tel = String(c.tel || "").replace(/\D/g, ""), mail = String(c.email || "").trim();
+  const assunto = `Resumo do dia · ${new Date().toLocaleDateString("pt-PT")}`;
+  const waUrl = `https://wa.me/${tel}?text=${encodeURIComponent(txt)}`;
+  const mailUrl = `mailto:${encodeURIComponent(mail)}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(txt)}`;
+  abrirModal({ titulo: "Enviar resumo do dia", ok: "Fechar",
+    sub: "O texto é montado aqui no seu telemóvel e abre já escrito no WhatsApp ou no e-mail.",
+    campos: `<pre class="resumo-pre">${esc(txt)}</pre>
+      <div class="resumo-envio">
+        <a class="btn btn-wa" id="rs-wa" href="${esc(waUrl)}" target="_blank" rel="noopener">💬 Enviar no WhatsApp</a>
+        <a class="btn btn-ghost" id="rs-mail" href="${esc(mailUrl)}" target="_blank" rel="noopener">✉️ Enviar por e-mail</a>
+        <button type="button" class="btn btn-ghost" id="rs-copiar">📋 Copiar texto</button>
+      </div>
+      <details style="margin-top:10px"><summary class="muted small">O meu WhatsApp e e-mail (opcional)</summary>
+        <div class="resumo-contato">
+          <label class="small">WhatsApp (com indicativo)<input type="tel" id="rs-tel" value="${esc(c.tel || "")}" placeholder="351 9XX XXX XXX"></label>
+          <label class="small">E-mail<input type="email" id="rs-email" value="${esc(mail)}" placeholder="eu@exemplo.pt"></label>
+        </div>
+        <p class="muted small" style="margin:6px 0 0">Com o número, o WhatsApp abre já na conversa consigo. Fica guardado só neste aparelho.</p>
+      </details>`,
+    onOk: () => true });
+  $("modal-cancelar").hidden = true;
+  const guardar = () => {
+    const t = $("rs-tel").value.trim(), e = $("rs-email").value.trim();
+    state.config.contato = { tel: t, email: e }; salvar();
+    $("rs-wa").href = `https://wa.me/${t.replace(/\D/g, "")}?text=${encodeURIComponent(txt)}`;
+    $("rs-mail").href = `mailto:${encodeURIComponent(e)}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(txt)}`;
+  };
+  $("rs-tel").addEventListener("change", guardar); $("rs-email").addEventListener("change", guardar);
+  $("rs-copiar").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(txt); toast("Resumo copiado."); }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(document.querySelector(".resumo-pre")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); toast("Selecionei o texto: copie com o menu."); }
+  });
+  contar("resumo-enviar", "Abriu Enviar resumo", true);
+}
+$("cons-enviar").addEventListener("click", abrirEnvioResumo);

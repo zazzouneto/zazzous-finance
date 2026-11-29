@@ -491,3 +491,11 @@ details.plano tr.pago td { opacity: .5; }
 
 .btn-comprar { background: var(--brand-soft, #efe5fc); color: var(--brand, #6a12c4); border: 1.5px solid currentColor; text-decoration: none; text-align: center; justify-content: center; font-weight: 700; }
 .btn-comprar:hover { filter: brightness(.97); }
+
+/* Enviar resumo */
+.resumo-pre { white-space: pre-wrap; font-family: inherit; font-size: 13.5px; line-height: 1.5; background: var(--surface-2, #f5f3f8); border: 1px solid var(--border); border-radius: 12px; padding: 12px; max-height: 240px; overflow: auto; margin: 0 0 12px; }
+.resumo-envio { display: grid; gap: 8px; }
+.resumo-envio a, .resumo-envio button { display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
+.btn-wa { background: #1fa855; color: #fff; border: 0; }
+.resumo-contato { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+@media (max-width: 420px) { .resumo-contato { grid-template-columns: 1fr; } }
