@@ -499,3 +499,20 @@ details.plano tr.pago td { opacity: .5; }
 .btn-wa { background: #1fa855; color: #fff; border: 0; }
 .resumo-contato { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
 @media (max-width: 420px) { .resumo-contato { grid-template-columns: 1fr; } }
+
+.lingua-linha { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 4px; color: var(--muted); font-size: 14px; }
+.zf-lingua { width: auto; padding: 6px 10px; border-radius: 10px; font-size: 14px; }
+
+/* Traduções: textos mais longos não podem empurrar o layout */
+.login-card > * { min-width: 0; }
+.btn-comprar { white-space: normal; line-height: 1.3; }
+.cons-bubble { width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr); box-sizing: border-box; }
+.cons-head > *, .cons-lista li > span { min-width: 0; }
+.cons-score { white-space: normal; text-align: center; }
+@media (max-width: 600px) {
+  .topbar { gap: 8px; }
+  .topbar .brand { font-size: 16px; }
+}
+@media (max-width: 430px) {
+  #btn-logout .btn-txt { display: none; }
+}

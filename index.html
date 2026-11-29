@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0b0f0d">
-  <link rel="stylesheet" href="styles.css?v=43">
+  <link rel="stylesheet" href="styles.css?v=44">
   <script>try{document.documentElement.dataset.tema=localStorage.getItem("fin_tema")||"roxo"}catch(e){document.documentElement.dataset.tema="roxo"}</script>
 </head>
 <body>
@@ -38,6 +38,7 @@
       <a class="btn btn-comprar" href="comprar.html">🛒 Ainda não tem token? Compre o seu</a>
       <button type="button" class="btn btn-ghost instalar-btn" hidden>📲 Baixar o app no telemóvel</button>
       <a class="link-manual" href="manual.html" target="_blank" rel="noopener">📖 Como usar o app</a>
+      <div class="lingua-linha">🌐 <select class="zf-lingua" data-sem-traducao aria-label="Language / Língua"><option value="pt">🇵🇹 Português</option><option value="en">🇬🇧 English</option><option value="fr">🇫🇷 Français</option><option value="es">🇪🇸 Español</option></select></div>
     </form>
   </main>
 
@@ -55,6 +56,7 @@
       <button type="button" class="link-esqueci" id="btn-esqueci" hidden>Esqueci a senha</button>
       <button type="button" class="btn btn-ghost instalar-btn" hidden>📲 Baixar o app no telemóvel</button>
       <a class="link-manual" href="manual.html" target="_blank" rel="noopener">📖 Como usar o app</a>
+      <div class="lingua-linha">🌐 <select class="zf-lingua" data-sem-traducao aria-label="Language / Língua"><option value="pt">🇵🇹 Português</option><option value="en">🇬🇧 English</option><option value="fr">🇫🇷 Français</option><option value="es">🇪🇸 Español</option></select></div>
     </form>
   </main>
 
@@ -73,7 +75,7 @@
       </nav>
       <span id="nuvem-pill" class="nuvem-pill" hidden></span>
       <button id="btn-gasto-rapido" class="btn btn-primary btn-sm" type="button" title="Lançar um gasto rápido">＋ Gasto</button>
-      <button id="btn-logout" class="btn btn-ghost btn-sm" title="Bloquear o app">🔒 Sair</button>
+      <button id="btn-logout" class="btn btn-ghost btn-sm" title="Bloquear o app">🔒 <span class="btn-txt">Sair</span></button>
     </header>
     <div class="saldobar">
       <div class="sb-item">
@@ -303,6 +305,7 @@
         </div>
         <div class="btn-row" style="margin-top:12px"><button type="button" class="btn btn-ghost instalar-btn">📲 Baixar o app no telemóvel</button><a class="btn btn-ghost" href="manual.html" target="_blank" rel="noopener">📖 Manual</a></div>
         <label class="pref-linha">O seu nome <input type="text" id="pref-nome" placeholder="Como quer ser tratado"></label>
+        <label class="pref-linha">Língua <span data-sem-traducao><select class="zf-lingua" data-sem-traducao aria-label="Language / Língua"><option value="pt">🇵🇹 Português</option><option value="en">🇬🇧 English</option><option value="fr">🇫🇷 Français</option><option value="es">🇪🇸 Español</option></select></span></label>
         <label class="pref-linha">Moeda <select id="pref-moeda"><option value="EUR">Euro (€)</option><option value="BRL">Real (R$)</option><option value="USD">Dólar (US$)</option><option value="GBP">Libra (£)</option></select></label>
       </div>
       <div class="grid-2">
@@ -392,6 +395,7 @@
     </form>
   </div>
   <div id="toast" class="toast" hidden></div>
-  <script src="app.js?v=42"></script>
+  <script src="i18n.js?v=1"></script>
+  <script src="app.js?v=43"></script>
 </body>
 </html>

@@ -5,8 +5,8 @@
 const STORE_KEY = "zazzoufinance_v1";
 const USER_KEY = "finance_user";
 const SESSION_KEY = "finance_logged_in";
-const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
-const MESES_CURTOS = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const MESES = window.ZF_MESES || ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const MESES_CURTOS = window.ZF_MESES_CURTOS || ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
 const CORES = ["--c1","--c2","--c3","--c4","--c5","--c6","--c7","--c8"].map(v => `var(${v})`);
 
 const $ = (id) => document.getElementById(id);
@@ -2228,7 +2228,7 @@ function textoResumoDia() {
   return L.join("\n");
 }
 function abrirEnvioResumo() {
-  const txt = textoResumoDia(), c = state.config.contato || {};
+  const txt = (window.zfT || (x => x))(textoResumoDia()), c = state.config.contato || {};
   const tel = String(c.tel || "").replace(/\D/g, ""), mail = String(c.email || "").trim();
   const assunto = `Resumo do dia · ${new Date().toLocaleDateString("pt-PT")}`;
   const waUrl = `https://wa.me/${tel}?text=${encodeURIComponent(txt)}`;
