@@ -5,7 +5,7 @@ import json, sys, urllib.request, urllib.parse, datetime, random
 BASE = "https://zazzou.goatcounter.com/counter/"
 CAMINHOS = ["/zazzous-finance/comprar.html", "/ativar", "token-ativado", "/zazzous-finance/manual.html",
             "/app", "clique-instalar", "app-instalado", "TOTAL"]
-PERIODOS = {"week": "week", "month": "month", "year": "year", "tudo": ""}
+PERIODOS = {"hoje": datetime.date.today().isoformat(), "week": "week", "month": "month", "year": "year", "tudo": ""}
 
 def conta(caminho, periodo):
     q = {"rnd": f"{random.random():.12f}"}
