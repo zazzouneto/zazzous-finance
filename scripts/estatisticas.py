@@ -3,8 +3,12 @@ Só números agregados (visitas, ativações, aberturas); nenhum dado de cliente
 import json, sys, urllib.request, urllib.parse, datetime, random
 
 BASE = "https://zazzou.goatcounter.com/counter/"
-CAMINHOS = ["/zazzous-finance/comprar.html", "/ativar", "token-ativado", "/zazzous-finance/manual.html",
-            "/app", "clique-instalar", "app-instalado", "TOTAL"]
+# Cada chave do painel soma o endereço antigo (github.io) e o novo (impactforce.pt/zazzousfinance).
+CAMINHOS = {"/zazzous-finance/comprar.html": ["/zazzous-finance/comprar.html", "/zazzousfinance/comprar.html"],
+            "/ativar": ["/ativar"], "token-ativado": ["token-ativado"],
+            "/zazzous-finance/manual.html": ["/zazzous-finance/manual.html", "/zazzousfinance/manual.html"],
+            "/app": ["/app"], "clique-instalar": ["clique-instalar"], "app-instalado": ["app-instalado"],
+            "resumo-enviar": ["resumo-enviar"], "TOTAL": ["TOTAL"]}
 PERIODOS = {"hoje": datetime.date.today().isoformat(), "week": "week", "month": "month", "year": "year", "tudo": ""}
 
 def conta(caminho, periodo):
@@ -25,8 +29,8 @@ def main(destino):
     dados, erros = {}, []
     for nome, per in PERIODOS.items():
         dados[nome] = {}
-        for c in CAMINHOS:
-            try: dados[nome][c] = conta(c, per)
+        for c, lista in CAMINHOS.items():
+            try: dados[nome][c] = sum(conta(x, per) for x in lista)
             except Exception as e:
                 erros.append(f"{c} {nome}: {e}")
                 dados[nome][c] = antigo.get("periodos", {}).get(nome, {}).get(c, 0)

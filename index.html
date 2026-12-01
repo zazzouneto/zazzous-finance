@@ -2,6 +2,11 @@
 <html lang="pt-PT">
 <head>
   <meta charset="UTF-8">
+  <script>
+    // O app mudou para impactforce.pt/zazzousfinance. No endereço antigo, só fica quem já tem dados aqui.
+    (function () { try { if (location.hostname === "zazzouneto.github.io" && !localStorage.getItem("zf_token"))
+      location.replace("https://impactforce.pt/zazzousfinance/" + location.search + location.hash); } catch (e) {} })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Zazzou's Finance</title>
   <meta property="og:type" content="website">

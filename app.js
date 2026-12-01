@@ -1773,7 +1773,7 @@ async function renderMercado(forcar = false) {
 
 /* ---------- Login ---------- */
 
-function mostrarApp() { contarUmaVez("uso", "/app", "Usou o app"); $("login-section").hidden = true; $("app-section").hidden = false; $("cons-fab").hidden = false; limparForm(); irParaInicio();
+function mostrarApp() { contarUmaVez("uso", "/app", "Usou o app"); avisoNovoEndereco(); $("login-section").hidden = true; $("app-section").hidden = false; $("cons-fab").hidden = false; limparForm(); irParaInicio();
   if (acaoPendente === "gasto") { acaoPendente = null; setTimeout(gastoRapido, 80); } }
 /* ---------- Gasto rápido (atalho "Lançar gasto" no ícone do app: index.html?acao=gasto) ---------- */
 let acaoPendente = new URLSearchParams(location.search).get("acao");
@@ -2128,7 +2128,7 @@ async function listaTokens() {
 const GC_URL = "https://zazzou.goatcounter.com/count";
 function contar(caminho, titulo, evento) {
   try {
-    if (location.hostname !== "zazzouneto.github.io") return;
+    if (!/^(zazzouneto\.github\.io|(www\.)?impactforce\.pt)$/.test(location.hostname)) return;
     const q = new URLSearchParams({ p: caminho, t: titulo, e: evento ? "true" : "false", s: String(screen.width || ""), rnd: Math.random().toString(36).slice(2) });
     if (!evento && document.referrer) q.set("r", document.referrer);
     new Image().src = GC_URL + "?" + q.toString();
@@ -2264,3 +2264,21 @@ function abrirEnvioResumo() {
   contar("resumo-enviar", "Abriu Enviar resumo", true);
 }
 $("cons-enviar").addEventListener("click", abrirEnvioResumo);
+
+
+/* ---------- Mudança de endereço ----------
+   O app passou para impactforce.pt/zazzousfinance. Quem ainda abre o endereço antigo vê como levar os dados. */
+const NOVO_ENDERECO = "https://impactforce.pt/zazzousfinance/";
+function avisoNovoEndereco() {
+  if (location.hostname !== "zazzouneto.github.io" || LS.get("zf_aviso_endereco") === hojeISO()) return;
+  LS.set("zf_aviso_endereco", hojeISO());
+  abrirModal({ titulo: "O Zazzou's Finance tem um endereço novo", ok: "Exportar os meus dados",
+    sub: "A partir de agora, o endereço oficial é impactforce.pt/zazzousfinance. Este continua a funcionar, mas vale a pena mudar.",
+    campos: `<ol class="small" style="margin:0 0 8px;padding-left:20px;line-height:1.6">
+      <li>Toque em <b>Exportar os meus dados</b> e guarde o ficheiro.</li>
+      <li>Abra <a href="${NOVO_ENDERECO}" target="_blank" rel="noopener"><b>impactforce.pt/zazzousfinance</b></a> e ative com o mesmo token.</li>
+      <li>No app novo: <b>Dados → Importar</b>, escolha o ficheiro e marque <b>Substituir tudo</b>.</li>
+      <li>Instale o app novo no ecrã do telemóvel e apague o ícone antigo.</li></ol>
+      <p class="muted small" style="margin:0">Pode fazer isto quando quiser: o aviso volta amanhã.</p>`,
+    onOk: () => { exportarJSON(); return true; } });
+}
