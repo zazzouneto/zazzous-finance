@@ -24,7 +24,9 @@ def conta(caminho, periodo):
         raise
 
 def conta_dia(caminho, dia):
-    q = {"start": dia, "end": dia, "rnd": f"{random.random():.12f}"}
+    # O GoatCounter não inclui o dia "end": pede-se de "dia" até ao dia seguinte.
+    fim = (datetime.date.fromisoformat(dia) + datetime.timedelta(days=1)).isoformat()
+    q = {"start": dia, "end": fim, "rnd": f"{random.random():.12f}"}
     url = BASE + urllib.parse.quote(caminho, safe="") + ".json?" + urllib.parse.urlencode(q)
     req = urllib.request.Request(url, headers={"User-Agent": "zazzous-finance-stats/1.0"})
     try:
