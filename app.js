@@ -24,7 +24,17 @@ let MOEDA = "EUR", eur = null;
 function definirMoeda(m) { MOEDA = MOEDAS[m] ? m : "EUR"; eur = new Intl.NumberFormat(MOEDAS[MOEDA][0], { style: "currency", currency: MOEDA }); LS.set("zf_moeda", MOEDA); }
 definirMoeda(LS.get("zf_moeda"));
 const fmt = (v) => eur.format(v || 0);
+// Símbolo da moeda escolhida (a versão à venda usa uma só moeda: nada de € fixo no ecrã).
+const SIMB = () => ({ EUR: "€", BRL: "R$", USD: "US$", GBP: "£" })[MOEDA] || "€";
 document.documentElement.classList.add("moeda-unica");
+// Também por JS, para telemóveis cujo navegador não aplica a regra :has() do CSS.
+document.addEventListener("DOMContentLoaded", esconderCambio);
+function esconderCambio() {
+  ["fx-pill", "f-moeda", "f-conv"].forEach(id => { const e = document.getElementById(id); if (e) e.hidden = true; });
+  document.getElementById("m-moeda")?.closest("label")?.setAttribute("hidden", "");
+  document.querySelector(".cambio-card-head")?.closest(".card")?.setAttribute("hidden", "");
+  document.querySelectorAll(".euro-card").forEach(e => e.setAttribute("hidden", ""));
+}
 const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 const fmtBRL = (v) => brl.format(v || 0);
 const fmtTaxa = (v) => "R$ " + Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 4 });
@@ -104,6 +114,16 @@ function carregar() {
   }
 }
 let state = carregar();
+/* Versão de uma só moeda: os valores são sempre na moeda escolhida.
+   Repara lançamentos e metas que ficaram em "reais convertidos para euros" (herdado da versão pessoal). */
+function repararMoedaUnica() {
+  let n = 0;
+  (state.transacoes || []).forEach(t => { if (t.valorBRL) { t.valor = Number(t.valorBRL); t.valorBRL = null; n++; } });
+  (state.metas || []).forEach(m => { if (m.moeda === "BRL") { m.moeda = "EUR"; n++; } });
+  return n;
+}
+esconderCambio();
+if (repararMoedaUnica()) { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
 function salvar() { LS.set(STORE_KEY, JSON.stringify(state)); agendarNuvem(); }
 
 /* ---------- Nuvem (claude.ai): os mesmos dados no telemóvel e no computador ---------- */
@@ -220,6 +240,7 @@ function resumoNuvem() {
 /* ---------- Câmbio EUR → BRL ---------- */
 const cambio = () => Number(state.config.cambio?.valor) || 6;
 const paraEUR = (valorBRL) => r2(valorBRL / cambio());
+// Na versão à venda não há conversão: o câmbio do euro nunca altera valores.
 // Recalcula em euros os lançamentos em reais do mês atual em diante (os passados ficam com a cotação da época).
 function aplicarCambio() { return 0; }
 function aplicarCambioAntigo() {
@@ -231,6 +252,7 @@ function aplicarCambioAntigo() {
   return n;
 }
 async function atualizarCambio(manual = false) {
+  if (document.documentElement.classList.contains("moeda-unica")) return;
   if (NO_CLAUDE) { if (manual) toast("A cotação é atualizada todas as manhãs pela tarefa diária. Pode pôr uma manual abaixo."); return; }
   try {
     const r = await fetch(CAMBIO_API, { cache: "no-store" });
@@ -348,7 +370,7 @@ function confirmarTransacao(id) {
   abrirModal({
     titulo: rec ? `Confirmar recebimento` : `Confirmar pagamento`,
     sub: `${t.descricao} · previsto ${fmt(t.valor)}${t.valorBRL ? ` (${fmtBRL(t.valorBRL)})` : ""} · vence ${dataCurta(dataVenc(t))}`,
-    campos: `<label>Valor ${rec ? "recebido" : "pago"} (€)<input type="number" step="0.01" min="0" id="mc-valor" value="${t.valor}" required></label>
+    campos: `<label>Valor ${rec ? "recebido" : "pago"} (${SIMB()})<input type="number" step="0.01" min="0" id="mc-valor" value="${t.valor}" required></label>
              <label>Data<input type="date" id="mc-data" value="${hojeISO()}" required></label>
              ${temSaldoReal() ? `<p class="muted small">O saldo real vai ${rec ? "aumentar" : "diminuir"} este valor.</p>` : `<p class="muted small">Dica: defina o saldo real no Resumo para o app ir atualizando o saldo sozinho.</p>`}`,
     ok: rec ? "Recebido ✓" : "Pago ✓",
@@ -371,7 +393,7 @@ function ajustarValor(id) {
   abrirModal({
     titulo: "Ajustar valor",
     sub: `${t.descricao} · ${dataCurta(dataVenc(t))}${t.pago ? " · já confirmado (o saldo real acompanha a diferença)" : ""}`,
-    campos: `<label>Novo valor (${emBRL ? "R$" : "€"})<input type="number" step="0.01" min="0" id="ma-valor" value="${emBRL ? t.valorBRL : t.valor}" required></label>
+    campos: `<label>Novo valor (${emBRL ? "R$" : SIMB()})<input type="number" step="0.01" min="0" id="ma-valor" value="${emBRL ? t.valorBRL : t.valor}" required></label>
       ${emBRL ? `<p class="muted small">≈ convertido ao câmbio de ${fmtTaxa(cambio())}</p>` : ""}
       ${prox.length ? `<label class="check"><input type="checkbox" id="ma-serie"> Aplicar também aos próximos ${prox.length} desta série</label>` : ""}`,
     ok: "Guardar",
@@ -394,7 +416,7 @@ function editarSaldoReal() {
   abrirModal({
     titulo: "Atualizar saldo real",
     sub: "Escreva quanto tem agora na conta (como aparece no banco).",
-    campos: `<label>Saldo atual (€)<input type="number" step="0.01" id="ms-valor" value="${sr ? sr.valor : ""}" required></label>
+    campos: `<label>Saldo atual (${SIMB()})<input type="number" step="0.01" id="ms-valor" value="${sr ? sr.valor : ""}" required></label>
       ${atrasados.length ? `<label class="check"><input type="checkbox" id="ms-quitar" ${sr ? "" : "checked"}> Já paguei/recebi os ${atrasados.length} lançamento(s) previstos até hoje (marcar como confirmados)</label>
       <p class="muted small">${atrasados.slice(0, 6).map(t => `${dataCurta(dataVenc(t)).slice(0, 5)} ${esc(t.descricao)} ${t.tipo === "receita" ? "+" : "−"}${fmt(t.valor)}`).join(" · ")}${atrasados.length > 6 ? " …" : ""}</p>` : ""}`,
     ok: "Guardar saldo",
@@ -1079,7 +1101,7 @@ function renderMetas() {
       ${linhas}
       ${m.nota ? `<p class="muted small">${esc(m.nota)}</p>` : ""}
       ${tabela}
-      <form class="add" data-aporte="${esc(m.id)}"><input type="number" step="0.01" placeholder="Pagamento extra ${m.moeda === "BRL" ? "R$" : "€"}" required><button class="btn btn-sm" type="submit">+ Registar</button></form>
+      <form class="add" data-aporte="${esc(m.id)}"><input type="number" step="0.01" placeholder="Pagamento extra ${SIMB()}" required><button class="btn btn-sm" type="submit">+ Registar</button></form>
     </div>`;
   }).join("") || `<div class="card"><p class="empty">Crie a sua primeira meta abaixo — ex.: fundo de emergência ou quitar um crédito.</p></div>`;
 }
@@ -1325,13 +1347,13 @@ function cardFinanciamento(m) {
     ${m.nota ? `<p class="muted small">${esc(m.nota)}</p>` : ""}
     <details class="plano"><summary>Antecipações planeadas (${ant.length}) · ${F(antTot)}</summary>
       <ul class="ant-lista">${ant.map(a => `<li><span>${dataCurta(a.data)}</span><span>${esc(a.nota || "Antecipação")}</span><strong>${F(a.valor)}</strong>${a.pago ? `<span class="pos small">feito</span>` : `<button class="icon-btn" data-rem-ant="${esc(m.id)}|${esc(a.id)}" title="Remover">✕</button>`}</li>`).join("") || `<li class="muted">Nenhuma antecipação planeada.</li>`}</ul>
-      <form class="add ant-form" data-add-ant="${esc(m.id)}"><input type="month" required value="${mesDe(hoje)}"><input type="number" step="0.01" min="0" placeholder="Valor ${m.moeda === "BRL" ? "R$" : "€"}" required><input type="text" placeholder="Origem (ex.: 13º)"><button class="btn btn-sm" type="submit">Planear</button></form>
+      <form class="add ant-form" data-add-ant="${esc(m.id)}"><input type="month" required value="${mesDe(hoje)}"><input type="number" step="0.01" min="0" placeholder="Valor ${SIMB()}" required><input type="text" placeholder="Origem (ex.: 13º)"><button class="btn btn-sm" type="submit">Planear</button></form>
     </details>
     ${p.sim.rows.length ? `<details class="plano"><summary>Ver tabela de amortização (${p.sim.rows.length} parcelas)</summary>
       <table><thead><tr><th>Mês</th><th class="num">Parcela</th><th class="num">Antecipação</th><th class="num">Juros</th><th class="num">Saldo</th></tr></thead><tbody>
       ${p.sim.rows.map(r => `<tr class="${r.data <= hoje ? "pago" : ""}${r.saldo === 0 ? " quit" : ""}"><td>${curto(r.data)}</td><td class="num">${F(r.parcela)}</td><td class="num">${r.extra ? F(r.extra) : "—"}</td><td class="num">${F(r.juros)}</td><td class="num">${F(r.saldo)}</td></tr>`).join("")}
       </tbody></table></details>` : ""}
-    <form class="add" data-aporte="${esc(m.id)}"><input type="number" step="0.01" placeholder="Antecipação feita hoje ${m.moeda === "BRL" ? "R$" : "€"}" required><button class="btn btn-sm" type="submit">+ Registar</button></form>
+    <form class="add" data-aporte="${esc(m.id)}"><input type="number" step="0.01" placeholder="Antecipação feita hoje ${SIMB()}" required><button class="btn btn-sm" type="submit">+ Registar</button></form>
   </div>`;
 }
 
@@ -1382,9 +1404,9 @@ async function baixar(nome, conteudo, tipo) {
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 function exportarCSV() {
-  const linhas = [["Data", "Tipo", "Descrição", "Categoria", "Valor €", "Valor R$", "Vencimento", "Estado", "Confirmado em", "Nota"]];
+  const linhas = [["Data", "Tipo", "Descrição", "Categoria", `Valor ${SIMB()}`, "Vencimento", "Estado", "Confirmado em", "Nota"]];
   [...state.transacoes].sort((a, b) => a.data.localeCompare(b.data)).forEach(t =>
-    linhas.push([t.data, t.tipo, t.descricao, t.categoria, String(t.valor).replace(".", ","), t.valorBRL ? String(t.valorBRL).replace(".", ",") : "", t.vencimento || "", t.pago ? "confirmado" : "pendente", t.pagoEm, t.nota]));
+    linhas.push([t.data, t.tipo, t.descricao, t.categoria, String(t.valor).replace(".", ","), t.vencimento || "", t.pago ? "confirmado" : "pendente", t.pagoEm, t.nota]));
   const csv = linhas.map(l => l.map(c => `"${String(c ?? "").replace(/"/g, '""')}"`).join(";")).join("\r\n");
   baixar(`impactfinance-${hojeISO()}.csv`, "﻿" + csv, "text/csv;charset=utf-8");
 }

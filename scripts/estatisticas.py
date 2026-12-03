@@ -1,6 +1,6 @@
 """Lê os totais públicos do contador GoatCounter e grava-os em stats.json.
 Só números agregados (visitas, ativações, aberturas); nenhum dado de clientes."""
-import json, sys, urllib.request, urllib.parse, datetime, random
+import json, sys, urllib.request, urllib.parse, datetime, random, time
 
 BASE = "https://zazzou.goatcounter.com/counter/"
 # Cada chave do painel soma o endereço antigo (github.io) e o novo (impactforce.pt/zazzousfinance).
@@ -23,6 +23,17 @@ def conta(caminho, periodo):
         if e.code == 404: return 0
         raise
 
+def conta_dia(caminho, dia):
+    q = {"start": dia, "end": dia, "rnd": f"{random.random():.12f}"}
+    url = BASE + urllib.parse.quote(caminho, safe="") + ".json?" + urllib.parse.urlencode(q)
+    req = urllib.request.Request(url, headers={"User-Agent": "zazzous-finance-stats/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return int("".join(ch for ch in str(json.load(r).get("count", "0")) if ch.isdigit()) or 0)
+    except urllib.error.HTTPError as e:
+        if e.code == 404: return 0
+        raise
+
 def main(destino):
     try: antigo = json.load(open(destino, encoding="utf-8"))
     except Exception: antigo = {}
@@ -34,10 +45,23 @@ def main(destino):
             except Exception as e:
                 erros.append(f"{c} {nome}: {e}")
                 dados[nome][c] = antigo.get("periodos", {}).get(nome, {}).get(c, 0)
+    # Série diária dos últimos 30 dias (desde o início do contador): pessoas que usaram o app, ativações e acessos.
+    hoje = datetime.date.today(); diario = {}
+    for i in range(29, -1, -1):
+        d = hoje - datetime.timedelta(days=i)
+        if d < datetime.date(2026, 11, 28): continue
+        dia = d.isoformat()
+        try:
+            diario[dia] = {"app": conta_dia("/app", dia), "ativados": conta_dia("token-ativado", dia), "total": conta_dia("TOTAL", dia)}
+        except Exception as e:
+            erros.append(f"dia {dia}: {e}")
+            if dia in antigo.get("diario", {}): diario[dia] = antigo["diario"][dia]
+        time.sleep(0.3)
+    dados_diario = diario
     for e in erros: print("aviso:", e, file=sys.stderr)
-    if antigo.get("periodos") == dados and not erros: print("sem mudanças"); return
+    if antigo.get("periodos") == dados and antigo.get("diario") == dados_diario and not erros: print("sem mudanças"); return
     novo = {"atualizado": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-            "erros": len(erros), "periodos": dados}
+            "erros": len(erros), "periodos": dados, "diario": dados_diario}
     json.dump(novo, open(destino, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("gravado", destino, "erros:", len(erros))
 

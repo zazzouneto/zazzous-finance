@@ -33,6 +33,12 @@
   }
 
   const P = [
+  [/^Valor (pago|recebido) \((.+)\)$/, [r => `Amount ${r[1] === "pago" ? "paid" : "received"} (${r[2]})`, r => `Montant ${r[1] === "pago" ? "payé" : "reçu"} (${r[2]})`, r => `Importe ${r[1] === "pago" ? "pagado" : "cobrado"} (${r[2]})`]],
+  [/^Novo valor \((.+)\)$/, ["New amount ($1)", "Nouveau montant ($1)", "Nuevo importe ($1)"]],
+  [/^Saldo atual \((.+)\)$/, ["Current balance ($1)", "Solde actuel ($1)", "Saldo actual ($1)"]],
+  [/^Pagamento extra (\S+)$/, ["Extra payment $1", "Paiement supplémentaire $1", "Pago extra $1"]],
+  [/^Antecipação feita hoje (\S+)$/, ["Early payment made today $1", "Remboursement anticipé fait aujourd'hui $1", "Amortización hecha hoy $1"]],
+  [/^Valor (R\$|€|US\$|£)$/, ["Amount $1", "Montant $1", "Importe $1"]],
   [/^(.+) · atrasado$/, ["{t1} · overdue", "{t1} · en retard", "{t1} · atrasado"]],
   [/^(.+) · (pago|recebido) (\d\d\/\d\d)$/, [r => `${window.zfT(r[1])} · ${r[2] === "pago" ? "paid" : "received"} ${r[3]}`, r => `${window.zfT(r[1])} · ${r[2] === "pago" ? "payé" : "reçu"} ${r[3]}`, r => `${window.zfT(r[1])} · ${r[2] === "pago" ? "pagado" : "cobrado"} ${r[3]}`]],
   [/^(\d+) pagamentos atrasados$/, ["$1 overdue payments", "$1 paiements en retard", "$1 pagos atrasados"]],
