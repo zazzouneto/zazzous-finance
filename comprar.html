@@ -211,7 +211,7 @@
         <div class="preco" style="justify-content:center;margin-bottom:6px"><b>10 €</b></div>
         <a class="btn btn-w comprar" id="btn-comprar" href="#comprar">Quero o meu acesso</a>
         <a class="btn btn-wa so-wa whatsapp" href="#" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.6z"/><path d="M9 8.6c.2-.4.5-.5.8-.5h.4c.2 0 .4.1.5.4l.6 1.4c.1.2 0 .5-.1.6l-.5.6c.6 1.1 1.5 2 2.7 2.6l.6-.5c.2-.1.4-.2.6-.1l1.4.6c.3.1.4.3.4.5v.4c0 .3-.2.6-.5.8-.6.4-1.5.5-2.5.1-2.2-.8-4-2.6-4.8-4.8-.3-1-.3-1.9.4-2.5z"/></svg>Falar no WhatsApp</a>
-        <p class="mini" style="margin-top:12px">Pagamento único · token enviado após o pagamento</p>
+        <p class="mini" style="margin-top:12px">Pagamento único e seguro pela Hotmart · token enviado após o pagamento</p>
       </div>
     </div>
   </section>
@@ -230,10 +230,16 @@
 <script>
   // Contacto para compra: troque pelo seu número de WhatsApp (só dígitos, com indicativo, ex.: 351912345678).
   const WHATSAPP = "351967941784";
+  const CHECKOUT = "https://pay.hotmart.com/W108801222Y";
   const msg = encodeURIComponent("Olá! Quero comprar o Zazzou's Finance (10 €).");
   const msgDuvida = encodeURIComponent("Olá! Tenho uma dúvida sobre o Zazzou's Finance.");
   if (WHATSAPP) {
-    document.querySelectorAll(".comprar").forEach(a => { a.href = "https://wa.me/" + WHATSAPP + "?text=" + msg; a.target = "_blank"; a.rel = "noopener"; });
+    document.querySelectorAll(".comprar").forEach(a => {
+      // Compra pelo checkout da Hotmart; os parâmetros de campanha (utm/src) seguem junto.
+      a.href = CHECKOUT + location.search; a.target = "_blank"; a.rel = "noopener";
+      a.addEventListener("click", () => { try { if (/^(zazzouneto\.github\.io|(www\.)?impactforce\.pt)$/.test(location.hostname))
+        new Image().src = "https://zazzou.goatcounter.com/count?" + new URLSearchParams({ p: "clique-hotmart", t: "Clique no checkout Hotmart", e: "true", rnd: Math.random().toString(36).slice(2) }); } catch (e) {} });
+    });
     document.querySelectorAll(".whatsapp").forEach(a => { a.href = "https://wa.me/" + WHATSAPP + "?text=" + msgDuvida; a.target = "_blank"; a.rel = "noopener"; a.hidden = false; });
   }
 </script>

@@ -8,7 +8,8 @@ CAMINHOS = {"/zazzous-finance/comprar.html": ["/zazzous-finance/comprar.html", "
             "/ativar": ["/ativar"], "token-ativado": ["token-ativado"],
             "/zazzous-finance/manual.html": ["/zazzous-finance/manual.html", "/zazzousfinance/manual.html"],
             "/app": ["/app"], "clique-instalar": ["clique-instalar"], "app-instalado": ["app-instalado"],
-            "resumo-enviar": ["resumo-enviar"], "TOTAL": ["TOTAL"]}
+            "resumo-enviar": ["resumo-enviar"], "clique-hotmart": ["clique-hotmart"],
+            "app-android": ["app-android"], "app-pro": ["app-pro"], "TOTAL": ["TOTAL"]}
 PERIODOS = {"hoje": datetime.date.today().isoformat(), "week": "week", "month": "month", "year": "year", "tudo": ""}
 
 def conta(caminho, periodo):
