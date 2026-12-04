@@ -516,3 +516,10 @@ details.plano tr.pago td { opacity: .5; }
 @media (max-width: 430px) {
   #btn-logout .btn-txt { display: none; }
 }
+
+/* App Android (Google Play): sem compras nem instalação; espaço para o anúncio no fundo */
+.app-nativo .btn-comprar, .app-nativo .instalar-btn, .app-nativo .lingua-compra { display: none !important; }
+.app-nativo body { padding-bottom: var(--anuncio-h, 0px); }
+.app-nativo .cons-fab { bottom: calc(20px + var(--anuncio-h, 0px)); }
+@media (max-width: 600px) { .app-nativo .cons-fab { bottom: calc(12px + var(--anuncio-h, 0px)); } }
+.app-nativo .toast, .app-nativo #toast { bottom: calc(24px + var(--anuncio-h, 0px)) !important; }

@@ -1,0 +1,12 @@
+{
+  "appId": "pt.impactforce.zazzousfinance",
+  "appName": "Zazzou's Finance",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#4b0c8f",
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

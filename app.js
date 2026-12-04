@@ -19,6 +19,10 @@ const LS = {
   del(k) { try { localStorage.removeItem(k); } catch (e) {} },
 };
 // Versão à venda: uma só moeda, escolhida no primeiro acesso.
+/* App Android (Capacitor, distribuído na Google Play): grátis, sem token nem compras, com anúncios AdMob. */
+const NATIVO = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform());
+const SITE = "https://impactforce.pt/zazzousfinance/";
+if (NATIVO) document.documentElement.classList.add("app-nativo");
 const MOEDAS = { EUR: ["pt-PT", "Euro (€)"], BRL: ["pt-BR", "Real (R$)"], USD: ["pt-BR", "Dólar (US$)"], GBP: ["pt-PT", "Libra (£)"] };
 let MOEDA = "EUR", eur = null;
 function definirMoeda(m) { MOEDA = MOEDAS[m] ? m : "EUR"; eur = new Intl.NumberFormat(MOEDAS[MOEDA][0], { style: "currency", currency: MOEDA }); LS.set("zf_moeda", MOEDA); }
@@ -835,7 +839,7 @@ async function carregarNoticias() {
   if (noticiasCarregando || (cache && Date.now() - cache.em < 60 * 60 * 1000)) return;
   noticiasCarregando = true;
   try {
-    const r = await fetch("noticias.json?t=" + Date.now(), { cache: "no-store" });
+    const r = await fetch((NATIVO ? SITE : "") + "noticias.json?t=" + Date.now(), { cache: "no-store" });
     if (r.ok) { const dados = await r.json(); LS.set(NOT_KEY, JSON.stringify({ em: Date.now(), dados })); desenharNoticias(dados); }
   } catch (e) {} finally { noticiasCarregando = false; }
 }
@@ -1795,7 +1799,7 @@ async function renderMercado(forcar = false) {
 
 /* ---------- Login ---------- */
 
-function mostrarApp() { contarUmaVez("uso", "/app", "Usou o app"); avisoNovoEndereco(); $("login-section").hidden = true; $("app-section").hidden = false; $("cons-fab").hidden = false; limparForm(); irParaInicio();
+function mostrarApp() { contarUmaVez("uso", "/app", "Usou o app"); avisoNovoEndereco(); if (NATIVO) appNativoAoEntrar(); $("login-section").hidden = true; $("app-section").hidden = false; $("cons-fab").hidden = false; limparForm(); irParaInicio();
   if (acaoPendente === "gasto") { acaoPendente = null; setTimeout(gastoRapido, 80); } }
 /* ---------- Gasto rápido (atalho "Lançar gasto" no ícone do app: index.html?acao=gasto) ---------- */
 let acaoPendente = new URLSearchParams(location.search).get("acao");
@@ -1862,6 +1866,7 @@ function atualizarLogin() {
   $("login-btn").disabled = espera;
 }
 function bloquear() {
+  if (NATIVO && window.anuncios) anuncios.esconder();
   desbloqueado = false; fecharModal && !$("modal").hidden && fecharModal();
   $("login-password").value = ""; $("login-password2").value = ""; $("login-msg").textContent = "";
   mostrarLogin(); atualizarLogin();
@@ -1898,7 +1903,8 @@ function esqueciSenha() {
   const bloq = lerB();
   if (bloq.ate > Date.now()) { $("login-msg").textContent = `Muitas tentativas. Tente de novo daqui a ${Math.ceil((bloq.ate - Date.now()) / 60000)} min.`; return; }
   abrirModal({ titulo: "Criar uma senha nova", ok: "Guardar e entrar",
-    sub: "Escreva o token de ativação que recebeu na compra (começa por ZF-). Os seus dados ficam como estão.",
+    sub: NATIVO ? "Escreva o código de recuperação que o app lhe mostrou quando criou a senha (começa por ZF-). Os seus dados ficam como estão."
+      : "Escreva o token de ativação que recebeu na compra (começa por ZF-). Os seus dados ficam como estão.",
     campos: `<label>Token de ativação<input type="text" id="rec-token" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ZF-XXXXXXXXXXXX"></label>
       <label>Senha nova<input type="password" id="rec-senha" autocomplete="new-password" placeholder="Mín. 4 caracteres"></label>
       <label>Repita a senha nova<input type="password" id="rec-senha2" autocomplete="new-password"></label>`,
@@ -2095,7 +2101,7 @@ $("btn-apagar-tudo").addEventListener("click", async () => {
 });
 
 /* ---------- Arranque ---------- */
-if (!NO_CLAUDE && "serviceWorker" in navigator && location.protocol.startsWith("http")) {
+if (!NO_CLAUDE && !NATIVO && "serviceWorker" in navigator && location.protocol.startsWith("http")) {
   window.addEventListener("load", () => navigator.serviceWorker.register("service-worker.js").catch(console.error));
 }
 if (state.config.moeda) definirMoeda(state.config.moeda);
@@ -2150,7 +2156,7 @@ async function listaTokens() {
 const GC_URL = "https://zazzou.goatcounter.com/count";
 function contar(caminho, titulo, evento) {
   try {
-    if (!/^(zazzouneto\.github\.io|(www\.)?impactforce\.pt)$/.test(location.hostname)) return;
+    if (!NATIVO && !/^(zazzouneto\.github\.io|(www\.)?impactforce\.pt)$/.test(location.hostname)) return;
     const q = new URLSearchParams({ p: caminho, t: titulo, e: evento ? "true" : "false", s: String(screen.width || ""), rnd: Math.random().toString(36).slice(2) });
     if (!evento && document.referrer) q.set("r", document.referrer);
     new Image().src = GC_URL + "?" + q.toString();
@@ -2181,7 +2187,13 @@ $("token-form").addEventListener("submit", async (e) => {
   } catch (err) { mostrarToken("Sem ligação à internet. A ativação precisa de internet só desta vez."); }
   finally { $("token-btn").disabled = false; $("token-btn").textContent = "Ativar"; }
 });
+if (NATIVO && !LS.get(TOKEN_KEY)) {
+  // Código de recuperação da senha, mostrado uma vez depois de criar a senha (faz o papel do token).
+  const A = "0123456789ABCDEFGHJKMNPQRSTVWXYZ", r = crypto.getRandomValues(new Uint8Array(12));
+  LS.set(TOKEN_KEY, "ZF" + Array.from(r, b => A[b % 32]).join("")); LS.set("zf_mostrar_codigo", "1");
+}
 if (!LS.get(TOKEN_KEY)) mostrarToken();
+else if (NATIVO) bloquear();
 else {
   bloquear();
   // Revalida em segundo plano; sem internet, continua a funcionar com a ativação guardada.
@@ -2303,4 +2315,54 @@ function avisoNovoEndereco() {
       <li>Instale o app novo no ecrã do telemóvel e apague o ícone antigo.</li></ol>
       <p class="muted small" style="margin:0">Pode fazer isto quando quiser: o aviso volta amanhã.</p>`,
     onOk: () => { exportarJSON(); return true; } });
+}
+
+
+/* ---------- App Android: anúncios e código de recuperação ----------
+   Os IDs do AdMob vêm de admob-config.js (gerado no projeto Android); sem ele usa os IDs de teste do Google. */
+var anuncios = (() => {
+  let plugin = null, iniciado = false, visivel = false;
+  const cfg = () => Object.assign({ banner: "ca-app-pub-3940256099942544/6300978111", teste: true }, window.ZF_ADMOB || {});
+  const altura = (h) => document.documentElement.style.setProperty("--anuncio-h", (h || 0) + "px");
+  async function mostrar() {
+    try {
+      plugin = plugin || (window.Capacitor.registerPlugin ? window.Capacitor.registerPlugin("AdMob") : window.Capacitor.Plugins?.AdMob);
+      if (!plugin) return;
+      if (!iniciado) {
+        iniciado = true;
+        await plugin.initialize({});
+        // Consentimento (RGPD): o formulário do Google aparece quando é obrigatório.
+        let info = await plugin.requestConsentInfo();
+        if (!info.canRequestAds && info.isConsentFormAvailable) info = await plugin.showConsentForm();
+        if (info.canRequestAds === false) return;
+        plugin.addListener("bannerAdSizeChanged", (t) => altura(t && t.height));
+        const c = cfg();
+        await plugin.showBanner({ adId: c.banner, adSize: "ADAPTIVE_BANNER", position: "BOTTOM_CENTER", margin: 0, isTesting: !!c.teste });
+      } else if (!visivel) await plugin.resumeBanner();
+      visivel = true;
+    } catch (e) { console.warn("AdMob:", e); }
+  }
+  async function esconder() { try { if (plugin && visivel) { await plugin.hideBanner(); visivel = false; altura(0); } } catch (e) {} }
+  return { mostrar, esconder };
+})();
+function appNativoAoEntrar() {
+  contarUmaVez("android", "app-android", "Abriu o app Android", true);
+  anuncios.mostrar();
+  if (LS.get("zf_mostrar_codigo")) {
+    LS.del("zf_mostrar_codigo");
+    const cod = "ZF-" + LS.get(TOKEN_KEY).slice(2);
+    abrirModal({ titulo: "Guarde o seu código de recuperação", ok: "Já guardei",
+      sub: "Se esquecer a senha, é com este código que cria uma nova. Tire uma captura de ecrã ou anote-o num sítio seguro.",
+      campos: `<p style="font-size:24px;font-weight:800;letter-spacing:.06em;text-align:center;margin:6px 0 4px" data-sem-traducao>${esc(cod)}</p>
+        <p class="muted small" style="margin:0;text-align:center">Também o encontra em Dados → Acesso.</p>`,
+      onOk: () => true });
+    $("modal-cancelar").hidden = true;
+  }
+  const el = $("codigo-recuperacao");
+  if (el) { el.hidden = false; el.querySelector("b").textContent = "ZF-" + LS.get(TOKEN_KEY).slice(2); }
+}
+// No app da loja, o manual abre no navegador, sem as secções de compra.
+if (NATIVO) {
+  document.querySelectorAll('a[href="manual.html"]').forEach(a => { a.href = SITE + "manual.html?app=1"; a.target = "_blank"; });
+  document.querySelectorAll('a[href="privacidade.html"]').forEach(a => { a.href = SITE + "privacidade.html"; a.target = "_blank"; });
 }

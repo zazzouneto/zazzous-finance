@@ -262,7 +262,7 @@
     <a class="btn btn-compra" href="comprar.html">🛒 Compre o seu</a>
   </section>
 </main>
-<footer>Zazzou's Finance · as imagens usam dados de exemplo.</footer>
+<footer>Zazzou's Finance · as imagens usam dados de exemplo. · <a href="privacidade.html">Privacidade</a></footer>
 <script>
   // Estatísticas anónimas (GoatCounter): só conta a visita, sem cookies.
   (function () { try { if (!/^(zazzouneto\.github\.io|(www\.)?impactforce\.pt)$/.test(location.hostname)) return;
@@ -270,6 +270,10 @@
     if (document.referrer) q.set("r", document.referrer);
     if (location.search) q.set("q", location.search);
     new Image().src = "https://zazzou.goatcounter.com/count?" + q.toString(); } catch (e) {} })();
+</script>
+<script>
+  // Aberto a partir do app da Google Play: sem botões nem secções de compra.
+  if (/[?&]app=1/.test(location.search)) document.querySelectorAll(".btn-compra, .compra-fim, a[href*=\"comprar\"], .wa-flutuante").forEach(e => e.remove());
 </script>
 </body>
 </html>
