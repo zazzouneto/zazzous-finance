@@ -58,3 +58,16 @@ npm run abrir
 
 - O AdMob pede o ficheiro **app-ads.txt** em https://impactforce.pt/app-ads.txt. Envie ao Claude o seu ID de editor (`pub-XXXXXXXXXXXXXXXX`) e ele publica o ficheiro.
 - A política de privacidade está em https://impactforce.pt/zazzousfinance/privacidade.html (use este link na Play Console e no AdMob).
+
+## 6. Versão paga para a Hotmart (APK, sem anúncios)
+
+Quem compra na Hotmart recebe um ficheiro **APK** com o **Zazzou's Finance Pro**: sem anúncios e ativado com token, como no site.
+Tem outro identificador (`pt.impactforce.zazzousfinance.pro`), por isso pode ficar instalado ao lado da versão da Play Store.
+
+1. Na pasta `app-android`:
+   ```bash
+   npm run sync:pro
+   ```
+2. Android Studio → **Build → Generate Signed App Bundle or APK… → APK** → a mesma chave (`zazzou-upload.jks`) → **release** → **Create**.
+3. O ficheiro fica em `android/app/release/app-release.apk`. Renomeie para `zazzous-finance-pro-1.0.apk` e envie-o na Hotmart, com o manual em PDF.
+4. **Antes de voltar a gerar a versão da Play Store**, corra `npm run sync` (sem `:pro`), senão o pacote sai com o identificador errado.

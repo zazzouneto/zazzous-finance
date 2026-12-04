@@ -23,6 +23,8 @@ const LS = {
 const NATIVO = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform());
 const SITE = "https://impactforce.pt/zazzousfinance/";
 if (NATIVO) document.documentElement.classList.add("app-nativo");
+// Edição paga (APK vendido na Hotmart): sem anúncios e ativada por token, como no site.
+const PRO = NATIVO && window.ZF_EDICAO === "pro";
 const MOEDAS = { EUR: ["pt-PT", "Euro (€)"], BRL: ["pt-BR", "Real (R$)"], USD: ["pt-BR", "Dólar (US$)"], GBP: ["pt-PT", "Libra (£)"] };
 let MOEDA = "EUR", eur = null;
 function definirMoeda(m) { MOEDA = MOEDAS[m] ? m : "EUR"; eur = new Intl.NumberFormat(MOEDAS[MOEDA][0], { style: "currency", currency: MOEDA }); LS.set("zf_moeda", MOEDA); }
@@ -1903,7 +1905,7 @@ function esqueciSenha() {
   const bloq = lerB();
   if (bloq.ate > Date.now()) { $("login-msg").textContent = `Muitas tentativas. Tente de novo daqui a ${Math.ceil((bloq.ate - Date.now()) / 60000)} min.`; return; }
   abrirModal({ titulo: "Criar uma senha nova", ok: "Guardar e entrar",
-    sub: NATIVO ? "Escreva o código de recuperação que o app lhe mostrou quando criou a senha (começa por ZF-). Os seus dados ficam como estão."
+    sub: NATIVO && !PRO ? "Escreva o código de recuperação que o app lhe mostrou quando criou a senha (começa por ZF-). Os seus dados ficam como estão."
       : "Escreva o token de ativação que recebeu na compra (começa por ZF-). Os seus dados ficam como estão.",
     campos: `<label>Token de ativação<input type="text" id="rec-token" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ZF-XXXXXXXXXXXX"></label>
       <label>Senha nova<input type="password" id="rec-senha" autocomplete="new-password" placeholder="Mín. 4 caracteres"></label>
@@ -2146,7 +2148,7 @@ async function sha256(txt) {
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
 }
 async function listaTokens() {
-  const r = await fetch("tokens.json?t=" + Date.now(), { cache: "no-store" });
+  const r = await fetch((NATIVO ? SITE : "") + "tokens.json?t=" + Date.now(), { cache: "no-store" });
   if (!r.ok) throw new Error("HTTP " + r.status);
   const j = await r.json(); return new Set(j.hashes || []);
 }
@@ -2187,13 +2189,13 @@ $("token-form").addEventListener("submit", async (e) => {
   } catch (err) { mostrarToken("Sem ligação à internet. A ativação precisa de internet só desta vez."); }
   finally { $("token-btn").disabled = false; $("token-btn").textContent = "Ativar"; }
 });
-if (NATIVO && !LS.get(TOKEN_KEY)) {
+if (NATIVO && !PRO && !LS.get(TOKEN_KEY)) {
   // Código de recuperação da senha, mostrado uma vez depois de criar a senha (faz o papel do token).
   const A = "0123456789ABCDEFGHJKMNPQRSTVWXYZ", r = crypto.getRandomValues(new Uint8Array(12));
   LS.set(TOKEN_KEY, "ZF" + Array.from(r, b => A[b % 32]).join("")); LS.set("zf_mostrar_codigo", "1");
 }
 if (!LS.get(TOKEN_KEY)) mostrarToken();
-else if (NATIVO) bloquear();
+else if (NATIVO && !PRO) bloquear();
 else {
   bloquear();
   // Revalida em segundo plano; sem internet, continua a funcionar com a ativação guardada.
@@ -2346,6 +2348,7 @@ var anuncios = (() => {
   return { mostrar, esconder };
 })();
 function appNativoAoEntrar() {
+  if (PRO) { contarUmaVez("android", "app-pro", "Abriu o app Android (Hotmart)", true); return; }
   contarUmaVez("android", "app-android", "Abriu o app Android", true);
   anuncios.mostrar();
   if (LS.get("zf_mostrar_codigo")) {

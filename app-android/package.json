@@ -7,7 +7,8 @@
     "preparar": "node scripts/preparar-www.mjs",
     "icones": "npx @capacitor/assets generate --android --iconBackgroundColor \"#6a12c4\" --splashBackgroundColor \"#4b0c8f\"",
     "sync": "npm run preparar && npx cap sync android && node scripts/preparar-www.mjs --manifest",
-    "abrir": "npx cap open android"
+    "abrir": "npx cap open android",
+    "sync:pro": "node scripts/preparar-www.mjs --pro && npx cap sync android && node scripts/preparar-www.mjs --manifest --pro"
   },
   "dependencies": {
     "@capacitor/android": "^8.0.0",
