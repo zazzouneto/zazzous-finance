@@ -1,9 +1,21 @@
 {
- "atualizado": "2026-12-04T22:32:04+00:00",
+ "atualizado": "2026-12-05T07:52:30+00:00",
  "regioes": {
   "pt": {
    "nome": "Portugal",
    "itens": [
+    {
+     "t": "Seguro aguarda envio do OE pelo Parlamento para \"tomar uma decisão\"",
+     "l": "https://www.jornaldenegocios.pt/economia/detalhe/seguro-aguarda-envio-do-oe-pelo-parlamento-para-tomar-uma-decisao",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-04T23:15:42+00:00"
+    },
+    {
+     "t": "Nvidia adia entrega de relatório financeiro ao regulador devido a investigação a Huang",
+     "l": "https://www.jornaldenegocios.pt/empresas/tecnologias/detalhe/nvidia-adia-entrega-de-relatorio-financeiro-ao-regulador-devido-a-investigacao-a-huang",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-04T22:44:00+00:00"
+    },
     {
      "t": "Seguro anuncia Presidência Aberta dedicada à criação de riqueza no próximo ano",
      "l": "https://www.jornaldenegocios.pt/economia/detalhe/seguro-anuncia-presidencia-aberta-dedicada-a-criacao-de-riqueza-no-proximo-ano",
@@ -39,24 +51,48 @@
      "l": "https://www.jornaldenegocios.pt/empresas/detalhe/camara-de-lisboa-discute-quarteirao-da-portugalia-com-residencia-de-estudantes-em-vez-de-hotel",
      "f": "Jornal de Negócios",
      "d": "2026-12-04T19:12:23+00:00"
-    },
-    {
-     "t": "Português Carlos Jardim assume presidência da Bosch em Portugal e Espanha",
-     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/portugues-carlos-jardim-assume-presidencia-da-bosch-em-portugal-e-espanha",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-04T18:51:21+00:00"
-    },
-    {
-     "t": "Bancos portugueses entre os que crescem mais rapidamente na Europa, diz JPMorgan",
-     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/bancos-portugueses-entre-os-que-crescem-mais-rapidamente-na-europa-diz-jpmorgan",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-04T18:45:27+00:00"
     }
    ]
   },
   "br": {
    "nome": "Brasil",
    "itens": [
+    {
+     "t": "Dia de Sorte: confira o resultado do concurso 1364 sorteado nesta sexta-feira (4)",
+     "l": "https://www.infomoney.com.br/consumo/dia-de-sorte-confira-o-resultado-do-concurso-1364-sorteado-nesta-sexta-feira-4/",
+     "f": "InfoMoney",
+     "d": "2026-12-05T00:45:45+00:00"
+    },
+    {
+     "t": "RD Saúde (RADL3) aprova R$ 165,8 mi em proventos",
+     "l": "https://www.infomoney.com.br/mercados/rd-saude-radl3-aprova-r-1658-mi-em-proventos/",
+     "f": "InfoMoney",
+     "d": "2026-12-05T00:29:45+00:00"
+    },
+    {
+     "t": "Lotomania: confira o resultado do concurso 3007 sorteado nesta sexta-feira (4)",
+     "l": "https://www.infomoney.com.br/consumo/lotomania-confira-o-resultado-do-concurso-3007-sorteado-nesta-sexta-feira-4/",
+     "f": "InfoMoney",
+     "d": "2026-12-05T00:22:36+00:00"
+    },
+    {
+     "t": "Lotofácil hoje, concurso 3846: confira o resultado sorteado nesta sexta-feira (4)",
+     "l": "https://www.infomoney.com.br/consumo/lotofacil-hoje-concurso-3846-confira-o-resultado-sorteado-nesta-sexta-feira-4/",
+     "f": "InfoMoney",
+     "d": "2026-12-05T00:19:07+00:00"
+    },
+    {
+     "t": "Quina hoje, concurso 7178: confira o resultado sorteado nesta sexta-feira (4)",
+     "l": "https://www.infomoney.com.br/consumo/quina-hoje-concurso-7178-confira-o-resultado-sorteado-nesta-sexta-feira-4/",
+     "f": "InfoMoney",
+     "d": "2026-12-05T00:15:49+00:00"
+    },
+    {
+     "t": "Casas Bahia (BHIA3) adia novamente divulgação de resultados do 3º trimestre",
+     "l": "https://www.infomoney.com.br/mercados/casas-bahia-bhia3-adia-novamente-divulgacao-de-resultados-do-3o-trimestre/",
+     "f": "InfoMoney",
+     "d": "2026-12-04T22:38:06+00:00"
+    },
     {
      "t": "Nvidia anuncia que a divulgação do relatório 10-Q de resultados será adiada",
      "l": "https://www.infomoney.com.br/mercados/nvidia-anuncia-que-a-divulgacao-do-relatorio-10-q-de-resultados-sera-adiada/",
@@ -68,42 +104,6 @@
      "l": "https://www.infomoney.com.br/mercados/bolsas-de-ny-funcionarao-23-horas-por-dia-a-partir-de-domingo-entenda/",
      "f": "InfoMoney",
      "d": "2026-12-04T22:17:02+00:00"
-    },
-    {
-     "t": "Saúde: Santander rebaixa Fleury e Dasa e coloca Rede D’Or como principal recomendação",
-     "l": "https://www.infomoney.com.br/mercados/saude-santander-rebaixa-fleury-e-dasa-e-coloca-rede-dor-como-principal-recomendacao/",
-     "f": "InfoMoney",
-     "d": "2026-12-04T22:12:36+00:00"
-    },
-    {
-     "t": "Brava Energia (BRAV3): ações caem mais de 4% com queda da produção e do petróleo",
-     "l": "https://www.infomoney.com.br/mercados/brava-energia-brav3-acoes-caem-forte-com-queda-da-producao-e-do-petroleo/",
-     "f": "InfoMoney",
-     "d": "2026-12-04T21:55:39+00:00"
-    },
-    {
-     "t": "Bolsas de NY fecham em queda com techs diante de noticiário da OpenAI e Nvidia",
-     "l": "https://www.infomoney.com.br/mercados/nasdaq-e-sp-500-caem-com-nvidia-apos-noticia-de-atraso-de-relatorio-trimestral/",
-     "f": "InfoMoney",
-     "d": "2026-12-04T21:54:33+00:00"
-    },
-    {
-     "t": "Ibovespa tem leve baixa nesta 6ª entre payroll e cautela fiscal e cai 3,5% na semana",
-     "l": "https://www.infomoney.com.br/mercados/ibovespa-sobe-com-corte-de-vagas-nos-eua-mas-temor-fiscal-no-brasil-limita-avanco/",
-     "f": "InfoMoney",
-     "d": "2026-12-04T21:53:15+00:00"
-    },
-    {
-     "t": "MP entra com ação para retirar réplica da Estátua da Liberdade de loja da Havan",
-     "l": "https://www.infomoney.com.br/brasil/mp-entra-com-acao-para-retirar-replica-da-estatua-da-liberdade-de-loja-da-havan/",
-     "f": "InfoMoney",
-     "d": "2026-12-04T21:41:50+00:00"
-    },
-    {
-     "t": "Ibovespa fecha com leve queda, mas perde mais de 3% na semana; dólar sobe a R$ 5,70",
-     "l": "https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-04122026/",
-     "f": "InfoMoney",
-     "d": "2026-12-04T21:26:47+00:00"
     }
    ]
   }
