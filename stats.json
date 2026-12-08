@@ -1,12 +1,12 @@
 {
- "atualizado": "2026-12-07T16:15:10+00:00",
+ "atualizado": "2026-12-08T05:26:57+00:00",
  "erros": 0,
  "periodos": {
   "hoje": {
    "/zazzous-finance/comprar.html": 0,
-   "/ativar": 0,
+   "/ativar": 1,
    "token-ativado": 0,
-   "/zazzous-finance/manual.html": 1,
+   "/zazzous-finance/manual.html": 0,
    "/app": 1,
    "clique-instalar": 0,
    "app-instalado": 0,
@@ -17,60 +17,60 @@
    "TOTAL": 2
   },
   "week": {
-   "/zazzous-finance/comprar.html": 10,
+   "/zazzous-finance/comprar.html": 9,
    "/ativar": 17,
-   "token-ativado": 6,
+   "token-ativado": 5,
    "/zazzous-finance/manual.html": 11,
    "/app": 11,
-   "clique-instalar": 5,
+   "clique-instalar": 4,
    "app-instalado": 2,
    "resumo-enviar": 2,
    "clique-hotmart": 5,
    "app-android": 2,
    "app-pro": 0,
-   "TOTAL": 71
+   "TOTAL": 68
   },
   "month": {
    "/zazzous-finance/comprar.html": 14,
-   "/ativar": 32,
+   "/ativar": 34,
    "token-ativado": 12,
    "/zazzous-finance/manual.html": 23,
-   "/app": 23,
+   "/app": 24,
    "clique-instalar": 11,
    "app-instalado": 2,
    "resumo-enviar": 4,
    "clique-hotmart": 5,
    "app-android": 2,
    "app-pro": 0,
-   "TOTAL": 128
+   "TOTAL": 131
   },
   "year": {
    "/zazzous-finance/comprar.html": 14,
-   "/ativar": 32,
+   "/ativar": 34,
    "token-ativado": 12,
    "/zazzous-finance/manual.html": 23,
-   "/app": 23,
+   "/app": 24,
    "clique-instalar": 11,
    "app-instalado": 2,
    "resumo-enviar": 4,
    "clique-hotmart": 5,
    "app-android": 2,
    "app-pro": 0,
-   "TOTAL": 128
+   "TOTAL": 131
   },
   "tudo": {
    "/zazzous-finance/comprar.html": 14,
-   "/ativar": 32,
+   "/ativar": 34,
    "token-ativado": 12,
    "/zazzous-finance/manual.html": 23,
-   "/app": 23,
+   "/app": 24,
    "clique-instalar": 11,
    "app-instalado": 2,
    "resumo-enviar": 4,
    "clique-hotmart": 5,
    "app-android": 2,
    "app-pro": 0,
-   "TOTAL": 128
+   "TOTAL": 131
   }
  },
  "diario": {
@@ -120,6 +120,11 @@
    "total": 8
   },
   "2026-12-07": {
+   "app": 1,
+   "ativados": 0,
+   "total": 4
+  },
+  "2026-12-08": {
    "app": 1,
    "ativados": 0,
    "total": 2
