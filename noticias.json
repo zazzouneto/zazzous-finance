@@ -1,56 +1,56 @@
 {
- "atualizado": "2026-12-08T04:25:39+00:00",
+ "atualizado": "2026-12-08T18:33:06+00:00",
  "regioes": {
   "pt": {
    "nome": "Portugal",
    "itens": [
     {
-     "t": "Mau tempo: Presidente do Governo dos Açores escreve a Bruxelas, Montenegro promete apoio",
-     "l": "https://www.jornaldenegocios.pt/economia/detalhe/mau-tempo-presidente-do-governo-dos-acores-escreve-a-bruxelas-montenegro-promete-apoio",
+     "t": "Portugal foi o quarto país da UE em que o investimento em I&D mais cresceu numa década",
+     "l": "https://www.jornaldenegocios.pt/economia/conjuntura/detalhe/portugal-foi-o-quarto-pais-da-ue-em-que-o-investimento-em-i-d-mais-cresceu-numa-decada",
      "f": "Jornal de Negócios",
-     "d": "2026-12-07T22:48:37+00:00"
+     "d": "2026-12-08T18:14:32+00:00"
     },
     {
-     "t": "Venezuela discute com Reino Unido reservas de ouro congeladas em Londres",
-     "l": "https://www.jornaldenegocios.pt/mercados/detalhe/venezuela-discute-com-reino-unido-reservas-de-ouro-congeladas-em-londres",
+     "t": "Chega pede cinco garantias para admitir aceitar privatização total da TAP",
+     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/chega-pede-cinco-garantias-para-admitir-aceitar-privatizacao-total-da-tap",
      "f": "Jornal de Negócios",
-     "d": "2026-12-07T22:40:11+00:00"
+     "d": "2026-12-08T17:21:35+00:00"
     },
     {
-     "t": "Teerão reporta quatro petroleiros em chamas após atingirem minas em Ormuz",
-     "l": "https://www.jornaldenegocios.pt/economia/detalhe/teerao-reporta-quatro-petroleiros-em-chamas-apos-atingirem-minas-em-ormuz",
+     "t": "Lisboa segue quedas europeias sob pressão do grupo EDP",
+     "l": "https://www.jornaldenegocios.pt/mercados/bolsa/detalhe/lisboa-segue-quedas-europeias-sob-pressao-do-grupo-edp",
      "f": "Jornal de Negócios",
-     "d": "2026-12-07T22:14:38+00:00"
+     "d": "2026-12-08T16:54:00+00:00"
     },
     {
-     "t": "Trump ameaça retirar tropas da Europa e suspender ajuda à Ucrânia se Governo dos EUA paralisar",
-     "l": "https://www.jornaldenegocios.pt/economia/detalhe/trump-ameaca-retirar-tropas-da-europa-e-suspender-ajuda-a-ucrania-se-governo-dos-eua-paralisar",
+     "t": "Departamento de Justiça dos EUA acusa executivo ligado à Megaspeed de desvio de chips para a China",
+     "l": "https://www.jornaldenegocios.pt/empresas/tecnologias/detalhe/justica-dos-eua-acusa-executivo-ligado-a-megaspeed-de-desvio-de-chips-para-a-china",
      "f": "Jornal de Negócios",
-     "d": "2026-12-07T22:02:10+00:00"
+     "d": "2026-12-08T16:36:00+00:00"
     },
     {
-     "t": "Wall Street volta a ceder ao peso das tecnológicas. Nvidia desce quase 6%, Tesla afunda 10%",
-     "l": "https://www.jornaldenegocios.pt/mercados/bolsa/detalhe/wall-street-volta-a-ceder-ao-peso-das-tecnologicas-nvidia-desce-quase-6-tesla-afunda-10",
+     "t": "Presidente da Microsoft defende proibição do desenvolvimento de IA sem supervisão humana",
+     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/presidente-da-microsoft-defende-proibicao-do-desenvolvimento-de-ia-sem-supervisao-humana",
      "f": "Jornal de Negócios",
-     "d": "2026-12-07T21:21:00+00:00"
+     "d": "2026-12-08T15:57:10+00:00"
     },
     {
-     "t": "Brasil anuncia novo pacote com cortes na despesa e impostos sobre banca e \"big tech\"",
-     "l": "https://www.jornaldenegocios.pt/economia/detalhe/brasil-anuncia-novo-pacote-com-cortes-na-despesa-e-impostos-sobre-banca-e-big-tech",
+     "t": "DBRS alerta para risco de novas insolvências de companhias aéreas europeias em 2027",
+     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/dbrs-alerta-para-risco-de-novas-insolvencias-de-companhias-aereas-europeias-em-2027",
      "f": "Jornal de Negócios",
-     "d": "2026-12-07T20:32:33+00:00"
+     "d": "2026-12-08T15:46:57+00:00"
     },
     {
-     "t": "Bruxelas abre concursos de 5,2 mil milhões para tecnologias limpas",
-     "l": "https://www.jornaldenegocios.pt/sustentabilidade/ambiental/detalhe/bruxelas-abre-concursos-de-5-2-mil-milhoes-para-tecnologias-limpas",
+     "t": "\"A Ucrânia é a vítima e a Rússia é o agressor\". Zelensky responde a ameaça de Trump",
+     "l": "https://www.jornaldenegocios.pt/economia/europa/invasao-da-ucrania/detalhe/a-ucrania-e-a-vitima-e-a-russia-e-o-agressor-zelensky-responde-a-ameaca-de-trump",
      "f": "Jornal de Negócios",
-     "d": "2026-12-07T20:12:42+00:00"
+     "d": "2026-12-08T15:33:00+00:00"
     },
     {
-     "t": "DayOne investe 5 mil milhões em centro de dados no Pego, onde já há outros dois projetos",
-     "l": "https://www.jornaldenegocios.pt/empresas/tecnologias/detalhe/dayone-investe-5-mil-milhoes-em-centro-de-dados-no-pego-onde-ja-ha-outros-dois-projetos",
+     "t": "Governo diz que ciberataque não afetou Citius nem portal dos registos",
+     "l": "https://www.jornaldenegocios.pt/economia/detalhe/governo-diz-que-ciberataque-nao-afetou-citius-nem-portal-dos-registos",
      "f": "Jornal de Negócios",
-     "d": "2026-12-07T19:30:00+00:00"
+     "d": "2026-12-08T15:21:07+00:00"
     }
    ]
   },
@@ -58,52 +58,52 @@
    "nome": "Brasil",
    "itens": [
     {
-     "t": "Dia de Sorte: confira o resultado do concurso 1366 sorteado nesta segunda (7)",
-     "l": "https://www.infomoney.com.br/consumo/dia-de-sorte-confira-o-resultado-do-concurso-1366-sorteado-nesta-segunda-7/",
+     "t": "Eleva Invest atinge R$ 1,6 bilhão sob consultoria e mira R$ 12 bi",
+     "l": "https://www.infomoney.com.br/advisor/eleva-invest-atinge-r-16-bilhao-sob-consultoria-e-mira-r-12-bi/",
      "f": "InfoMoney",
-     "d": "2026-12-08T00:18:51+00:00"
+     "d": "2026-12-08T18:30:19+00:00"
     },
     {
-     "t": "Lotomania: confira o resultado do concurso 3008 sorteado nesta segunda-feira (7)",
-     "l": "https://www.infomoney.com.br/consumo/lotomania-confira-o-resultado-do-concurso-3008-sorteado-nesta-segunda-feira-7/",
+     "t": "Título isento alcança taxa historicamente alta, mas vale a pena? XP responde",
+     "l": "https://www.infomoney.com.br/onde-investir/titulo-isento-alcanca-taxa-historicamente-alta-mas-vale-a-pena-xp-responde/",
      "f": "InfoMoney",
-     "d": "2026-12-08T00:12:46+00:00"
+     "d": "2026-12-08T18:30:05+00:00"
     },
     {
-     "t": "Lei de Dosimetria pode reduzir inelegibilidade de Bolsonaro",
-     "l": "https://www.infomoney.com.br/brasil/lei-de-dosimetria-pode-reduzir-inelegibilidade-de-bolsonaro/",
+     "t": "Ibovespa Hoje Ao Vivo: Bolsa recua pelo sexto dia seguido; dólar sobe 1%",
+     "l": "https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-08122026/",
      "f": "InfoMoney",
-     "d": "2026-12-08T00:09:18+00:00"
+     "d": "2026-12-08T18:18:40+00:00"
     },
     {
-     "t": "Lotofácil hoje, concurso 3848: confira o resultado sorteado neste segunda (7)",
-     "l": "https://www.infomoney.com.br/consumo/lotofacil-hoje-concurso-3848-confira-o-resultado-sorteado-neste-segunda-7/",
+     "t": "XP prevê juro real alto até 2028 e faz alerta a quem quer comprar IPCA+",
+     "l": "https://www.infomoney.com.br/onde-investir/xp-preve-juro-real-alto-ate-2028-e-faz-alerta-a-quem-quer-comprar-ipca/",
      "f": "InfoMoney",
-     "d": "2026-12-08T00:07:57+00:00"
+     "d": "2026-12-08T18:09:47+00:00"
     },
     {
-     "t": "Quina hoje, concurso 7180: confira o resultado sorteado nesta segunda (7)",
-     "l": "https://www.infomoney.com.br/consumo/quina-hoje-concurso-7180-confira-o-resultado-sorteado-nesta-segunda-7/",
+     "t": "Manchester United x RB Leipzig: Onde assistir?",
+     "l": "https://www.infomoney.com.br/esportes/manchester-united-rb-leipzig-onde-assistir/",
      "f": "InfoMoney",
-     "d": "2026-12-08T00:03:39+00:00"
+     "d": "2026-12-08T18:03:00+00:00"
     },
     {
-     "t": "Governo defende pacote fiscal, mas economistas criticam “mais do mesmo”; ASSISTA",
-     "l": "https://www.infomoney.com.br/onde-investir/onde-investir-2027-economia-selic-inflacao/",
+     "t": "XP vê Ibovespa a 205 mil pontos e estrangeiros “comandando” a Bolsa em 2027",
+     "l": "https://www.infomoney.com.br/mercados/xp-ve-ibovespa-a-205-mil-pontos-e-ve-estrangeiros-comandando-a-bolsa-em-2027/",
      "f": "InfoMoney",
-     "d": "2026-12-07T23:05:20+00:00"
+     "d": "2026-12-08T18:01:00+00:00"
     },
     {
-     "t": "BC anuncia rolagem de swaps cambiais de fevereiro",
-     "l": "https://www.infomoney.com.br/economia/bc-anuncia-rolagem-de-swaps-cambiais-de-fevereiro/",
+     "t": "Onde assistir a Aston Villa x PSG na Champions League?",
+     "l": "https://www.infomoney.com.br/esportes/onde-assistir-aston-villa-psg-champions-league/",
      "f": "InfoMoney",
-     "d": "2026-12-07T22:57:52+00:00"
+     "d": "2026-12-08T18:01:00+00:00"
     },
     {
-     "t": "Juro alto é “anticorpo” contra irresponsabilidade fiscal, diz Gustavo Franco",
-     "l": "https://www.infomoney.com.br/economia/gustavo-franco-juro-alto-anticorpo-irresponsabilidade-fiscal/",
+     "t": "Lula enfrenta pressão do PT, mas Centrão deve ficar com 11 ministérios em 2027",
+     "l": "https://www.infomoney.com.br/politica/lula-enfrenta-pressao-do-pt-mas-centrao-deve-ficar-com-11-ministerios-em-2027/",
      "f": "InfoMoney",
-     "d": "2026-12-07T22:49:47+00:00"
+     "d": "2026-12-08T18:00:40+00:00"
     }
    ]
   }
