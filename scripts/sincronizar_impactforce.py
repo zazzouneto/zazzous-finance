@@ -5,7 +5,7 @@ import shutil, sys, pathlib
 ORIG = pathlib.Path(__file__).resolve().parent.parent
 DEST = pathlib.Path(sys.argv[1]).resolve() / "zazzousfinance"
 FICHEIROS = ["index.html", "app.js", "styles.css", "i18n.js", "service-worker.js", "manifest.json", "manual.html",
-             "comprar.html", "privacidade.html", "tokens.json", "icon-192.png", "icon-512.png", "og.jpg", "og-comprar.jpg"]
+             "comprar.html", "privacidade.html", "termos.html", "tokens.json", "icon-192.png", "icon-512.png", "og.jpg", "og-comprar.jpg"]
 TROCAS = [("https://zazzouneto.github.io/zazzous-finance/", "https://impactforce.pt/zazzousfinance/")]
 DEST.mkdir(parents=True, exist_ok=True)
 for f in FICHEIROS:
