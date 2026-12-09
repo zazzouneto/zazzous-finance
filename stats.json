@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-09T02:55:53+00:00",
+ "atualizado": "2026-12-09T17:21:43+00:00",
  "erros": 0,
  "periodos": {
   "hoje": {
@@ -18,9 +18,9 @@
   },
   "week": {
    "/zazzous-finance/comprar.html": 10,
-   "/ativar": 12,
+   "/ativar": 11,
    "token-ativado": 2,
-   "/zazzous-finance/manual.html": 9,
+   "/zazzous-finance/manual.html": 8,
    "/app": 9,
    "clique-instalar": 1,
    "app-instalado": 1,
@@ -28,7 +28,7 @@
    "clique-hotmart": 5,
    "app-android": 2,
    "app-pro": 0,
-   "TOTAL": 51
+   "TOTAL": 49
   },
   "month": {
    "/zazzous-finance/comprar.html": 15,
