@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-12T08:27:43+00:00",
+ "atualizado": "2026-12-13T00:32:31+00:00",
  "erros": 0,
  "periodos": {
   "hoje": {
@@ -17,16 +17,16 @@
    "TOTAL": 0
   },
   "week": {
-   "/zazzous-finance/comprar.html": 8,
+   "/zazzous-finance/comprar.html": 7,
    "/ativar": 8,
    "token-ativado": 2,
-   "/zazzous-finance/manual.html": 22,
-   "/app": 35,
+   "/zazzous-finance/manual.html": 21,
+   "/app": 36,
    "clique-instalar": 2,
    "app-instalado": 0,
    "resumo-enviar": 3,
-   "clique-hotmart": 2,
-   "app-android": 27,
+   "clique-hotmart": 1,
+   "app-android": 29,
    "app-pro": 0,
    "TOTAL": 109
   },
@@ -35,42 +35,42 @@
    "/ativar": 39,
    "token-ativado": 14,
    "/zazzous-finance/manual.html": 41,
-   "/app": 55,
+   "/app": 58,
    "clique-instalar": 13,
    "app-instalado": 2,
    "resumo-enviar": 7,
    "clique-hotmart": 5,
-   "app-android": 28,
+   "app-android": 31,
    "app-pro": 0,
-   "TOTAL": 222
+   "TOTAL": 228
   },
   "year": {
    "/zazzous-finance/comprar.html": 18,
    "/ativar": 39,
    "token-ativado": 14,
    "/zazzous-finance/manual.html": 41,
-   "/app": 55,
+   "/app": 58,
    "clique-instalar": 13,
    "app-instalado": 2,
    "resumo-enviar": 7,
    "clique-hotmart": 5,
-   "app-android": 28,
+   "app-android": 31,
    "app-pro": 0,
-   "TOTAL": 222
+   "TOTAL": 228
   },
   "tudo": {
    "/zazzous-finance/comprar.html": 18,
    "/ativar": 39,
    "token-ativado": 14,
    "/zazzous-finance/manual.html": 41,
-   "/app": 55,
+   "/app": 58,
    "clique-instalar": 13,
    "app-instalado": 2,
    "resumo-enviar": 7,
    "clique-hotmart": 5,
-   "app-android": 28,
+   "app-android": 31,
    "app-pro": 0,
-   "TOTAL": 222
+   "TOTAL": 228
   }
  },
  "diario": {
@@ -145,6 +145,11 @@
    "total": 30
   },
   "2026-12-12": {
+   "app": 3,
+   "ativados": 0,
+   "total": 6
+  },
+  "2026-12-13": {
    "app": 0,
    "ativados": 0,
    "total": 0
