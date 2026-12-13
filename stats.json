@@ -1,76 +1,76 @@
 {
- "atualizado": "2026-12-13T00:32:31+00:00",
+ "atualizado": "2026-12-13T13:52:38+00:00",
  "erros": 0,
  "periodos": {
   "hoje": {
    "/zazzous-finance/comprar.html": 0,
-   "/ativar": 0,
+   "/ativar": 1,
    "token-ativado": 0,
    "/zazzous-finance/manual.html": 0,
-   "/app": 0,
+   "/app": 2,
    "clique-instalar": 0,
    "app-instalado": 0,
    "resumo-enviar": 0,
    "clique-hotmart": 0,
-   "app-android": 0,
+   "app-android": 2,
    "app-pro": 0,
-   "TOTAL": 0
+   "TOTAL": 5
   },
   "week": {
-   "/zazzous-finance/comprar.html": 7,
-   "/ativar": 8,
+   "/zazzous-finance/comprar.html": 5,
+   "/ativar": 9,
    "token-ativado": 2,
-   "/zazzous-finance/manual.html": 21,
-   "/app": 36,
+   "/zazzous-finance/manual.html": 19,
+   "/app": 38,
    "clique-instalar": 2,
    "app-instalado": 0,
    "resumo-enviar": 3,
-   "clique-hotmart": 1,
-   "app-android": 29,
+   "clique-hotmart": 0,
+   "app-android": 31,
    "app-pro": 0,
    "TOTAL": 109
   },
   "month": {
    "/zazzous-finance/comprar.html": 18,
-   "/ativar": 39,
+   "/ativar": 40,
    "token-ativado": 14,
    "/zazzous-finance/manual.html": 41,
-   "/app": 58,
+   "/app": 60,
    "clique-instalar": 13,
    "app-instalado": 2,
    "resumo-enviar": 7,
    "clique-hotmart": 5,
-   "app-android": 31,
+   "app-android": 33,
    "app-pro": 0,
-   "TOTAL": 228
+   "TOTAL": 233
   },
   "year": {
    "/zazzous-finance/comprar.html": 18,
-   "/ativar": 39,
+   "/ativar": 40,
    "token-ativado": 14,
    "/zazzous-finance/manual.html": 41,
-   "/app": 58,
+   "/app": 60,
    "clique-instalar": 13,
    "app-instalado": 2,
    "resumo-enviar": 7,
    "clique-hotmart": 5,
-   "app-android": 31,
+   "app-android": 33,
    "app-pro": 0,
-   "TOTAL": 228
+   "TOTAL": 233
   },
   "tudo": {
    "/zazzous-finance/comprar.html": 18,
-   "/ativar": 39,
+   "/ativar": 40,
    "token-ativado": 14,
    "/zazzous-finance/manual.html": 41,
-   "/app": 58,
+   "/app": 60,
    "clique-instalar": 13,
    "app-instalado": 2,
    "resumo-enviar": 7,
    "clique-hotmart": 5,
-   "app-android": 31,
+   "app-android": 33,
    "app-pro": 0,
-   "TOTAL": 228
+   "TOTAL": 233
   }
  },
  "diario": {
@@ -150,9 +150,9 @@
    "total": 6
   },
   "2026-12-13": {
-   "app": 0,
+   "app": 2,
    "ativados": 0,
-   "total": 0
+   "total": 5
   }
  }
 }
