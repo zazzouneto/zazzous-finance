@@ -1,56 +1,56 @@
 {
- "atualizado": "2026-12-12T14:50:39+00:00",
+ "atualizado": "2026-12-13T05:58:19+00:00",
  "regioes": {
   "pt": {
    "nome": "Portugal",
    "itens": [
     {
+     "t": "APED: \"IVA zero está incompleto\" sem apoio à agricultura",
+     "l": "https://www.jornaldenegocios.pt/empresas/comercio/detalhe/aped-iva-zero-esta-incompleto-sem-apoio-a-agricultura",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-12T21:00:00+00:00"
+    },
+    {
+     "t": "Proteção Civil paga dívida de 30 milhões a associações humanitárias nos próximos dias",
+     "l": "https://www.jornaldenegocios.pt/economia/detalhe/protecao-civil-paga-divida-de-30-milhoes-a-associacoes-humanitarias-nos-proximos-dias",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-12T19:40:00+00:00"
+    },
+    {
+     "t": "JPMorgan avança com projeto faraónico para nova sede em Londres",
+     "l": "https://www.jornaldenegocios.pt/empresas/banca---financas/detalhe/jpmorgan-avanca-com-projeto-faraonico-para-nova-sede-em-londres",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-12T19:00:00+00:00"
+    },
+    {
+     "t": "Milhares de pessoas marcharam nas ruas de 18 cidades pela habitação",
+     "l": "https://www.jornaldenegocios.pt/economia/detalhe/milhares-de-pessoas-marcharam-nas-ruas-de-18-cidades-pela-habitacao",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-12T18:50:34+00:00"
+    },
+    {
+     "t": "Explicador: O euro digital",
+     "l": "https://www.jornaldenegocios.pt/multimedia/explicadores/detalhe/explicador-o-euro-digital",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-12T18:00:00+00:00"
+    },
+    {
+     "t": "Pacto para Saúde prevê critérios transparentes para recorrer a privados fora do SNS",
+     "l": "https://www.jornaldenegocios.pt/economia/saude/detalhe/pacto-para-saude-preve-criterios-transparentes-para-recorrer-a-privados-fora-do-sns",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-12T16:00:00+00:00"
+    },
+    {
+     "t": "O euro digital em cinco perguntas e respostas",
+     "l": "https://www.jornaldenegocios.pt/mercados/criptoativos/detalhe/o-euro-digital-em-cinco-perguntas-e-respostas",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-12T15:00:00+00:00"
+    },
+    {
      "t": "Montenegro destaca poder local como \"grande conquista\" da democracia",
      "l": "https://www.jornaldenegocios.pt/economia/detalhe/montenegro-destaca-poder-local-como-grande-conquista-da-democracia",
      "f": "Jornal de Negócios",
      "d": "2026-12-12T14:10:00+00:00"
-    },
-    {
-     "t": "Ophelia: a carta que deu nome ao doce e à tradição",
-     "l": "https://www.jornaldenegocios.pt/weekend/gastronomia/detalhe/ophelia-a-carta-que-deu-nome-ao-doce-e-a-tradicao",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-12T13:00:00+00:00"
-    },
-    {
-     "t": "Novo balanço. Explosão em fábrica de armamento na Sérvia faz 11 mortos e 1.600 feridos. Cidade evacuada",
-     "l": "https://www.jornaldenegocios.pt/economia/detalhe/explosao-em-fabrica-de-armamento-na-servia-faz-mil-feridos-cidade-inteira-foi-evacuada",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-12T12:05:00+00:00"
-    },
-    {
-     "t": "Há 50 anos, ninguém sabia o que era ser autarca",
-     "l": "https://www.jornaldenegocios.pt/weekend/detalhe/ha-50-anos-ninguem-sabia-o-que-era-ser-autarca",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-12T11:00:00+00:00"
-    },
-    {
-     "t": "Barómetro: Carneiro não capitaliza OE e perde terreno para Ventura como líder da oposição",
-     "l": "https://www.jornaldenegocios.pt/economia/politica/detalhe/barometro-carneiro-nao-capitaliza-oe-e-perde-terreno-para-ventura-como-lider-da-oposicao",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-12T09:00:00+00:00"
-    },
-    {
-     "t": "Estudo da Nova SBE propõe rever incentivos à compra de elétricos",
-     "l": "https://www.jornaldenegocios.pt/sustentabilidade/ambiental/detalhe/estudo-propoe-rever-incentivos-a-compra-de-eletricos",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-11T23:50:00+00:00"
-    },
-    {
-     "t": "Governo aprova medidas para proteger terrenos para construção da alta velocidade",
-     "l": "https://www.jornaldenegocios.pt/economia/detalhe/governo-aprova-medidas-para-proteger-terrenos-para-construcao-da-alta-velocidade",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-11T23:15:00+00:00"
-    },
-    {
-     "t": "Santos Pereira diz que fraude digital constitui desafio complexo e exige combate coordenado",
-     "l": "https://www.jornaldenegocios.pt/economia/detalhe/santos-pereira-diz-que-fraude-digital-constitui-desafio-complexo-e-exige-combate-coordenado",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-11T22:23:05+00:00"
     }
    ]
   },
@@ -58,52 +58,52 @@
    "nome": "Brasil",
    "itens": [
     {
-     "t": "O império do Mounjaro: Lilly aposta alto no mercado brasileiro",
-     "l": "https://www.infomoney.com.br/business/o-imperio-do-mounjaro-lilly-aposta-alto-no-mercado-brasileiro/",
+     "t": "Canadá e Índia concluem negociações de acordo bilionário de livre comércio",
+     "l": "https://www.infomoney.com.br/mundo/canada-e-india-concluem-negociacoes-de-acordo-bilionario-de-livre-comercio/",
      "f": "InfoMoney",
-     "d": "2026-12-12T14:44:00+00:00"
+     "d": "2026-12-12T23:02:00+00:00"
     },
     {
-     "t": "Reino Unido: agência nuclear suspende serviços da Microsoft após ataque cibernético",
-     "l": "https://www.infomoney.com.br/business/reino-unido-agencia-nuclear-suspende-servicos-da-microsoft-apos-ataque-cibernetico/",
+     "t": "Turista do Rio é esfaqueado na rua Augusta, em SP; suspeito é preso",
+     "l": "https://www.infomoney.com.br/brasil/turista-do-rio-e-esfaqueado-na-rua-augusta-em-sp-suspeito-e-preso/",
      "f": "InfoMoney",
-     "d": "2026-12-12T14:40:53+00:00"
+     "d": "2026-12-12T22:57:00+00:00"
     },
     {
-     "t": "Réveillon de última hora: quanto custa passar a virada em 6 destinos disputados?",
-     "l": "https://www.infomoney.com.br/consumo/reveillon-de-ultima-hora-quanto-custa-passar-a-virada-em-6-destinos-disputados/",
+     "t": "Houthis reivindicam 5 ataques contra Arábia Saudita a instalações de óleo e gás",
+     "l": "https://www.infomoney.com.br/mundo/houthis-reivindicam-5-ataques-contra-arabia-saudita-a-instalacoes-de-oleo-e-gas/",
      "f": "InfoMoney",
-     "d": "2026-12-12T14:40:44+00:00"
+     "d": "2026-12-12T22:47:00+00:00"
     },
     {
-     "t": "Aneel aprova conta de luz que varia por horário; entenda como vai funcionar",
-     "l": "https://www.infomoney.com.br/minhas-financas/aneel-aprova-conta-de-luz-que-varia-por-horario-entenda-como-vai-funcionar/",
+     "t": "Gravura ‘A Grande Onda’ é leiloada por R$ 16 mi; entenda o que a torna emblemática",
+     "l": "https://www.infomoney.com.br/mundo/gravura-a-grande-onda-e-leiloada-por-r-16-mi-entenda-o-que-a-torna-emblematica/",
      "f": "InfoMoney",
-     "d": "2026-12-12T14:33:23+00:00"
+     "d": "2026-12-12T22:43:00+00:00"
     },
     {
-     "t": "Rio terá 60 dias de revistas e patrulhamento reforçado nas praias",
-     "l": "https://www.infomoney.com.br/brasil/rio-tera-60-dias-de-revistas-e-patrulhamento-reforcado-nas-praias/",
+     "t": "Quem era o policial morto a tiros após reagir a assalto na Castello Branco",
+     "l": "https://www.infomoney.com.br/brasil/quem-era-o-policial-morto-a-tiros-apos-reagir-a-assalto-na-castello-branco/",
      "f": "InfoMoney",
-     "d": "2026-12-12T14:23:49+00:00"
+     "d": "2026-12-12T22:22:00+00:00"
     },
     {
-     "t": "Copacabana, Ipanema e Barra da Tijuca: veja o ranking das praias com mais roubos",
-     "l": "https://www.infomoney.com.br/brasil/copacabana-ipanema-e-barra-da-tijuca-veja-o-ranking-das-praias-com-mais-roubos/",
+     "t": "Milhares de pessoas protestam contra os preços das moradias em 18 cidades de Portugal",
+     "l": "https://www.infomoney.com.br/mundo/milhares-de-pessoas-protestam-contra-os-precos-das-moradias-em-18-cidades-de-portugal/",
      "f": "InfoMoney",
-     "d": "2026-12-12T14:16:25+00:00"
+     "d": "2026-12-12T22:12:00+00:00"
     },
     {
-     "t": "Reforma tributária: quem não está desesperado, está mal informado, diz advogado",
-     "l": "https://www.infomoney.com.br/business/reforma-tributaria-quem-nao-esta-desesperado-esta-mal-informado-diz-advogado/",
+     "t": "Trump assina lei que garante financiamento público para evitar paralisação do governo",
+     "l": "https://www.infomoney.com.br/mundo/trump-assina-lei-que-garante-financiamento-publico-para-evitar-paralisacao-do-governo/",
      "f": "InfoMoney",
-     "d": "2026-12-12T13:57:00+00:00"
+     "d": "2026-12-12T21:56:00+00:00"
     },
     {
-     "t": "Doações de empresas a candidatos passaram de R$ 1 bi quando ainda eram permitidas",
-     "l": "https://www.infomoney.com.br/politica/doacoes-de-empresas-a-candidatos-passaram-de-r-1-bi-quando-ainda-eram-permitidas/",
+     "t": "Michelle rebate cobrança de Flávio por apoio a Marinho e diz estar cuidando do marido",
+     "l": "https://www.infomoney.com.br/politica/michelle-rebate-cobranca-de-flavio-por-apoio-a-marinho-e-diz-estar-cuidando-do-marido/",
      "f": "InfoMoney",
-     "d": "2026-12-12T13:55:00+00:00"
+     "d": "2026-12-12T21:15:00+00:00"
     }
    ]
   }
