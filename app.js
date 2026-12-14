@@ -12,7 +12,13 @@ const MESES_CURTOS = window.ZF_MESES_CURTOS || ["jan","fev","mar","abr","mai","j
 const CORES = ["--c1","--c2","--c3","--c4","--c5","--c6","--c7","--c8"].map(v => `var(${v})`);
 
 const $ = (id) => document.getElementById(id);
-try { if (!document.documentElement.dataset.tema) document.documentElement.dataset.tema = localStorage.getItem("fin_tema") || "roxo"; } catch (e) { document.documentElement.dataset.tema = "roxo"; }
+// Aparência: cor (roxo, azul, vermelho, rosa, verde) + modo (claro/escuro). O antigo tema "escuro" era o verde escuro.
+(function () {
+  const d = document.documentElement; let t = d.dataset.tema, m = d.dataset.modo;
+  try { t = t || localStorage.getItem("fin_tema") || "roxo"; m = m || localStorage.getItem("fin_modo") || ""; } catch (e) { t = t || "roxo"; }
+  if (t === "escuro") { t = "verde"; m = "escuro"; }
+  d.dataset.tema = t; d.dataset.modo = m || "claro";
+})();
 // Corre como página (artifact) do claude.ai? Aí há window.claude.use e a nuvem sincroniza entre aparelhos.
 const NO_CLAUDE = typeof window.claude === "object" && typeof window.claude?.use === "function";
 const LS = {
@@ -2282,12 +2288,19 @@ $("f-moeda").addEventListener("change", atualizarConv);
 $("btn-cambio").addEventListener("click", () => atualizarCambio(true));
 $("fx-pill").addEventListener("click", () => mostrarView("dados"));
 // Tema (guardado neste aparelho)
-function aplicarTema(t) { document.documentElement.dataset.tema = t; LS.set("fin_tema", t); document.querySelectorAll("#tema-opcoes button").forEach(b => b.classList.toggle("on", b.dataset.tema === t)); try { render(); } catch (e) {} }
+function marcarAparencia() {
+  const d = document.documentElement;
+  document.querySelectorAll("#tema-opcoes button").forEach(b => b.classList.toggle("on", b.dataset.tema === d.dataset.tema));
+  document.querySelectorAll("#modo-opcoes button").forEach(b => b.classList.toggle("on", b.dataset.modo === d.dataset.modo));
+}
+function aplicarTema(t) { document.documentElement.dataset.tema = t; LS.set("fin_tema", t); LS.set("fin_modo", document.documentElement.dataset.modo); marcarAparencia(); try { render(); } catch (e) {} }
+function aplicarModo(m) { document.documentElement.dataset.modo = m; LS.set("fin_modo", m); LS.set("fin_tema", document.documentElement.dataset.tema); marcarAparencia(); try { render(); } catch (e) {} }
 $("pref-nome").addEventListener("change", () => { state.config.nome = $("pref-nome").value.trim(); salvar(); render(); });
 $("pref-moeda").addEventListener("change", () => { state.config.moeda = $("pref-moeda").value; definirMoeda(state.config.moeda); LS.del(NOT_KEY); salvar(); render(); toast("Moeda alterada. Os valores não são convertidos, só o símbolo."); });
 $("btn-mercado").addEventListener("click", () => renderMercado(true));
 $("tema-opcoes").addEventListener("click", (e) => { const b = e.target.closest("button[data-tema]"); if (b) aplicarTema(b.dataset.tema); });
-document.querySelectorAll("#tema-opcoes button").forEach(b => b.classList.toggle("on", b.dataset.tema === (document.documentElement.dataset.tema || "roxo")));
+$("modo-opcoes").addEventListener("click", (e) => { const b = e.target.closest("button[data-modo]"); if (b) aplicarModo(b.dataset.modo); });
+marcarAparencia();
 $("euro-periodos").addEventListener("click", (e) => { const b = e.target.closest("button[data-p]"); if (!b) return; euroPeriodo = Number(b.dataset.p); LS.set("fin_euro_periodo", String(euroPeriodo)); renderEuro(); });
 $("form-cambio").addEventListener("submit", (e) => {
   e.preventDefault();

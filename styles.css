@@ -343,7 +343,7 @@ details.plano tr.pago td { opacity: .5; }
 
 /* ===== Tema Roxo (claro, inspirado em bancos digitais; sem logótipos nem marcas de terceiros) ===== */
 /* Temas claros: o mesmo visual em quatro cores. Cada um recolore a marca, o Z do logo e o Zuli. */
-:root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) {
+:root[data-modo="claro"] {
   --bg: #f5f3f8; --surface: #ffffff; --surface-2: #f2ecf9; --border: #e7e0f0;
   --text: #1f1629; --muted: #6e6680;
   --pos: #0f9d58; --neg: #d93a3f; --warn: #c97a00;
@@ -351,54 +351,103 @@ details.plano tr.pago td { opacity: .5; }
   --radius: 18px;
   color-scheme: light;
 }
+:root[data-modo="claro"] body { background: var(--bg); }
+:root[data-modo="claro"] .card, :root[data-modo="claro"] .kpi { border-color: transparent; box-shadow: 0 1px 2px rgba(40,10,70,.05), 0 4px 16px rgba(40,10,70,.06); }
+:root[data-modo="claro"] .btn-primary, :root[data-modo="claro"] .chk.on { color: #fff; }
+:root[data-modo="claro"] .btn-primary { border-radius: 999px; }
+:root[data-modo="claro"] .brand-mark { color: var(--brand); }
+:root[data-modo="claro"] .tabs button.active { background: var(--brand); color: #fff; }
+:root[data-modo="claro"] .tabs button { border-radius: 999px; }
+/* Faixa do saldo em roxo, texto branco */
+:root[data-modo="claro"] .saldobar { background: linear-gradient(135deg, var(--grad1), var(--grad2)); border: none; color: #fff; box-shadow: 0 8px 24px var(--sombra); }
+:root[data-modo="claro"] .saldobar .sb-label, :root[data-modo="claro"] .saldobar .muted, :root[data-modo="claro"] .saldobar .sb-nota { color: rgba(255,255,255,.78); }
+:root[data-modo="claro"] .saldobar .sb-valor, :root[data-modo="claro"] .saldobar .sb-valor.pos, :root[data-modo="claro"] .saldobar .sb-valor.neg { color: #fff; }
+:root[data-modo="claro"] .saldobar .sb-valor.neg { text-decoration: underline wavy rgba(255,180,180,.9); text-underline-offset: 4px; }
+:root[data-modo="claro"] .saldobar .btn-primary { background: #fff; color: var(--grad1); border-color: #fff; }
+:root[data-modo="claro"] .nuvem-pill { border-color: var(--border); color: var(--muted); }
+:root[data-modo="claro"] .nuvem-pill.ok { color: var(--pos); border-color: color-mix(in srgb, var(--pos) 35%, transparent); }
+:root[data-modo="claro"] .nuvem-pill.sync { color: var(--warn); }
+:root[data-modo="claro"] .seg-mini { background: var(--surface-2); }
+:root[data-modo="claro"] .seg-mini button.on { background: var(--brand); color: #fff; }
+:root[data-modo="claro"] .cons-badge.medio { color: #fff; }
+:root[data-modo="claro"] .aviso-novo { color: #5a3b00; }
+:root[data-modo="claro"] input, :root[data-modo="claro"] select, :root[data-modo="claro"] textarea { background: #fff; color: var(--text); }
+/* Cores: cada uma tem versão clara (data-modo=claro) e escura (data-modo=escuro). Mudam a marca, o Z do logo e o Zuli. */
 :root[data-tema="roxo"] {
-  --brand: #7a1fd6; --brand-2: #9a4cf0; --brand-soft: #efe5fc; --c1: #7a1fd6; --c4: #b46cf5;
-  --grad1: #6a12c4; --grad2: #8f3ee8; --sombra: rgba(106,18,196,.28);
-  --logo-bg: #6a12c4; --logo-bg2: #8f3ee8; --logo-claro: #e6d4ff; --logo-linha: #c9a6f5; --logo-olho: #4b0c8f;
+  --logo-claro: #e6d4ff; --logo-linha: #c9a6f5; --logo-olho: #4b0c8f;
   --z-corpo: #6a12c4; --z-luz: #7a22d6; --z-asa: #5a0fb5; --z-crista: #9a4cf0; --z-crista2: #b57cf5; --z-barriga: #f3eaff;
 }
+:root[data-modo="claro"][data-tema="roxo"] {
+  --bg: #f5f3f8; --surface-2: #f2ecf9; --border: #e7e0f0; --text: #1f1629; --muted: #6e6680;
+  --brand: #7a1fd6; --brand-2: #9a4cf0; --brand-soft: #efe5fc; --c1: #7a1fd6; --c4: #b46cf5; 
+  --grad1: #6a12c4; --grad2: #8f3ee8; --sombra: rgba(106,18,196,.28);
+  --logo-bg: #6a12c4; --logo-bg2: #8f3ee8;
+}
+:root[data-modo="escuro"][data-tema="roxo"] {
+  --bg: #0e0b13; --surface: #16121d; --surface-2: #1e1828; --border: #2c2440; --muted: #9b90ad;
+  --brand: #b57cf5; --brand-2: #b57cf5; --brand-soft: color-mix(in srgb, #b57cf5 18%, transparent); --c1: #b57cf5;
+  --logo-bg: #3b0f70; --logo-bg2: #8f3ee8;
+}
 :root[data-tema="azul"] {
-  --bg: #f3f6fb; --surface-2: #eaf1fc; --border: #dfe7f3; --text: #13203a; --muted: #5f6b80;
-  --brand: #1d6fe0; --brand-2: #4b93f2; --brand-soft: #e3eefd; --c1: #1d6fe0; --c2: #7a1fd6; --c4: #6aa8f5;
-  --grad1: #1557c0; --grad2: #3a86ee; --sombra: rgba(21,87,192,.28);
-  --logo-bg: #1557c0; --logo-bg2: #3a86ee; --logo-claro: #d4e5ff; --logo-linha: #a9c8f5; --logo-olho: #0b3a80;
+  --logo-claro: #d4e5ff; --logo-linha: #a9c8f5; --logo-olho: #0b3a80;
   --z-corpo: #1557c0; --z-luz: #2a72dc; --z-asa: #0f4aa6; --z-crista: #4b93f2; --z-crista2: #7fb2f7; --z-barriga: #e7f0ff;
 }
+:root[data-modo="claro"][data-tema="azul"] {
+  --bg: #f3f6fb; --surface-2: #eaf1fc; --border: #dfe7f3; --text: #13203a; --muted: #5f6b80;
+  --brand: #1d6fe0; --brand-2: #4b93f2; --brand-soft: #e3eefd; --c1: #1d6fe0; --c4: #6aa8f5; --c2: #7a1fd6;
+  --grad1: #1557c0; --grad2: #3a86ee; --sombra: rgba(21,87,192,.28);
+  --logo-bg: #1557c0; --logo-bg2: #3a86ee;
+}
+:root[data-modo="escuro"][data-tema="azul"] {
+  --bg: #0a0d13; --surface: #111824; --surface-2: #18212f; --border: #24314a; --muted: #8f9bb0;
+  --brand: #5aa2ff; --brand-2: #5aa2ff; --brand-soft: color-mix(in srgb, #5aa2ff 18%, transparent); --c1: #5aa2ff;
+  --logo-bg: #0c2d66; --logo-bg2: #3a86ee;
+}
 :root[data-tema="vermelho"] {
-  --bg: #fbf4f4; --surface-2: #fbecec; --border: #f1dfe0; --text: #2a1416; --muted: #7a6466;
-  --brand: #cf2735; --brand-2: #e85a66; --brand-soft: #fde6e8; --c1: #cf2735; --c4: #f08a93; --c5: #7a1fd6;
-  --neg: #b4232f; --grad1: #b3202d; --grad2: #e04452; --sombra: rgba(179,32,45,.28);
-  --logo-bg: #b3202d; --logo-bg2: #e04452; --logo-claro: #ffd9dc; --logo-linha: #f3aab1; --logo-olho: #6e0f18;
+  --logo-claro: #ffd9dc; --logo-linha: #f3aab1; --logo-olho: #6e0f18;
   --z-corpo: #b3202d; --z-luz: #cc3341; --z-asa: #961a25; --z-crista: #e85a66; --z-crista2: #f28a93; --z-barriga: #ffecee;
 }
+:root[data-modo="claro"][data-tema="vermelho"] {
+  --bg: #fbf4f4; --surface-2: #fbecec; --border: #f1dfe0; --text: #2a1416; --muted: #7a6466;
+  --brand: #cf2735; --brand-2: #e85a66; --brand-soft: #fde6e8; --c1: #cf2735; --c4: #f08a93; --c5: #7a1fd6;
+  --grad1: #b3202d; --grad2: #e04452; --sombra: rgba(179,32,45,.28);
+  --logo-bg: #b3202d; --logo-bg2: #e04452; --neg: #b4232f;
+}
+:root[data-modo="escuro"][data-tema="vermelho"] {
+  --bg: #120b0c; --surface: #1b1214; --surface-2: #24181a; --border: #3a2528; --muted: #b0979a;
+  --brand: #ff6b78; --brand-2: #ff6b78; --brand-soft: color-mix(in srgb, #ff6b78 18%, transparent); --c1: #ff6b78;
+  --logo-bg: #5e0e16; --logo-bg2: #e04452; --neg: #ff9f6b;
+}
 :root[data-tema="rosa"] {
+  --logo-claro: #ffd6ea; --logo-linha: #f3a9cc; --logo-olho: #6e1240;
+  --z-corpo: #c0266d; --z-luz: #d63a82; --z-asa: #a31d5c; --z-crista: #ea6aa6; --z-crista2: #f294c1; --z-barriga: #ffebf4;
+}
+:root[data-modo="claro"][data-tema="rosa"] {
   --bg: #fcf4f8; --surface-2: #fbeaf3; --border: #f2dfe9; --text: #2a1420; --muted: #7a6470;
   --brand: #d6337f; --brand-2: #ea6aa6; --brand-soft: #fde4f0; --c1: #d6337f; --c4: #f08fbe; --c8: #7a1fd6;
   --grad1: #c0266d; --grad2: #e85a9c; --sombra: rgba(192,38,109,.28);
-  --logo-bg: #c0266d; --logo-bg2: #e85a9c; --logo-claro: #ffd6ea; --logo-linha: #f3a9cc; --logo-olho: #6e1240;
-  --z-corpo: #c0266d; --z-luz: #d63a82; --z-asa: #a31d5c; --z-crista: #ea6aa6; --z-crista2: #f294c1; --z-barriga: #ffebf4;
+  --logo-bg: #c0266d; --logo-bg2: #e85a9c;
 }
-:root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) body { background: var(--bg); }
-:root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) .card, :root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) .kpi { border-color: transparent; box-shadow: 0 1px 2px rgba(40,10,70,.05), 0 4px 16px rgba(40,10,70,.06); }
-:root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) .btn-primary, :root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) .chk.on { color: #fff; }
-:root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) .btn-primary { border-radius: 999px; }
-:root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) .brand-mark { color: var(--brand); }
-:root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) .tabs button.active { background: var(--brand); color: #fff; }
-:root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) .tabs button { border-radius: 999px; }
-/* Faixa do saldo em roxo, texto branco */
-:root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) .saldobar { background: linear-gradient(135deg, var(--grad1), var(--grad2)); border: none; color: #fff; box-shadow: 0 8px 24px var(--sombra); }
-:root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) .saldobar .sb-label, :root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) .saldobar .muted, :root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) .saldobar .sb-nota { color: rgba(255,255,255,.78); }
-:root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) .saldobar .sb-valor, :root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) .saldobar .sb-valor.pos, :root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) .saldobar .sb-valor.neg { color: #fff; }
-:root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) .saldobar .sb-valor.neg { text-decoration: underline wavy rgba(255,180,180,.9); text-underline-offset: 4px; }
-:root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) .saldobar .btn-primary { background: #fff; color: var(--grad1); border-color: #fff; }
-:root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) .nuvem-pill { border-color: var(--border); color: var(--muted); }
-:root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) .nuvem-pill.ok { color: var(--pos); border-color: color-mix(in srgb, var(--pos) 35%, transparent); }
-:root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) .nuvem-pill.sync { color: var(--warn); }
-:root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) .seg-mini { background: var(--surface-2); }
-:root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) .seg-mini button.on { background: var(--brand); color: #fff; }
-:root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) .cons-badge.medio { color: #fff; }
-:root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) .aviso-novo { color: #5a3b00; }
-:root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) input, :root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) select, :root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) textarea { background: #fff; color: var(--text); }
+:root[data-modo="escuro"][data-tema="rosa"] {
+  --bg: #130b10; --surface: #1c1219; --surface-2: #251822; --border: #3c2434; --muted: #b097a6;
+  --brand: #ff7ab8; --brand-2: #ff7ab8; --brand-soft: color-mix(in srgb, #ff7ab8 18%, transparent); --c1: #ff7ab8;
+  --logo-bg: #5e1036; --logo-bg2: #e85a9c;
+}
+:root[data-tema="verde"] {
+  --logo-claro: #d0f5e1; --logo-linha: #9fdcbc; --logo-olho: #064a28;
+  --z-corpo: #0b7a43; --z-luz: #12955a; --z-asa: #08602f; --z-crista: #22b46d; --z-crista2: #5fd69a; --z-barriga: #e6fff2;
+}
+:root[data-modo="claro"][data-tema="verde"] {
+  --bg: #f2f8f4; --surface-2: #e6f4ec; --border: #d9eadf; --text: #10201a; --muted: #5d6f66;
+  --brand: #0f8a4f; --brand-2: #22b46d; --brand-soft: #e2f5ea; --c1: #0f8a4f; --c4: #5cc98f; --c1: #0f8a4f; --c7: #7a1fd6;
+  --grad1: #0b7a43; --grad2: #22b46d; --sombra: rgba(11,122,67,.28);
+  --logo-bg: #0b7a43; --logo-bg2: #22b46d;
+}
+:root[data-modo="escuro"][data-tema="verde"] {
+  --bg: #0b0f0d; --surface: #131a17; --surface-2: #1a231f; --border: #25312c; --muted: #8a9b93;
+  --brand: #00e07a; --brand-2: #00e07a; --brand-soft: color-mix(in srgb, #00e07a 18%, transparent); --c1: #00e07a;
+  --logo-bg: #0f3d27; --logo-bg2: #00a95c;
+}
 .tema-opcoes { display: flex; gap: 10px; flex-wrap: wrap; }
 .tema-opcoes button { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; cursor: pointer; }
 .tema-opcoes button.on { outline: 2px solid var(--brand); }
@@ -407,17 +456,16 @@ details.plano tr.pago td { opacity: .5; }
 .zz-logo { width: 30px; height: 30px; flex: none; filter: drop-shadow(0 2px 6px rgba(40,10,70,.25)); }
 .brand-lg .zz-logo { width: 44px; height: 44px; }
 .brand-fin { color: var(--brand); font-weight: 700; }
-:root[data-tema="escuro"] .brand-fin { color: var(--brand); }
-:root[data-tema="escuro"] { --logo-bg: #0f3d27; --logo-bg2: #00a95c; }
+:root[data-modo="escuro"] .brand-fin { color: var(--brand); }
 
 .avatar-logo { display: grid; place-items: center; padding: 0; border: 3px solid var(--surface); background: transparent; overflow: hidden; }
 .avatar-logo .zz-fab { width: 100%; height: 100%; filter: none; }
-:root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) .cons-avatar-btn { box-shadow: 0 8px 22px var(--sombra); }
+:root[data-modo="claro"] .cons-avatar-btn { box-shadow: 0 8px 22px var(--sombra); }
 
 /* Ocultar valores */
 .olho-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: inherit; cursor: pointer; display: grid; place-items: center; flex: none; }
 .olho-btn svg { width: 20px; height: 20px; }
-:root:is([data-tema="roxo"],[data-tema="azul"],[data-tema="vermelho"],[data-tema="rosa"]) .saldobar .olho-btn { border-color: rgba(255,255,255,.45); color: #fff; }
+:root[data-modo="claro"] .saldobar .olho-btn { border-color: rgba(255,255,255,.45); color: #fff; }
 .vz { transition: filter .2s; }
 .privado .vz { filter: blur(7px); user-select: none; }
 .privado #app-section svg:not(.zz-logo) text, .privado #cons-fab svg text { filter: blur(4px); }
@@ -591,3 +639,8 @@ details.plano tr.pago td { opacity: .5; }
 .chips-valor { display: flex; gap: 8px; margin: -2px 0 6px; }
 .chips-valor button { border: 1px solid var(--border); background: var(--surface-2, transparent); color: var(--text); border-radius: 999px; padding: 6px 12px; cursor: pointer; font: inherit; font-size: 13px; }
 .faixa-beta { background: #ffd84d; color: #3d0880; font-weight: 700; font-size: 13px; text-align: center; padding: 6px 10px; }
+
+.modo-opcoes { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); margin-bottom: 10px; }
+.modo-opcoes button { border: 0; background: transparent; color: var(--text); font: inherit; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+.modo-opcoes button.on { background: var(--brand); color: #fff; }
+:root[data-modo="escuro"] .modo-opcoes button.on { color: #0b0f0d; }

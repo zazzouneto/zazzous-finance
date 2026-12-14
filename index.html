@@ -27,8 +27,8 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0b0f0d">
-  <link rel="stylesheet" href="styles.css?v=47">
-  <script>try{document.documentElement.dataset.tema=localStorage.getItem("fin_tema")||"roxo"}catch(e){document.documentElement.dataset.tema="roxo"}</script>
+  <link rel="stylesheet" href="styles.css?v=48">
+  <script>(function(){var d=document.documentElement,t="roxo",m="claro";try{t=localStorage.getItem("fin_tema")||"roxo";m=localStorage.getItem("fin_modo")||"";if(t==="escuro"){t="verde";m="escuro";}if(!m)m="claro";}catch(e){}d.dataset.tema=t;d.dataset.modo=m;})()</script>
 </head>
 <body>
 
@@ -304,12 +304,13 @@
     <section class="view" id="view-dados" hidden>
       <div class="card">
         <div class="card-head"><h3>Aparência</h3></div>
+        <div class="modo-opcoes" id="modo-opcoes" role="group" aria-label="Claro ou escuro"><button type="button" data-modo="claro">☀️ Claro</button><button type="button" data-modo="escuro">🌙 Escuro</button></div>
         <div class="tema-opcoes" id="tema-opcoes">
           <button data-tema="roxo"><i style="background:#7a1fd6"></i> Roxo</button>
           <button data-tema="azul"><i style="background:#1d6fe0"></i> Azul</button>
           <button data-tema="vermelho"><i style="background:#cf2735"></i> Vermelho</button>
           <button data-tema="rosa"><i style="background:#d6337f"></i> Rosa</button>
-          <button data-tema="escuro"><i style="background:#00e07a"></i> Verde escuro</button>
+          <button data-tema="verde"><i style="background:#0f8a4f"></i> Verde</button>
         </div>
         <div class="btn-row" style="margin-top:12px"><button type="button" class="btn btn-ghost instalar-btn">📲 Baixar o app no telemóvel</button><a class="btn btn-ghost" href="manual.html" target="_blank" rel="noopener">📖 Manual</a><a class="btn btn-ghost" href="privacidade.html" target="_blank" rel="noopener">🔒 Privacidade</a></div>
         <label class="pref-linha">O seu nome <input type="text" id="pref-nome" placeholder="Como quer ser tratado"></label>
@@ -404,7 +405,7 @@
     </form>
   </div>
   <div id="toast" class="toast" hidden></div>
-  <script src="i18n.js?v=4"></script>
-  <script src="app.js?v=47"></script>
+  <script src="i18n.js?v=5"></script>
+  <script src="app.js?v=48"></script>
 </body>
 </html>
