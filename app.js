@@ -430,7 +430,7 @@ function editarSaldoReal() {
     sub: "Escreva quanto tem agora na conta (como aparece no banco).",
     campos: `<label>Saldo atual (${SIMB()})<input type="number" step="0.01" id="ms-valor" value="${sr ? sr.valor : ""}" required></label>
       ${atrasados.length ? `<label class="check"><input type="checkbox" id="ms-quitar" ${sr ? "" : "checked"}> Já paguei/recebi os ${atrasados.length} lançamento(s) previstos até hoje (marcar como confirmados)</label>
-      <p class="muted small">${atrasados.slice(0, 6).map(t => `${dataCurta(dataVenc(t)).slice(0, 5)} ${esc(t.descricao)} ${t.tipo === "receita" ? "+" : "−"}${fmt(t.valor)}`).join(" · ")}${atrasados.length > 6 ? " …" : ""}</p>` : ""}`,
+      <p class="muted small">${atrasados.slice(0, 6).map(t => `${dataCurta(dataVenc(t)).slice(0, 5)} <span>${esc(t.descricao)}</span> ${t.tipo === "receita" ? "+" : "−"}${fmt(t.valor)}`).join(" · ")}${atrasados.length > 6 ? " …" : ""}</p>` : ""}`,
     ok: "Guardar saldo",
     onOk: () => {
       const v = Number($("ms-valor").value);
@@ -823,10 +823,10 @@ function mascote(humor = "normal") {
   const sobr = humor === "alerta" ? `<path d="M31 37 L44 32" stroke="#1f1629" stroke-width="3" stroke-linecap="round"/><path d="M69 37 L56 32" stroke="#1f1629" stroke-width="3" stroke-linecap="round"/>` : "";
   const bico = humor === "alerta" ? `<ellipse cx="50" cy="57" rx="5" ry="4" fill="#f2bb5c"/>` : `<path d="M44 53 L56 53 L50 60 Z" fill="#f2bb5c"/>`;
   return `<svg class="zuli" viewBox="0 0 100 100" aria-hidden="true">
-  <path d="M38 14 L41 8 Q52 5 63 6 L64 11 Q52 11 41 16 Z" fill="#9a4cf0"/><path d="M44 20 L48 13 Q57 11 66 13 L66 18 Q57 18 48 22 Z" fill="#b57cf5"/>
-  <ellipse cx="50" cy="56" rx="35" ry="33" fill="#6a12c4"/><ellipse cx="50" cy="46" rx="33" ry="25" fill="#7a22d6" opacity=".55"/>
-  <ellipse cx="17" cy="62" rx="7" ry="13" fill="#5a0fb5" transform="rotate(18 17 62)"/><ellipse cx="83" cy="62" rx="7" ry="13" fill="#5a0fb5" transform="rotate(-18 83 62)"/>
-  <ellipse cx="50" cy="71" rx="20" ry="15" fill="#f3eaff"/><path d="M41 65 L58 65 L45 77 L59 77" fill="none" stroke="#6a12c4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M38 14 L41 8 Q52 5 63 6 L64 11 Q52 11 41 16 Z" fill="var(--z-crista,#9a4cf0)"/><path d="M44 20 L48 13 Q57 11 66 13 L66 18 Q57 18 48 22 Z" fill="var(--z-crista2,#b57cf5)"/>
+  <ellipse cx="50" cy="56" rx="35" ry="33" fill="var(--z-corpo,#6a12c4)"/><ellipse cx="50" cy="46" rx="33" ry="25" fill="var(--z-luz,#7a22d6)" opacity=".55"/>
+  <ellipse cx="17" cy="62" rx="7" ry="13" fill="var(--z-asa,#5a0fb5)" transform="rotate(18 17 62)"/><ellipse cx="83" cy="62" rx="7" ry="13" fill="var(--z-asa,#5a0fb5)" transform="rotate(-18 83 62)"/>
+  <ellipse cx="50" cy="71" rx="20" ry="15" fill="var(--z-barriga,#f3eaff)"/><path d="M41 65 L58 65 L45 77 L59 77" fill="none" stroke="var(--z-corpo,#6a12c4)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
   ${sobr}${olhos}${bico}<path d="M41 88 v5 M38 93 h7 M59 88 v5 M56 93 h7" stroke="#f2bb5c" stroke-width="2.6" stroke-linecap="round"/></svg>`;
 }
 
@@ -840,7 +840,7 @@ function haQuanto(iso) {
 }
 function desenharNoticias(dados) {
   const el = $("cons-noticias"), reg = dados && dados.regioes && dados.regioes[REGIAO_MOEDA[MOEDA] || "pt"];
-  const itens = (reg && reg.itens || []).slice(0, 3);
+  const itens = (window.ZF_LANG && window.ZF_LANG !== "pt") ? [] : (reg && reg.itens || []).slice(0, 3); // só há notícias em português
   el.hidden = !itens.length; if (!itens.length) return;
   el.innerHTML = `<div class="cn-head">📰 Notícias de economia · ${esc(reg.nome)}</div>` + itens.map(n =>
     `<a class="cn-item" href="${esc(n.l)}" target="_blank" rel="noopener noreferrer"><span>${esc(n.t)}</span><small>${esc(n.f)}${n.d ? " · " + haQuanto(n.d) : ""}</small></a>`).join("");
@@ -2498,7 +2498,7 @@ function textoResumoDia() {
   } else L.push(`📅 Previsto no fim do mês: ${fmt(saldoAte(fimDoMes(mesDe(hoje))))}`);
   const pend = pendentesAte(somarDias(hoje, 3));
   const atras = pend.filter(t => dataVenc(t) < hoje), deHoje = pend.filter(t => dataVenc(t) === hoje), prox = pend.filter(t => dataVenc(t) > hoje);
-  const linha = (t) => `• ${t.descricao}: ${t.tipo === "receita" ? "+" : "−"}${fmt(t.valor)}`;
+  const linha = (t) => `• ${(window.zfT || (x => x))(t.descricao)}: ${t.tipo === "receita" ? "+" : "−"}${fmt(t.valor)}`;
   if (atras.length) { L.push(""); L.push(`⏰ Em atraso (${atras.length}):`); atras.slice(0, 5).forEach(t => L.push(linha(t) + ` (${dataCurta(dataVenc(t)).slice(0, 5)})`)); }
   L.push(""); L.push(deHoje.length ? `🧾 Hoje:` : `🧾 Hoje: nenhuma conta a vencer.`);
   deHoje.slice(0, 6).forEach(t => L.push(linha(t)));
