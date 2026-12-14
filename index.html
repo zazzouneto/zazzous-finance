@@ -27,7 +27,7 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0b0f0d">
-  <link rel="stylesheet" href="styles.css?v=48">
+  <link rel="stylesheet" href="styles.css?v=49">
   <script>(function(){var d=document.documentElement,t="roxo",m="claro";try{t=localStorage.getItem("fin_tema")||"roxo";m=localStorage.getItem("fin_modo")||"";if(t==="escuro"){t="verde";m="escuro";}if(!m)m="claro";}catch(e){}d.dataset.tema=t;d.dataset.modo=m;})()</script>
 </head>
 <body>
@@ -80,6 +80,7 @@
       </nav>
       <span id="nuvem-pill" class="nuvem-pill" hidden></span>
       <button id="btn-gasto-rapido" class="btn btn-primary btn-sm" type="button" title="Lançar um gasto rápido">＋ Gasto</button>
+      <button id="btn-receita-rapida" class="btn btn-receita btn-sm" type="button" title="Lançar uma receita">＋ Receita</button>
       <button id="btn-logout" class="btn btn-ghost btn-sm" title="Bloquear o app">🔒 <span class="btn-txt">Sair</span></button>
     </header>
     <div class="saldobar">
@@ -157,8 +158,8 @@
 
     <!-- LANÇAMENTOS -->
     <section class="view" id="view-lancamentos" hidden>
-      <div class="card">
-        <div class="card-head"><h3 id="form-titulo">Novo lançamento</h3></div>
+      <div class="card painel-form" id="card-lancamento" role="dialog" aria-modal="true" aria-labelledby="form-titulo">
+        <div class="card-head"><h3 id="form-titulo">Novo lançamento</h3><button type="button" class="painel-x" id="lanc-fechar" aria-label="Fechar">✕</button></div>
         <form id="form-transacao" class="form-grid">
           <div class="seg" role="radiogroup">
             <label><input type="radio" name="tipo" value="despesa" checked><span>Despesa</span></label>
@@ -205,12 +206,13 @@
     <section class="view" id="view-cartoes" hidden>
       <div class="card">
         <div class="card-head"><h3>Os meus cartões</h3><button class="btn btn-sm btn-primary" id="btn-novo-cartao" type="button">+ Novo cartão</button></div>
+        <p class="muted small">Toque num cartão para ver os gastos e a fatura. Para lançar uma compra use <b>＋ Gasto</b>, no topo.</p>
         <p class="muted small"><b>Crédito:</b> cada fatura entra no orçamento como uma despesa no dia do vencimento; compras a partir do dia do fecho vão para a fatura seguinte. <b>Benefícios</b> (refeição, alimentação, presente…): só controlam o saldo do cartão, os gastos não entram no orçamento.</p>
         <div class="cartoes-grid" id="cartoes-grid"></div>
       </div>
 
-      <div class="card" id="card-gasto">
-        <div class="card-head"><h3 id="gasto-titulo">Lançar gasto num cartão</h3></div>
+      <div class="card painel-form" id="card-gasto" role="dialog" aria-modal="true" aria-labelledby="gasto-titulo">
+        <div class="card-head"><h3 id="gasto-titulo">Lançar gasto num cartão</h3><button type="button" class="painel-x" id="gasto-fechar" aria-label="Fechar">✕</button></div>
         <form id="form-gasto" class="form-grid">
           <label>Cartão<select id="g-cartao" required></select></label>
           <label>Data da compra<input type="date" id="g-data" required></label>
@@ -226,7 +228,7 @@
         </form>
       </div>
 
-      <div class="card">
+      <div class="card" id="card-fatura-tabela" hidden>
         <div class="card-head">
           <h3 id="gastos-titulo">Gastos da fatura</h3>
           <div class="filters">
@@ -405,7 +407,7 @@
     </form>
   </div>
   <div id="toast" class="toast" hidden></div>
-  <script src="i18n.js?v=5"></script>
-  <script src="app.js?v=48"></script>
+  <script src="i18n.js?v=6"></script>
+  <script src="app.js?v=49"></script>
 </body>
 </html>

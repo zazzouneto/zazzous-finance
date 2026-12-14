@@ -958,7 +958,7 @@ function atualizarConv() {
 function editarTransacao(id) {
   const t = state.transacoes.find(x => x.id === id);
   if (!t) return;
-  if (t.origem === "fatura") { abrirFatura(t.cartaoId, t.faturaMes); return; }
+  if (t.origem === "fatura") { balaoCartao(t.cartaoId, t.faturaMes, document.body); return; }
   document.querySelector(`input[name="tipo"][value="${t.tipo}"]`).checked = true;
   $("f-data").value = t.data; $("f-pago-wrap").hidden = true;
   $("f-descricao").value = t.descricao;
@@ -976,7 +976,7 @@ function editarTransacao(id) {
   $("btn-salvar").textContent = "Guardar alterações";
   $("form-titulo").textContent = "Editar lançamento";
   $("btn-cancelar").hidden = false;
-  $("form-transacao").scrollIntoView({ behavior: "smooth", block: "start" });
+  abrirPainel("card-lancamento");
 }
 
 function guardarTransacao(e) {
@@ -1018,7 +1018,7 @@ function guardarTransacao(e) {
     toast(jaPago ? (base.tipo === "receita" ? "Recebimento registado — saldo real atualizado." : "Pagamento registado — saldo real atualizado.") : "Lançamento adicionado.");
   }
   mesAtual = mesDe(base.data);
-  salvar(); limparForm(); render();
+  salvar(); limparForm(); fecharPainel(); render();
 }
 
 async function removerTransacao(id) {
@@ -1578,7 +1578,7 @@ function proximaRecarga(c) {
   return d > h ? d : diaNoMes(mesSeguinte(h.slice(0, 7)), Number(r.dia));
 }
 let gastoEditando = null, faturaFiltro = { cartao: null, ym: null };
-function abrirFatura(cid, ym) { faturaFiltro = { cartao: cid, ym }; mostrarView("cartoes"); setTimeout(() => document.querySelector("#lista-gastos")?.closest(".card")?.scrollIntoView({ behavior: "smooth" }), 60); }
+function abrirFatura(cid, ym) { if (viewAtual !== "cartoes") mostrarView("cartoes"); balaoCartao(cid, ym || null, document.querySelector(`[data-cc-ver="${cid}"]`) || document.body); }
 function usoDoCartao(c) {
   let usado = 0; for (const f of faturasDoCartao(c).values()) { const t = state.transacoes.find(x => x.id === idFatura(c.id, f.ym)); if (!t || !t.pago) usado += Math.max(0, f.total - antecipadoFatura(c.id, f.ym)); }
   return Math.round(usado * 100) / 100;
@@ -1680,10 +1680,11 @@ $("form-gasto").addEventListener("submit", (e) => {
   if (gastoEditando) { const i = state.gastosCartao.findIndex(x => x.id === gastoEditando); if (i > -1) state.gastosCartao[i] = { ...state.gastosCartao[i], ...g }; toast("Gasto atualizado."); }
   else { state.gastosCartao.push({ id: uid(), ...g, criadoEm: new Date().toISOString() }); toast(ehBeneficio(c) ? `Gasto lançado. Saldo do ${c.nome}: ${fmt(saldoBeneficio(c))}.` : g.parcelas > 1 ? `Gasto lançado em ${g.parcelas} parcelas.` : "Gasto lançado no cartão."); }
   faturaFiltro = { cartao: g.cartaoId, ym: ehBeneficio(c) ? g.data.slice(0, 7) : faturaDaCompra(c, g.data) };
-  limparGasto(); sincronizarFaturas(); salvar(); render();
+  limparGasto(); fecharPainel(); sincronizarFaturas(); salvar(); render();
 });
 function limparGasto() { gastoEditando = null; ["g-descricao", "g-categoria", "g-valor"].forEach(id => $(id).value = ""); $("g-parcelas").value = "1"; $("g-data").value = hojeISO(); $("g-salvar").textContent = "Lançar gasto"; $("g-cancelar").hidden = true; $("gasto-titulo").textContent = "Lançar gasto num cartão"; }
-$("g-cancelar").addEventListener("click", () => { limparGasto(); previsaoGasto(); });
+$("g-cancelar").addEventListener("click", () => { limparGasto(); previsaoGasto(); fecharPainel(); });
+$("gasto-fechar").addEventListener("click", () => { limparGasto(); fecharPainel(); });
 $("g-filtro-cartao").addEventListener("change", (e) => { faturaFiltro = { cartao: e.target.value, ym: null }; renderCartoes(); });
 $("g-filtro-fatura").addEventListener("change", (e) => { faturaFiltro.ym = e.target.value; renderCartoes(); });
 $("lista-gastos").addEventListener("click", async (e) => {
@@ -1869,7 +1870,7 @@ function balaoCartao(cid, ym, ancora) {
     const i = meses.indexOf(ym), itens = gs.filter(g => g.data.slice(0, 7) === ym).sort((a, b) => b.data.localeCompare(a.data));
     abrirBalao(ancora, `<div class="balao-tit" style="--cc:${esc(c.cor || CORES_CC[1])}"><i></i>${esc(c.nome)}</div>
       <div class="balao-nav"><button type="button" data-bc-ym="${meses[i - 1] || ""}" ${i > 0 ? "" : "disabled"} aria-label="Mês anterior">‹</button><span>${nomeMesCurto(ym)}</span><button type="button" data-bc-ym="${meses[i + 1] || ""}" ${i < meses.length - 1 ? "" : "disabled"} aria-label="Mês seguinte">›</button></div>
-      <ul class="balao-lista">${itens.map(g => linhaBalao(esc(g.descricao), `${dataBR(g.data).slice(0, 5)} · ${esc(g.categoria)}`, `−${fmt(g.valor)}`, "", `<button type="button" class="icon-btn" data-bc-editar="${esc(g.id)}" aria-label="Editar">✏️</button>`)).join("") || `<li class="vazio">Nenhum gasto neste mês.</li>`}</ul>
+      <ul class="balao-lista">${itens.map(g => linhaBalao(esc(g.descricao), `${dataBR(g.data).slice(0, 5)} · ${esc(g.categoria)}`, `−${fmt(g.valor)}`, "", `<button type="button" class="icon-btn" data-bc-editar="${esc(g.id)}" aria-label="Editar">✏️</button><button type="button" class="icon-btn" data-bc-apagar="${esc(g.id)}" aria-label="Remover">🗑️</button>`)).join("") || `<li class="vazio">Nenhum gasto neste mês.</li>`}</ul>
       <div class="balao-total"><span>Gasto no mês</span><b>${fmt(itens.reduce((a, g) => a + g.valor, 0))}</b></div>
       <p class="muted small">Saldo atual ${fmt(saldoBeneficio(c))} · fora do orçamento</p>
       <div class="balao-acoes"><button type="button" class="btn btn-sm" data-bc-lancar="${esc(c.id)}">+ Lançar gasto</button></div>`, `cc|${c.id}|${ym}`);
@@ -1885,7 +1886,7 @@ function balaoCartao(cid, ym, ancora) {
   const estado = paga ? (t.quitadaAntecip ? "paga com antecipações" : "paga") : ym === aberta ? "aberta" : ym < aberta ? "fechada" : "próxima";
   abrirBalao(ancora, `<div class="balao-tit" style="--cc:${esc(c.cor || CORES_CC[0])}"><i></i>${esc(c.nome)}</div>
     <div class="balao-nav"><button type="button" data-bc-ym="${meses[i - 1] || ""}" ${i > 0 ? "" : "disabled"} aria-label="Fatura anterior">‹</button><span>Fatura ${nomeMesCurto(ym)} <small>${estado}</small></span><button type="button" data-bc-ym="${meses[i + 1] || ""}" ${i < meses.length - 1 ? "" : "disabled"} aria-label="Fatura seguinte">›</button></div>
-    <ul class="balao-lista">${itens.map(it => linhaBalao(esc(it.g.descricao), `${dataBR(it.g.data).slice(0, 5)} · ${esc(it.g.categoria)}${it.n > 1 ? ` · ${it.k}/${it.n}` : ""}`, `−${fmt(it.valor)}`, "", `<button type="button" class="icon-btn" data-bc-editar="${esc(it.g.id)}" aria-label="Editar">✏️</button>`)).join("") || `<li class="vazio">Nenhum gasto nesta fatura.</li>`}</ul>
+    <ul class="balao-lista">${itens.map(it => linhaBalao(esc(it.g.descricao), `${dataBR(it.g.data).slice(0, 5)} · ${esc(it.g.categoria)}${it.n > 1 ? ` · ${it.k}/${it.n}` : ""}`, `−${fmt(it.valor)}`, "", `<button type="button" class="icon-btn" data-bc-editar="${esc(it.g.id)}" aria-label="Editar">✏️</button><button type="button" class="icon-btn" data-bc-apagar="${esc(it.g.id)}" aria-label="Remover">🗑️</button>`)).join("") || `<li class="vazio">Nenhum gasto nesta fatura.</li>`}</ul>
     <div class="balao-total"><span>Total · vence ${dataBR(venc)}</span><b>${fmt(total)}</b></div>
     ${ant > 0 ? `<div class="balao-total sub"><span>Já antecipado</span><b class="pos">−${fmt(ant)}</b></div><div class="balao-total"><span>Falta pagar</span><b>${fmt(Math.max(0, falta))}</b></div>` : ""}
     <div class="balao-acoes">${!paga && falta > 0.004 ? `<button type="button" class="btn btn-sm btn-primary" data-antecipar-cc="${esc(c.id)}" data-ym="${ym}">Antecipar pagamento</button>` : ""}<button type="button" class="btn btn-sm" data-bc-lancar="${esc(c.id)}">+ Lançar gasto</button></div>`, `cc|${c.id}|${ym}`);
@@ -1939,14 +1940,20 @@ document.addEventListener("click", (e) => {
   if (b.contains(e.target)) {
     const nav = e.target.closest("[data-bc-ym]"); if (nav && nav.dataset.bcYm) { const [, cid] = (balaoAtual || "").split("|"); balaoCartao(cid, nav.dataset.bcYm); return; }
     const ed = e.target.closest("[data-bc-editar]");
-    if (ed) { fecharBalao(); const g = state.gastosCartao.find(x => x.id === ed.dataset.bcEditar); if (!g) return; mostrarView("cartoes");
+    if (ed) { fecharBalao(); const g = state.gastosCartao.find(x => x.id === ed.dataset.bcEditar); if (!g) return;
       gastoEditando = g.id; $("g-cartao").value = g.cartaoId; $("g-data").value = g.data; $("g-descricao").value = g.descricao; $("g-categoria").value = g.categoria; $("g-valor").value = g.valor; $("g-parcelas").value = String(g.parcelas || 1);
       $("g-salvar").textContent = "Guardar"; $("g-cancelar").hidden = false; $("gasto-titulo").textContent = "Editar gasto"; previsaoGasto();
-      setTimeout(() => $("card-gasto").scrollIntoView({ behavior: "smooth", block: "start" }), 50); return; }
+      abrirPainel("card-gasto"); return; }
+    const ap = e.target.closest("[data-bc-apagar]");
+    if (ap) { const g = state.gastosCartao.find(x => x.id === ap.dataset.bcApagar); if (!g) return; const chave = balaoAtual; fecharBalao();
+      perguntar(`Remover "${g.descricao}" (${fmt(g.valor)}${g.parcelas > 1 ? `, todas as ${g.parcelas} parcelas` : ""})?`, "Remover").then(ok => {
+        if (!ok) return; state.gastosCartao = state.gastosCartao.filter(x => x.id !== g.id); sincronizarFaturas(); salvar(); render(); toast("Gasto removido.");
+        const [, cid, ym] = (chave || "").split("|"); if (cid) balaoCartao(cid, ym || null, document.querySelector(`[data-cc-ver="${cid}"]`));
+      }); return; }
     const la = e.target.closest("[data-bc-lancar]");
-    if (la) { fecharBalao(); mostrarView("cartoes"); limparGasto(); $("g-cartao").value = la.dataset.bcLancar; previsaoGasto(); setTimeout(() => { $("card-gasto").scrollIntoView({ behavior: "smooth", block: "start" }); $("g-descricao").focus(); }, 50); return; }
+    if (la) { fecharBalao(); gastoRapido(la.dataset.bcLancar); return; }
     const edt = e.target.closest("[data-balao-editar]");
-    if (edt) { fecharBalao(); mostrarView("lancamentos"); editarTransacao(edt.dataset.balaoEditar); return; }
+    if (edt) { fecharBalao(); editarTransacao(edt.dataset.balaoEditar); return; }
     if (e.target.closest("[data-confirmar],[data-ajustar]")) fecharBalao(); // a seguir abre o modal de confirmar/ajustar
     return;
   }
@@ -2061,26 +2068,31 @@ function mostrarApp() { contarUmaVez("uso", "/app", "Usou o app"); avisoNovoEnde
 /* ---------- Gasto rápido (atalho "Lançar gasto" no ícone do app: index.html?acao=gasto) ---------- */
 let acaoPendente = new URLSearchParams(location.search).get("acao");
 if (acaoPendente) try { history.replaceState(null, "", location.pathname); } catch (e) {}
-function gastoRapido() {
+function gastoRapido(cartaoPre) {
   const hoje = hojeISO(), cats = [...new Set(state.transacoes.filter(t => t.tipo === "despesa" && t.origem !== "fatura").map(t => t.categoria).concat(state.gastosCartao.map(g => g.categoria)))].slice(0, 40);
   const opts = `<option value="">Conta / dinheiro</option>` + state.cartoes.map(c => `<option value="${esc(c.id)}">${esc(c.nome)}${ehBeneficio(c) ? ` (${esc(c.subtipo || "benefício")}) · saldo ${fmt(saldoBeneficio(c))}` : " (crédito)"}</option>`).join("");
-  abrirModal({ titulo: "Lançar gasto", sub: "Fica registado com a data de hoje.", ok: "Lançar",
+  abrirModal({ titulo: "Lançar gasto", sub: "Numa conta ou num cartão. Para contas futuras ou que se repetem, use Mais opções.", ok: "Lançar",
     campos: `<label>Valor<input type="number" id="gr-valor" inputmode="decimal" step="0.01" min="0.01" placeholder="0,00" required style="font-size:28px;font-weight:700"></label>
       <label>Descrição<input type="text" id="gr-desc" placeholder="Ex.: Almoço" required></label>
       <label>Pago com<select id="gr-onde">${opts}</select></label>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Categoria<input type="text" id="gr-cat" list="gr-cats" placeholder="Ex.: Restaurantes"><datalist id="gr-cats">${cats.map(c => `<option value="${esc(c)}">`).join("")}</datalist></label>
       <label id="gr-parc-wrap" hidden>Parcelas<select id="gr-parc">${Array.from({ length: 24 }, (_, i) => `<option value="${i + 1}">${i ? i + 1 + "x" : "À vista"}</option>`).join("")}</select></label></div>
-      <p class="muted small" id="gr-info" style="margin:0"></p>`,
+      <label>Data<input type="date" id="gr-data" value="${hoje}" required></label>
+      <p class="muted small" id="gr-info" style="margin:0"></p>
+      <button type="button" class="link-btn" id="gr-mais">Mais opções (vencimento, repetir todos os meses)</button>`,
     onOk: () => {
-      const valor = Math.round(Number($("gr-valor").value) * 100) / 100, desc = $("gr-desc").value.trim(), cat = $("gr-cat").value.trim() || "Outros", onde = $("gr-onde").value;
+      const valor = Math.round(Number($("gr-valor").value) * 100) / 100, desc = $("gr-desc").value.trim(), cat = $("gr-cat").value.trim() || "Outros", onde = $("gr-onde").value, data = $("gr-data").value || hoje;
       if (!(valor > 0) || !desc) { toast("Escreva o valor e a descrição."); return false; }
       const c = state.cartoes.find(x => x.id === onde);
       if (c) {
-        state.gastosCartao.push({ id: uid(), cartaoId: c.id, data: hoje, descricao: desc, categoria: cat, valor, parcelas: ehBeneficio(c) ? 1 : (Number($("gr-parc").value) || 1), criadoEm: new Date().toISOString() });
+        state.gastosCartao.push({ id: uid(), cartaoId: c.id, data, descricao: desc, categoria: cat, valor, parcelas: ehBeneficio(c) ? 1 : (Number($("gr-parc").value) || 1), criadoEm: new Date().toISOString() });
         sincronizarFaturas();
-        toast(ehBeneficio(c) ? `Lançado no ${c.nome}. Saldo: ${fmt(saldoBeneficio(c))}.` : `Lançado no ${c.nome}: fatura de ${nomeMes(faturaDaCompra(c, hoje))}.`);
+        toast(ehBeneficio(c) ? `Lançado no ${c.nome}. Saldo: ${fmt(saldoBeneficio(c))}.` : `Lançado no ${c.nome}: fatura de ${nomeMes(faturaDaCompra(c, data))}.`);
+      } else if (data > hoje) { // gasto futuro: fica por pagar
+        state.transacoes.push(normalizarTransacao({ id: uid(), data, descricao: desc, categoria: cat, tipo: "despesa", valor, pago: false }));
+        toast(`Gasto lançado para ${dataBR(data)}.`);
       } else {
-        const t = normalizarTransacao({ id: uid(), data: hoje, descricao: desc, categoria: cat, tipo: "despesa", valor, pago: true, pagoEm: hoje });
+        const t = normalizarTransacao({ id: uid(), data, descricao: desc, categoria: cat, tipo: "despesa", valor, pago: true, pagoEm: data });
         if (temSaldoReal()) state.config.saldoReal.valor = Math.round((state.config.saldoReal.valor - valor) * 100) / 100;
         state.transacoes.push(t); toast("Gasto lançado — saldo real atualizado.");
       }
@@ -2089,12 +2101,41 @@ function gastoRapido() {
   const atualiza = () => {
     const c = state.cartoes.find(x => x.id === $("gr-onde").value), v = Number($("gr-valor").value) || 0;
     $("gr-parc-wrap").hidden = !c || ehBeneficio(c);
-    $("gr-info").textContent = !c ? "Sai do saldo real da conta." : ehBeneficio(c) ? `Desconta do saldo do cartão${v ? `: fica ${fmt(saldoBeneficio(c) - v)}` : ""}. Não entra no orçamento.` : `Entra na fatura de ${nomeMes(faturaDaCompra(c, hoje))}.`;
+    const d = $("gr-data").value || hoje;
+    $("gr-info").textContent = !c ? (d > hoje ? "Fica por pagar até ao dia escolhido." : "Sai do saldo real da conta.") : ehBeneficio(c) ? `Desconta do saldo do cartão${v ? `: fica ${fmt(saldoBeneficio(c) - v)}` : ""}. Não entra no orçamento.` : `Entra na fatura de ${nomeMes(faturaDaCompra(c, d))}.`;
+    $("gr-mais").hidden = !!c;
   };
-  const ult = LS.get("zf_gr_onde"); if (ult && state.cartoes.some(c => c.id === ult)) $("gr-onde").value = ult;
-  ["gr-onde", "gr-valor", "gr-parc"].forEach(id => $(id).addEventListener("input", atualiza)); $("gr-onde").addEventListener("change", atualiza);
+  const ult = cartaoPre || LS.get("zf_gr_onde"); if (ult !== null && (ult === "" || state.cartoes.some(c => c.id === ult))) $("gr-onde").value = ult;
+  ["gr-onde", "gr-valor", "gr-parc", "gr-data"].forEach(id => $(id).addEventListener("input", atualiza)); $("gr-onde").addEventListener("change", atualiza);
+  $("gr-mais").addEventListener("click", () => {
+    const pre = { descricao: $("gr-desc").value.trim(), categoria: $("gr-cat").value.trim(), valor: $("gr-valor").value, data: $("gr-data").value };
+    fecharModal(); novoLancamento("despesa", pre);
+  });
   atualiza(); setTimeout(() => $("gr-valor").focus(), 60);
 }
+/* Painéis (formulário de lançamento e de gasto no cartão): abrem por cima do ecrã, as telas ficam limpas. */
+function abrirPainel(id) {
+  fecharBalao();
+  document.querySelectorAll(".painel-form.aberto").forEach(el => el.classList.remove("aberto"));
+  let f = $("painel-fundo");
+  if (!f) { document.body.insertAdjacentHTML("beforeend", `<div id="painel-fundo" class="balao-fundo painel-fundo" hidden></div>`); f = $("painel-fundo"); f.addEventListener("click", () => { limparForm(); limparGasto(); fecharPainel(); }); }
+  const el = $(id); if (el.parentElement !== document.body) document.body.appendChild(el); // fora das abas: abre em qualquer tela
+  el.classList.add("aberto"); f.hidden = false; document.body.classList.add("com-painel");
+  setTimeout(() => { const i = $(id).querySelector("input[type=text], input[type=number]"); if (i && !balaoFolha()) i.focus(); }, 60);
+}
+function fecharPainel() {
+  document.querySelectorAll(".painel-form.aberto").forEach(el => el.classList.remove("aberto"));
+  if ($("painel-fundo")) $("painel-fundo").hidden = true; document.body.classList.remove("com-painel");
+}
+function novoLancamento(tipo, pre) {
+  limparForm();
+  document.querySelector(`input[name="tipo"][value="${tipo}"]`).checked = true;
+  $("form-titulo").textContent = tipo === "receita" ? "Nova receita" : "Nova despesa";
+  if (pre) { if (pre.descricao) $("f-descricao").value = pre.descricao; if (pre.categoria) $("f-categoria").value = pre.categoria; if (pre.valor) $("f-valor").value = pre.valor; if (pre.data) $("f-data").value = pre.data; atualizarPagoWrap(); }
+  $("btn-cancelar").hidden = false;
+  abrirPainel("card-lancamento");
+}
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.querySelector(".painel-form.aberto") && $("modal").hidden) { limparForm(); limparGasto(); fecharPainel(); } });
 function irParaInicio() { viewAtual = "dashboard"; mesAtual = mesDe(hojeISO()); mostrarView("dashboard"); window.scrollTo({ top: 0 }); }
 function mostrarLogin() { $("token-section").hidden = true; $("login-section").hidden = false; $("app-section").hidden = true; $("cons-fab").hidden = true; }
 
@@ -2233,7 +2274,9 @@ $("mes-hoje").addEventListener("click", () => { mesAtual = mesDe(hojeISO()); ren
 
 $("form-transacao").addEventListener("submit", guardarTransacao);
 $("f-data").addEventListener("input", atualizarPagoWrap);
-$("btn-cancelar").addEventListener("click", limparForm);
+$("btn-cancelar").addEventListener("click", () => { limparForm(); fecharPainel(); });
+$("lanc-fechar").addEventListener("click", () => { limparForm(); fecharPainel(); });
+$("btn-receita-rapida").addEventListener("click", () => novoLancamento("receita"));
 $("lista-transacoes").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-acao]"); if (!b) return;
   b.dataset.acao === "editar" ? editarTransacao(b.dataset.id) : removerTransacao(b.dataset.id);
