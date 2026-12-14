@@ -2,7 +2,9 @@
    Dados: cópia local (localStorage) + sincronização na nuvem quando corre como página do claude.ai (capability db). */
 "use strict";
 
-const STORE_KEY = "zazzoufinance_v1";
+// Versão de teste (impactforce.pt/zazzousfinance-beta/): dados guardados à parte, sem contador nem cache offline.
+const BETA = window.ZF_BETA === true;
+const STORE_KEY = BETA ? "zazzoufinance_beta_v1" : "zazzoufinance_v1";
 const USER_KEY = "finance_user";
 const SESSION_KEY = "finance_logged_in";
 const MESES = window.ZF_MESES || ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
@@ -23,6 +25,7 @@ const LS = {
 const NATIVO = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform());
 const SITE = "https://impactforce.pt/zazzousfinance/";
 if (NATIVO) document.documentElement.classList.add("app-nativo");
+if (window.ZF_BETA === true) document.addEventListener("DOMContentLoaded", () => document.body.insertAdjacentHTML("afterbegin", `<div class="faixa-beta">Versão de teste 1.1 · os dados aqui ficam separados do app normal</div>`));
 // Edição paga (APK vendido na Hotmart): sem anúncios e ativada por token, como no site.
 const PRO = NATIVO && window.ZF_EDICAO === "pro";
 const MOEDAS = { EUR: ["pt-PT", "Euro (€)"], BRL: ["pt-BR", "Real (R$)"], USD: ["pt-BR", "Dólar (US$)"], GBP: ["pt-PT", "Libra (£)"] };
@@ -92,6 +95,7 @@ function normalizarTransacao(t) {
     pagoEm: t.pagoEm || "",
     valorPrevisto: t.valorPrevisto != null ? Number(t.valorPrevisto) : null,
     ...(t.cartaoId ? { cartaoId: String(t.cartaoId), faturaMes: String(t.faturaMes || "") } : {}),
+    ...(t.quitadaAntecip ? { quitadaAntecip: true } : {}),
   };
 }
 function normalizarMeta(m) {
@@ -366,6 +370,8 @@ function perguntar(texto, ok = "Sim", nao = "Cancelar") {
 
 function confirmarTransacao(id) {
   const t = state.transacoes.find(x => x.id === id); if (!t) return;
+  if (t.origem === "antecipacao") { desfazerAntecipacao(t); return; }
+  if (t.quitadaAntecip) { toast("Esta fatura foi paga com antecipações. Para desfazer, remova a antecipação."); return; }
   if (t.pago) { // desfazer
     if (temSaldoReal()) state.config.saldoReal.valor = r2(state.config.saldoReal.valor - sinal(t));
     t.pago = false; t.pagoEm = "";
@@ -624,7 +630,7 @@ function itemMov(t, hoje) {
   const dv = dataVenc(t), atras = !t.pago && dv < hoje, rec = t.tipo === "receita";
   return `<li class="${t.pago ? "pago" : ""} ${atras ? "atrasado" : ""}">
     <span class="due-day">${Number(dv.slice(8, 10))}<small>${MESES_CURTOS[Number(dv.slice(5, 7)) - 1]}</small></span>
-    <span>${esc(t.descricao)}<span class="cat">${esc(t.categoria)}${atras ? " · atrasado" : ""}${t.pago ? ` · ${rec ? "recebido" : "pago"} ${dataCurta(t.pagoEm).slice(0, 5)}` : ""}</span></span>
+    <span class="mov-desc" data-balao-t="${esc(t.id)}" role="button" tabindex="0">${esc(t.descricao)}<span class="cat">${esc(t.categoria)}${atras ? " · atrasado" : ""}${t.pago ? ` · ${rec ? "recebido" : "pago"} ${dataCurta(t.pagoEm).slice(0, 5)}` : ""}</span></span>
     <span class="v ${rec ? "pos" : "neg"}"><button class="valor-btn" data-ajustar="${esc(t.id)}" title="Ajustar valor">${rec ? "+" : "−"}${fmt(t.valor)}</button></span>
     <button class="chk ${t.pago ? "on" : ""}" data-confirmar="${esc(t.id)}" title="${t.pago ? "Desfazer confirmação" : rec ? "Confirmar recebimento" : "Confirmar pagamento"}">✓</button></li>`;
 }
@@ -700,7 +706,11 @@ function calcularInsights() {
       const varCat = ["Contas Casa", "Transporte"].map(c => [c, soma(doMes(mesH).filter(t => t.categoria === c && !t.pago), "despesa")]).sort((a, b) => b[1] - a[1])[0];
       add(92, "alto", "🚨", `Pelo plano, este mês fecha em <strong class="neg">${fmt(fim)}</strong>. Faltam ${fmt(-fim)} — ${varCat && varCat[1] ? `o mais fácil de cortar é ${esc(varCat[0])} (${fmt(varCat[1])} ainda por gastar)` : "adie uma despesa não essencial"}.`);
     } else if (fim < 100) add(60, "medio", "⚖️", `Este mês fecha com <strong>${fmt(fim)}</strong> de folga. Apertado: qualquer gasto extra tem de sair de outro lado.`);
-    else add(40, "bom", "✅", `Este mês deve fechar com <strong class="pos">${fmt(fim)}</strong>. Se sobrar, ponha na reserva.`);
+    else {
+      const sug = sugestaoAntecipar();
+      if (sug) add(64, "bom", "🐦", sug.txt, sug.acao);
+      else add(40, "bom", "✅", `Este mês deve fechar com <strong class="pos">${fmt(fim)}</strong>. Se sobrar, ponha na reserva.`);
+    }
     for (let i = 1; i <= 6; i++) {
       const ym = somarMeses(mesH, i), v = saldoPrevisto(fimDoMes(ym));
       if (v < 0) { add(75, "medio", "📉", `Atenção a <strong>${nomeMes(ym)}</strong>: o saldo previsto fica em ${fmt(v)}. Ainda dá tempo de ajustar.`); break; }
@@ -790,7 +800,7 @@ function analiseCategorias(ym) {
 function comprometimento(ym) {
   const doM = state.transacoes.filter(t => mesDe(t.data) === ym);
   const receita = soma(doM, "receita"); if (receita <= 0) return null;
-  const fixas = doM.filter(t => t.tipo === "despesa" && t.serieId && t.origem !== "fatura"), faturas = doM.filter(t => t.origem === "fatura");
+  const fixas = doM.filter(t => t.tipo === "despesa" && t.serieId && t.origem !== "fatura"), faturas = doM.filter(t => t.origem === "fatura" || t.origem === "antecipacao");
   const fixo = soma(fixas) + soma(faturas);
   return { ym, receita, fixo, fixas: soma(fixas), faturas: soma(faturas), pct: Math.round(fixo / receita * 100), itens: [...fixas, ...faturas].sort((a, b) => b.valor - a.valor) };
 }
@@ -841,7 +851,7 @@ async function carregarNoticias() {
   if (noticiasCarregando || (cache && Date.now() - cache.em < 60 * 60 * 1000)) return;
   noticiasCarregando = true;
   try {
-    const r = await fetch((NATIVO ? SITE : "") + "noticias.json?t=" + Date.now(), { cache: "no-store" });
+    const r = await fetch((NATIVO || BETA ? SITE : "") + "noticias.json?t=" + Date.now(), { cache: "no-store" });
     if (r.ok) { const dados = await r.json(); LS.set(NOT_KEY, JSON.stringify({ em: Date.now(), dados })); desenharNoticias(dados); }
   } catch (e) {} finally { noticiasCarregando = false; }
 }
@@ -903,7 +913,7 @@ function renderLancamentos() {
     <tr class="${t.pago ? "pago" : ""}">
       <td><button class="chk ${t.pago ? "on" : ""}" data-confirmar="${esc(t.id)}" title="${t.pago ? "Desfazer confirmação" : "Confirmar"}">✓</button></td>
       <td>${dataCurta(dataVenc(t))}${t.vencimento ? `<span class="sub">vencimento</span>` : ""}${t.pago ? `<span class="sub pos">${t.tipo === "receita" ? "recebido" : "pago"} ${dataCurta(t.pagoEm)}</span>` : ""}</td>
-      <td>${esc(t.descricao)}${t.serieId ? ' <span title="Recorrente">🔄</span>' : ""}${t.valorBRL ? `<span class="sub">${fmtBRL(t.valorBRL)}${t.nota && !t.nota.startsWith("R$") ? " · " + esc(t.nota) : ""}</span>` : t.nota ? `<span class="sub">${esc(t.nota)}</span>` : ""}</td>
+      <td><span class="mov-desc" data-balao-t="${esc(t.id)}" role="button" tabindex="0">${esc(t.descricao)}</span>${t.serieId ? ' <span title="Recorrente">🔄</span>' : ""}${t.valorBRL ? `<span class="sub">${fmtBRL(t.valorBRL)}${t.nota && !t.nota.startsWith("R$") ? " · " + esc(t.nota) : ""}</span>` : t.nota ? `<span class="sub">${esc(t.nota)}</span>` : ""}</td>
       <td><span class="tag">${esc(t.categoria)}</span></td>
       <td class="num ${t.tipo === "receita" ? "pos" : "neg"}"><button class="valor-btn" data-ajustar="${esc(t.id)}" title="Ajustar valor">${t.tipo === "receita" ? "+" : "−"}${fmt(t.valor)}</button></td>
       <td class="actions">
@@ -1008,6 +1018,7 @@ function guardarTransacao(e) {
 async function removerTransacao(id) {
   const t = state.transacoes.find(x => x.id === id);
   if (!t) return;
+  if (t.origem === "antecipacao") { desfazerAntecipacao(t); return; }
   if (t.serieId) {
     const futuros = state.transacoes.filter(x => x.serieId === t.serieId && x.data >= t.data);
     if (futuros.length > 1 && await perguntar(`Este lançamento repete-se. Remover também os ${futuros.length - 1} seguintes?`, "Este e os seguintes", "Só este")) {
@@ -1479,6 +1490,7 @@ function render() {
   if (viewAtual === "dados") renderDados();
   if (viewAtual === "mercado") renderMercado();
   if (viewAtual === "cartoes") renderCartoes();
+  atualizarBalao();
 }
 
 /* ---------- Cartões: crédito e benefícios ----------
@@ -1523,13 +1535,21 @@ function sincronizarFaturas() {
       const id = idFatura(c.id, f.ym), venc = vencimentoFatura(c, f.ym); vivos.add(id);
       let t = state.transacoes.find(x => x.id === id);
       const dados = { data: venc, descricao: `Fatura ${c.nome}`, tipo: "despesa", categoria: "Cartão de crédito", vencimento: Number(venc.slice(8, 10)), origem: "fatura", cartaoId: c.id, faturaMes: f.ym };
-      if (!t) { state.transacoes.push(normalizarTransacao({ id, ...dados, valor: f.total, nota: `Fecha em ${dataBR(diaNoMes(f.ym, Number(c.fecho)))}` })); continue; }
+      // Antecipações já pagas desta fatura: o que falta pagar no vencimento é o total menos o antecipado.
+      const ant = antecipadoFatura(c.id, f.ym), resto = r2(Math.max(0, f.total - ant)), fecha = `Fecha em ${dataBR(diaNoMes(f.ym, Number(c.fecho)))}`;
+      if (!t) { t = normalizarTransacao({ id, ...dados, valor: f.total, nota: fecha }); state.transacoes.push(t); }
       Object.assign(t, dados);
-      if (!t.pago) t.valor = f.total;
-      else if (Math.abs(t.valor - f.total) > 0.004) t.nota = `Paga ${fmt(t.valor)}; gastos lançados somam ${fmt(f.total)}`;
+      if (t.quitadaAntecip) {
+        if (resto > 0.004) { t.pago = false; t.pagoEm = ""; delete t.quitadaAntecip; t.valor = resto; t.nota = `${fecha} · antecipado ${fmt(ant)} de ${fmt(f.total)}`; }
+        else t.valor = 0;
+      } else if (!t.pago) {
+        if (ant > 0 && resto <= 0.004) { t.valor = 0; t.pago = true; t.pagoEm = hojeISO(); t.quitadaAntecip = true; t.nota = `Quitada com antecipações (${fmt(ant)})`; }
+        else { t.valor = resto; t.nota = ant > 0 ? `${fecha} · antecipado ${fmt(ant)} de ${fmt(f.total)}` : fecha; }
+      }
+      else if (Math.abs(t.valor + ant - f.total) > 0.004) t.nota = `Paga ${fmt(t.valor)}; gastos lançados somam ${fmt(f.total)}`;
     }
   }
-  state.transacoes = state.transacoes.filter(t => t.origem !== "fatura" || vivos.has(t.id) || t.pago);
+  state.transacoes = state.transacoes.filter(t => t.origem !== "fatura" || vivos.has(t.id) || (t.pago && !t.quitadaAntecip));
 }
 /* Cartões de benefício: saldo = saldo informado + recargas mensais desde então − gastos desde então. */
 function recargasDesde(c, desde, ate) {
@@ -1554,7 +1574,7 @@ function proximaRecarga(c) {
 let gastoEditando = null, faturaFiltro = { cartao: null, ym: null };
 function abrirFatura(cid, ym) { faturaFiltro = { cartao: cid, ym }; mostrarView("cartoes"); setTimeout(() => document.querySelector("#lista-gastos")?.closest(".card")?.scrollIntoView({ behavior: "smooth" }), 60); }
 function usoDoCartao(c) {
-  let usado = 0; for (const f of faturasDoCartao(c).values()) { const t = state.transacoes.find(x => x.id === idFatura(c.id, f.ym)); if (!t || !t.pago) usado += f.total; }
+  let usado = 0; for (const f of faturasDoCartao(c).values()) { const t = state.transacoes.find(x => x.id === idFatura(c.id, f.ym)); if (!t || !t.pago) usado += Math.max(0, f.total - antecipadoFatura(c.id, f.ym)); }
   return Math.round(usado * 100) / 100;
 }
 function cartaoCredito(c, hoje) {
@@ -1562,8 +1582,8 @@ function cartaoCredito(c, hoje) {
   const pct = c.limite > 0 ? Math.min(100, usado / c.limite * 100) : 0;
   return `<div class="cc" style="--cc:${esc(c.cor || CORES_CC[0])}">
     <div class="cc-top"><div><div class="cc-nome">${esc(c.nome)}</div><div class="cc-dias">Crédito · fecha dia ${c.fecho} · vence dia ${c.vencimento}</div></div>
-      <div class="cc-acoes"><button type="button" data-cc-ver="${esc(c.id)}">Ver gastos</button><button type="button" data-cc-editar="${esc(c.id)}" aria-label="Editar ${esc(c.nome)}">✏️</button></div></div>
-    <div><div class="cc-sub">Fatura aberta (${nomeMesCurto(ym)})</div><div class="cc-valor">${fmt(f ? f.total : 0)}</div><div class="cc-sub">Vence a ${dataBR(venc)}</div></div>
+      <div class="cc-acoes"><button type="button" data-cc-ver="${esc(c.id)}">Ver gastos</button>${faturasEmAberto(c).length ? `<button type="button" data-antecipar-cc="${esc(c.id)}">Antecipar</button>` : ""}<button type="button" data-cc-editar="${esc(c.id)}" aria-label="Editar ${esc(c.nome)}">✏️</button></div></div>
+    <div><div class="cc-sub">Fatura aberta (${nomeMesCurto(ym)})</div><div class="cc-valor">${fmt(f ? f.total : 0)}</div><div class="cc-sub">Vence a ${dataBR(venc)}${antecipadoFatura(c.id, ym) > 0 ? ` · antecipado ${fmt(antecipadoFatura(c.id, ym))}` : ""}</div></div>
     ${c.limite > 0 ? `<div><div class="cc-barra"><i style="width:${pct.toFixed(1)}%"></i></div><div class="cc-sub" style="margin-top:4px">Usado ${fmt(usado)} de ${fmt(c.limite)} · disponível ${fmt(Math.max(0, c.limite - usado))}</div></div>` : ""}
   </div>`;
 }
@@ -1730,9 +1750,238 @@ $("btn-novo-cartao").addEventListener("click", () => formCartao(null));
 $("cartoes-grid").addEventListener("click", (e) => {
   const ed = e.target.closest("[data-cc-editar]"), ver = e.target.closest("[data-cc-ver]"), sd = e.target.closest("[data-cc-saldo]");
   if (ed) formCartao(state.cartoes.find(c => c.id === ed.dataset.ccEditar));
-  if (ver) abrirFatura(ver.dataset.ccVer, null);
+  if (ver) balaoCartao(ver.dataset.ccVer, null, ver);
   if (sd) acertarSaldoBeneficio(state.cartoes.find(c => c.id === sd.dataset.ccSaldo));
+  const cc = e.target.closest(".cc");
+  if (cc && !e.target.closest("button")) { const b = cc.querySelector("[data-cc-ver]"); if (b) balaoCartao(b.dataset.ccVer, null, cc); }
 });
+
+/* ---------- Antecipar pagamentos (versão 1.1, sugestões dos testadores) ----------
+   Antecipação de fatura: lançamento já pago (origem "antecipacao", cartaoId, faturaMes) que sai do saldo hoje
+   e é abatido na fatura. Se cobrir a fatura toda, a fatura fica paga sozinha (quitadaAntecip). */
+function antecipadoFatura(cid, ym) {
+  return r2(state.transacoes.filter(t => t.origem === "antecipacao" && t.cartaoId === cid && t.faturaMes === ym).reduce((a, t) => a + t.valor, 0));
+}
+// Faturas deste cartão que ainda têm valor por pagar (fechadas por pagar, a aberta e as seguintes com parcelas).
+function faturasEmAberto(c) {
+  if (!ehCredito(c)) return [];
+  const lista = [];
+  for (const f of faturasDoCartao(c).values()) {
+    const t = state.transacoes.find(x => x.id === idFatura(c.id, f.ym));
+    if (t && t.pago) continue;
+    const antecipado = antecipadoFatura(c.id, f.ym), falta = r2(f.total - antecipado);
+    if (falta > 0.004) lista.push({ ym: f.ym, total: f.total, antecipado, falta, venc: vencimentoFatura(c, f.ym) });
+  }
+  return lista.sort((a, b) => a.ym.localeCompare(b.ym));
+}
+function anteciparFatura(cid, ymPref, valorSug) {
+  const c = state.cartoes.find(x => x.id === cid); if (!c) return;
+  const abertas = faturasEmAberto(c);
+  if (!abertas.length) { toast("Este cartão não tem faturas por pagar."); return; }
+  fecharBalao();
+  const sel = abertas.find(a => a.ym === ymPref) || abertas[0];
+  const ini = valorSug > 0 ? Math.min(r2(valorSug), sel.falta) : sel.falta;
+  abrirModal({
+    titulo: `Antecipar pagamento · ${c.nome}`,
+    sub: "Pague já a fatura toda ou só uma parte. O valor sai do saldo hoje e é abatido na fatura.",
+    campos: `<label>Fatura<select id="af-fatura">${abertas.map(a => `<option value="${a.ym}" ${a.ym === sel.ym ? "selected" : ""}>${nomeMesCurto(a.ym)} · vence ${dataBR(a.venc)} · falta ${fmt(a.falta)}</option>`).join("")}</select></label>
+      <label>Valor a antecipar (${SIMB()})<input type="number" step="0.01" min="0.01" id="af-valor" value="${ini}" required></label>
+      <div class="chips-valor"><button type="button" data-af="tudo">Fatura toda</button><button type="button" data-af="metade">Metade</button></div>
+      <label>Data do pagamento<input type="date" id="af-data" value="${hojeISO()}" required></label>
+      <p class="muted small" id="af-info"></p>`,
+    ok: "Antecipar ✓",
+    onOk: () => {
+      const ym = $("af-fatura").value, a = abertas.find(x => x.ym === ym), v = r2(Number($("af-valor").value)), data = $("af-data").value || hojeISO();
+      if (!a || !(v > 0)) { toast("Escreva o valor a antecipar."); return false; }
+      if (v > a.falta + 0.004) { toast(`Na fatura de ${nomeMesCurto(ym)} só faltam ${fmt(a.falta)}.`); return false; }
+      state.transacoes.push(normalizarTransacao({ id: uid(), data, descricao: `Antecipação fatura ${c.nome} (${nomeMesCurto(ym)})`, tipo: "despesa", categoria: "Cartão de crédito",
+        valor: v, origem: "antecipacao", cartaoId: c.id, faturaMes: ym, pago: true, pagoEm: data, nota: `Abatido na fatura que vence a ${dataBR(a.venc)}` }));
+      if (temSaldoReal()) state.config.saldoReal.valor = r2(state.config.saldoReal.valor - v);
+      sincronizarFaturas(); salvar(); render();
+      const falta = r2(a.falta - v);
+      toast(falta > 0.004 ? `Antecipou ${fmt(v)}. Na fatura de ${nomeMesCurto(ym)} ficam a faltar ${fmt(falta)}.` : `Fatura de ${nomeMesCurto(ym)} paga por antecipação. 🎉`);
+    },
+  });
+  const info = () => {
+    const a = abertas.find(x => x.ym === $("af-fatura").value), v = Number($("af-valor").value) || 0; if (!a) return;
+    const falta = r2(a.falta - v);
+    $("af-info").textContent = v > a.falta + 0.004 ? `Só faltam ${fmt(a.falta)} nesta fatura.` : falta > 0.004 ? `No vencimento (${dataBR(a.venc)}) fica a pagar ${fmt(falta)}.` : "A fatura fica paga.";
+  };
+  $("af-fatura").addEventListener("change", () => { const a = abertas.find(x => x.ym === $("af-fatura").value); if (a) $("af-valor").value = a.falta; info(); });
+  $("af-valor").addEventListener("input", info);
+  document.querySelectorAll("[data-af]").forEach(b => b.addEventListener("click", () => {
+    const a = abertas.find(x => x.ym === $("af-fatura").value); if (!a) return;
+    $("af-valor").value = b.dataset.af === "metade" ? r2(a.falta / 2) : a.falta; info();
+  }));
+  info();
+}
+async function desfazerAntecipacao(t) {
+  if (!await perguntar(`Desfazer a antecipação de ${fmt(t.valor)}?\nO valor volta ao saldo e à fatura.`, "Desfazer")) return;
+  state.transacoes = state.transacoes.filter(x => x.id !== t.id);
+  if (t.pago && temSaldoReal()) state.config.saldoReal.valor = r2(state.config.saldoReal.valor + t.valor);
+  sincronizarFaturas(); salvar(); render(); toast("Antecipação desfeita.");
+}
+
+/* ---------- Balão: detalhes junto ao que se tocou, sem descer a página ----------
+   No ecrã grande aparece ao lado do item; no telemóvel sobe do fundo do ecrã. */
+let balaoAncora = null, balaoAtual = null;
+function garantirBalao() {
+  if ($("balao")) return;
+  document.body.insertAdjacentHTML("beforeend", `<div id="balao-fundo" class="balao-fundo" hidden></div>
+    <div id="balao" class="balao" role="dialog" aria-modal="false" hidden><button type="button" class="balao-x" id="balao-x" aria-label="Fechar">✕</button><div id="balao-corpo"></div></div>`);
+  $("balao-x").addEventListener("click", fecharBalao);
+  $("balao-fundo").addEventListener("click", fecharBalao);
+}
+const balaoFolha = () => window.innerWidth <= 640;
+function abrirBalao(ancora, html, chave) {
+  garantirBalao();
+  const b = $("balao");
+  $("balao-corpo").innerHTML = html; balaoAncora = ancora || balaoAncora; balaoAtual = chave || null;
+  b.hidden = false; b.classList.toggle("folha", balaoFolha()); $("balao-fundo").hidden = !balaoFolha();
+  if (balaoFolha()) { b.style.top = b.style.left = ""; return; }
+  const r = (balaoAncora && document.contains(balaoAncora) ? balaoAncora : document.body).getBoundingClientRect();
+  const w = b.offsetWidth, h = b.offsetHeight;
+  let top = r.bottom + 8; if (top + h > window.innerHeight - 8 && r.top - h - 8 > 8) top = r.top - h - 8;
+  const left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8));
+  b.style.top = Math.max(8, top) + window.scrollY + "px"; b.style.left = left + window.scrollX + "px";
+}
+function fecharBalao() { const b = $("balao"); if (!b || b.hidden) return; b.hidden = true; $("balao-fundo").hidden = true; balaoAtual = null; }
+function atualizarBalao() { // depois de uma alteração, redesenha o balão aberto (ou fecha se o item desapareceu)
+  if (!balaoAtual || !$("balao") || $("balao").hidden) return;
+  const [tipo, a, b] = balaoAtual.split("|");
+  if (tipo === "cc") balaoCartao(a, b || null); else if (tipo === "t") balaoLancamento(a); else if (tipo === "prox") balaoProximas();
+}
+const linhaBalao = (esq, sub, dir, cls = "", extra = "") => `<li class="${cls}"><span>${esq}${sub ? `<small>${sub}</small>` : ""}</span><b>${dir}</b>${extra}</li>`;
+
+function balaoCartao(cid, ym, ancora) {
+  const c = state.cartoes.find(x => x.id === cid); if (!c) return;
+  const hoje = hojeISO();
+  if (ehBeneficio(c)) {
+    const gs = state.gastosCartao.filter(g => g.cartaoId === c.id);
+    const meses = [...new Set([...gs.map(g => g.data.slice(0, 7)), hoje.slice(0, 7)])].sort();
+    if (!ym || !meses.includes(ym)) ym = hoje.slice(0, 7);
+    const i = meses.indexOf(ym), itens = gs.filter(g => g.data.slice(0, 7) === ym).sort((a, b) => b.data.localeCompare(a.data));
+    abrirBalao(ancora, `<div class="balao-tit" style="--cc:${esc(c.cor || CORES_CC[1])}"><i></i>${esc(c.nome)}</div>
+      <div class="balao-nav"><button type="button" data-bc-ym="${meses[i - 1] || ""}" ${i > 0 ? "" : "disabled"} aria-label="Mês anterior">‹</button><span>${nomeMesCurto(ym)}</span><button type="button" data-bc-ym="${meses[i + 1] || ""}" ${i < meses.length - 1 ? "" : "disabled"} aria-label="Mês seguinte">›</button></div>
+      <ul class="balao-lista">${itens.map(g => linhaBalao(esc(g.descricao), `${dataBR(g.data).slice(0, 5)} · ${esc(g.categoria)}`, `−${fmt(g.valor)}`, "", `<button type="button" class="icon-btn" data-bc-editar="${esc(g.id)}" aria-label="Editar">✏️</button>`)).join("") || `<li class="vazio">Nenhum gasto neste mês.</li>`}</ul>
+      <div class="balao-total"><span>Gasto no mês</span><b>${fmt(itens.reduce((a, g) => a + g.valor, 0))}</b></div>
+      <p class="muted small">Saldo atual ${fmt(saldoBeneficio(c))} · fora do orçamento</p>
+      <div class="balao-acoes"><button type="button" class="btn btn-sm" data-bc-lancar="${esc(c.id)}">+ Lançar gasto</button></div>`, `cc|${c.id}|${ym}`);
+    return;
+  }
+  const fats = faturasDoCartao(c), aberta = faturaDaCompra(c, hoje);
+  const meses = [...new Set([...fats.keys(), aberta])].sort();
+  if (!ym || !meses.includes(ym)) ym = (faturasEmAberto(c)[0] || {}).ym || aberta;
+  if (!meses.includes(ym)) ym = aberta;
+  const i = meses.indexOf(ym), f = fats.get(ym), itens = f ? [...f.itens].sort((a, b) => b.g.data.localeCompare(a.g.data)) : [];
+  const t = state.transacoes.find(x => x.id === idFatura(c.id, ym)), venc = vencimentoFatura(c, ym), ant = antecipadoFatura(c.id, ym);
+  const total = f ? f.total : 0, falta = r2(total - ant), paga = !!(t && t.pago);
+  const estado = paga ? (t.quitadaAntecip ? "paga com antecipações" : "paga") : ym === aberta ? "aberta" : ym < aberta ? "fechada" : "próxima";
+  abrirBalao(ancora, `<div class="balao-tit" style="--cc:${esc(c.cor || CORES_CC[0])}"><i></i>${esc(c.nome)}</div>
+    <div class="balao-nav"><button type="button" data-bc-ym="${meses[i - 1] || ""}" ${i > 0 ? "" : "disabled"} aria-label="Fatura anterior">‹</button><span>Fatura ${nomeMesCurto(ym)} <small>${estado}</small></span><button type="button" data-bc-ym="${meses[i + 1] || ""}" ${i < meses.length - 1 ? "" : "disabled"} aria-label="Fatura seguinte">›</button></div>
+    <ul class="balao-lista">${itens.map(it => linhaBalao(esc(it.g.descricao), `${dataBR(it.g.data).slice(0, 5)} · ${esc(it.g.categoria)}${it.n > 1 ? ` · ${it.k}/${it.n}` : ""}`, `−${fmt(it.valor)}`, "", `<button type="button" class="icon-btn" data-bc-editar="${esc(it.g.id)}" aria-label="Editar">✏️</button>`)).join("") || `<li class="vazio">Nenhum gasto nesta fatura.</li>`}</ul>
+    <div class="balao-total"><span>Total · vence ${dataBR(venc)}</span><b>${fmt(total)}</b></div>
+    ${ant > 0 ? `<div class="balao-total sub"><span>Já antecipado</span><b class="pos">−${fmt(ant)}</b></div><div class="balao-total"><span>Falta pagar</span><b>${fmt(Math.max(0, falta))}</b></div>` : ""}
+    <div class="balao-acoes">${!paga && falta > 0.004 ? `<button type="button" class="btn btn-sm btn-primary" data-antecipar-cc="${esc(c.id)}" data-ym="${ym}">Antecipar pagamento</button>` : ""}<button type="button" class="btn btn-sm" data-bc-lancar="${esc(c.id)}">+ Lançar gasto</button></div>`, `cc|${c.id}|${ym}`);
+}
+
+function balaoLancamento(id, ancora) {
+  const t = state.transacoes.find(x => x.id === id); if (!t) { fecharBalao(); return; }
+  if (t.origem === "fatura" && t.cartaoId && state.cartoes.some(c => c.id === t.cartaoId)) { balaoCartao(t.cartaoId, t.faturaMes, ancora); return; }
+  const hoje = hojeISO(), dv = dataVenc(t), rec = t.tipo === "receita", futuro = !t.pago && dv > hoje;
+  const prox = t.serieId ? state.transacoes.filter(x => x.serieId === t.serieId && x.data > t.data).sort((a, b) => a.data.localeCompare(b.data)) : [];
+  const estado = t.pago ? `${rec ? "Recebido" : "Pago"} a ${dataBR(t.pagoEm || t.data)}` : dv < hoje ? `Atrasado (venceu a ${dataBR(dv)})` : dv === hoje ? "Vence hoje" : `Vence a ${dataBR(dv)}`;
+  let botao = "";
+  if (t.origem === "antecipacao") botao = `<button type="button" class="btn btn-sm" data-confirmar="${esc(t.id)}">Desfazer antecipação</button>`;
+  else if (!t.pago) botao = `<button type="button" class="btn btn-sm btn-primary" data-confirmar="${esc(t.id)}">${rec ? "Recebido ✓" : futuro ? "Pagar agora" : "Pago ✓"}</button>`;
+  else botao = `<button type="button" class="btn btn-sm" data-confirmar="${esc(t.id)}">Desfazer confirmação</button>`;
+  abrirBalao(ancora, `<div class="balao-tit"><i style="background:var(--${rec ? "pos" : "neg"})"></i>${esc(t.descricao)}</div>
+    <div class="balao-valor ${rec ? "pos" : "neg"}">${rec ? "+" : "−"}${fmt(t.valor)}</div>
+    <ul class="balao-lista info">
+      ${linhaBalao("Estado", "", esc(estado), t.pago ? "ok" : dv < hoje ? "atr" : "")}
+      ${linhaBalao("Categoria", "", esc(t.categoria))}
+      ${t.serieId ? linhaBalao("Repete-se", "", prox.length ? `mais ${prox.length} · próximo ${dataBR(dataVenc(prox[0]))}` : "último da série") : ""}
+      ${t.nota ? linhaBalao("Nota", "", esc(t.nota)) : ""}
+    </ul>
+    ${futuro && !rec ? `<p class="muted small">Pagar agora antecipa esta conta: sai do saldo hoje e deixa de contar no dia ${Number(dv.slice(8, 10))}. Os meses seguintes não mudam.</p>` : ""}
+    <div class="balao-acoes">${botao}${t.origem === "antecipacao" ? "" : `<button type="button" class="btn btn-sm" data-ajustar="${esc(t.id)}">Ajustar valor</button>`}<button type="button" class="btn btn-sm btn-ghost" data-balao-editar="${esc(t.id)}">Editar</button></div>`, `t|${t.id}`);
+}
+
+// Contas das próximas semanas que podem ser pagas já (evita sustos no início do mês seguinte).
+function proximasParaAntecipar() {
+  const hoje = hojeISO(), de = somarDias(hoje, 7), ate = somarDias(hoje, 62);
+  return state.transacoes.filter(t => !t.pago && t.tipo === "despesa" && dataVenc(t) > de && dataVenc(t) <= ate && t.valor > 0)
+    .sort((a, b) => dataVenc(a).localeCompare(dataVenc(b)));
+}
+function balaoProximas(ancora) {
+  const lista = proximasParaAntecipar();
+  abrirBalao(ancora, `<div class="balao-tit"><i style="background:var(--brand)"></i>Antecipar contas</div>
+    <p class="muted small" style="margin:0 0 8px">Contas das próximas semanas. Pagar já o que puder evita sustos no início do mês.</p>
+    <ul class="balao-lista">${lista.map(t => {
+      const cc = t.origem === "fatura" && state.cartoes.find(c => c.id === t.cartaoId);
+      const acao = cc ? `<button type="button" class="btn btn-sm" data-antecipar-cc="${esc(cc.id)}" data-ym="${esc(t.faturaMes)}">Antecipar</button>` : `<button type="button" class="btn btn-sm" data-confirmar="${esc(t.id)}">Pagar agora</button>`;
+      return linhaBalao(esc(t.descricao), `vence ${dataBR(dataVenc(t))}${t.serieId ? " · 🔄" : ""}`, `−${fmt(t.valor)}`, "", acao);
+    }).join("") || `<li class="vazio">Não há contas nas próximas semanas. 🎉</li>`}</ul>`, "prox");
+}
+
+document.addEventListener("click", (e) => {
+  const bt = e.target.closest("[data-balao-t]");
+  if (bt) { e.preventDefault(); balaoLancamento(bt.dataset.balaoT, bt); return; }
+  const ac = e.target.closest("[data-antecipar-cc]");
+  if (ac) { e.preventDefault(); anteciparFatura(ac.dataset.anteciparCc, ac.dataset.ym || null, Number(ac.dataset.valor) || 0); return; }
+  const b = $("balao"); if (!b || b.hidden) return;
+  if (b.contains(e.target)) {
+    const nav = e.target.closest("[data-bc-ym]"); if (nav && nav.dataset.bcYm) { const [, cid] = (balaoAtual || "").split("|"); balaoCartao(cid, nav.dataset.bcYm); return; }
+    const ed = e.target.closest("[data-bc-editar]");
+    if (ed) { fecharBalao(); const g = state.gastosCartao.find(x => x.id === ed.dataset.bcEditar); if (!g) return; mostrarView("cartoes");
+      gastoEditando = g.id; $("g-cartao").value = g.cartaoId; $("g-data").value = g.data; $("g-descricao").value = g.descricao; $("g-categoria").value = g.categoria; $("g-valor").value = g.valor; $("g-parcelas").value = String(g.parcelas || 1);
+      $("g-salvar").textContent = "Guardar"; $("g-cancelar").hidden = false; $("gasto-titulo").textContent = "Editar gasto"; previsaoGasto();
+      setTimeout(() => $("card-gasto").scrollIntoView({ behavior: "smooth", block: "start" }), 50); return; }
+    const la = e.target.closest("[data-bc-lancar]");
+    if (la) { fecharBalao(); mostrarView("cartoes"); limparGasto(); $("g-cartao").value = la.dataset.bcLancar; previsaoGasto(); setTimeout(() => { $("card-gasto").scrollIntoView({ behavior: "smooth", block: "start" }); $("g-descricao").focus(); }, 50); return; }
+    const edt = e.target.closest("[data-balao-editar]");
+    if (edt) { fecharBalao(); mostrarView("lancamentos"); editarTransacao(edt.dataset.balaoEditar); return; }
+    if (e.target.closest("[data-confirmar],[data-ajustar]")) fecharBalao(); // a seguir abre o modal de confirmar/ajustar
+    return;
+  }
+  // fora do balão fecha; mas não o clique que o acabou de abrir (botão, cartão)
+  if (balaoAncora && balaoAncora.contains(e.target)) return;
+  if (!e.target.closest("#modal") && !e.target.closest("[data-cc-ver]") && !e.target.closest(".cc")) fecharBalao();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && $("balao") && !$("balao").hidden && $("modal").hidden) fecharBalao();
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-balao-t]")) { e.preventDefault(); e.target.click(); }
+});
+window.addEventListener("resize", () => { if ($("balao") && !$("balao").hidden && balaoAtual) atualizarBalao(); });
+$("btn-antecipar-contas").addEventListener("click", (e) => balaoProximas(e.currentTarget));
+
+/* Zuli amigo: quanto pode sair já da conta sem o saldo previsto ficar apertado até ao fim do mês seguinte. */
+function folgaSegura() {
+  if (!temSaldoReal()) return 0;
+  const hoje = hojeISO(), ate = fimDoMes(somarMeses(mesDe(hoje), 1));
+  const datas = new Set([hoje, fimDoMes(mesDe(hoje)), ate]);
+  pendentesAte(ate).forEach(t => { const d = dataVenc(t); if (d >= hoje) datas.add(d); });
+  const minimo = Math.min(...[...datas].map(d => saldoPrevisto(d)));
+  const despMes = soma(doMes(mesDe(hoje)), "despesa");
+  const colchao = Math.max(100, Math.round(despMes * 0.1));
+  return r2(minimo - colchao);
+}
+function sugestaoAntecipar() {
+  const folga = folgaSegura(); if (folga < 30) return null;
+  const redondo = (v) => Math.max(10, Math.floor(v / 10) * 10);
+  const hoje = hojeISO(); // faturas já vencidas não são "antecipar": o Zuli avisa delas como atrasadas
+  const fats = state.cartoes.filter(ehCredito).flatMap(c => faturasEmAberto(c).map(a => ({ c, ...a }))).filter(a => a.venc > hoje).sort((a, b) => a.venc.localeCompare(b.venc));
+  if (fats.length) {
+    const a = fats[0], v = Math.min(a.falta, redondo(folga));
+    return { txt: `Boa notícia! 🎉 Pelas minhas contas, este mês sobram uns <strong class="pos">${fmt(folga)}</strong> sem apertar. Que tal antecipar <strong>${fmt(v)}</strong> da fatura do <strong>${esc(a.c.nome)}</strong> (vence a ${dataBR(a.venc)})? O próximo mês fica mais leve.`,
+      acao: `<button class="btn btn-sm btn-primary" data-antecipar-cc="${esc(a.c.id)}" data-ym="${a.ym}" data-valor="${v}">Antecipar</button>` };
+  }
+  const fimMes = fimDoMes(mesDe(hojeISO()));
+  const conta = proximasParaAntecipar().find(t => dataVenc(t) > fimMes && t.valor <= folga && t.origem !== "fatura");
+  if (conta) return { txt: `Vai sobrar uns <strong class="pos">${fmt(folga)}</strong> este mês. Se quiser começar o mês seguinte sem sustos, pode já pagar <strong>${esc(conta.descricao)}</strong> (${fmt(conta.valor)}), que vence a ${dataBR(dataVenc(conta))}.`,
+    acao: `<button class="btn btn-sm btn-primary" data-confirmar="${esc(conta.id)}">Pagar agora</button>` };
+  return { txt: `Vai sobrar uns <strong class="pos">${fmt(folga)}</strong> este mês e não há contas para antecipar. Que tal pôr uma parte na reserva? 💜`, acao: "" };
+}
 
 /* ---------- Mercado: as 6 maiores criptomoedas (CoinGecko, API pública) ---------- */
 // Preço na moeda escolhida pela pessoa e em dólar. Stablecoins ficam de fora (valem sempre ~1 dólar).
@@ -2103,7 +2352,7 @@ $("btn-apagar-tudo").addEventListener("click", async () => {
 });
 
 /* ---------- Arranque ---------- */
-if (!NO_CLAUDE && !NATIVO && "serviceWorker" in navigator && location.protocol.startsWith("http")) {
+if (!NO_CLAUDE && !NATIVO && !BETA && "serviceWorker" in navigator && location.protocol.startsWith("http")) {
   window.addEventListener("load", () => navigator.serviceWorker.register("service-worker.js").catch(console.error));
 }
 if (state.config.moeda) definirMoeda(state.config.moeda);
@@ -2158,7 +2407,7 @@ async function listaTokens() {
 const GC_URL = "https://zazzou.goatcounter.com/count";
 function contar(caminho, titulo, evento) {
   try {
-    if (!NATIVO && !/^(zazzouneto\.github\.io|(www\.)?impactforce\.pt)$/.test(location.hostname)) return;
+    if (BETA || (!NATIVO && !/^(zazzouneto\.github\.io|(www\.)?impactforce\.pt)$/.test(location.hostname))) return;
     const q = new URLSearchParams({ p: caminho, t: titulo, e: evento ? "true" : "false", s: String(screen.width || ""), rnd: Math.random().toString(36).slice(2) });
     if (!evento && document.referrer) q.set("r", document.referrer);
     new Image().src = GC_URL + "?" + q.toString();

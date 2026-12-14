@@ -1,5 +1,5 @@
 // Cache simples para o app funcionar offline. Os dados ficam no localStorage, não aqui.
-const CACHE = "zazzoufinance-v13";
+const CACHE = "zazzoufinance-v14";
 const FICHEIROS = ["./", "./index.html", "./styles.css?v=31", "./app.js?v=31", "./i18n.js?v=2", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {

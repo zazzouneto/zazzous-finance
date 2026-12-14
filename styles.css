@@ -523,3 +523,43 @@ details.plano tr.pago td { opacity: .5; }
 .app-nativo .cons-fab { bottom: calc(20px + var(--anuncio-h, 0px)); }
 @media (max-width: 600px) { .app-nativo .cons-fab { bottom: calc(12px + var(--anuncio-h, 0px)); } }
 .app-nativo .toast, .app-nativo #toast { bottom: calc(24px + var(--anuncio-h, 0px)) !important; }
+
+/* ---------- Versão 1.1: balão de detalhes, antecipações ---------- */
+.mov-desc { cursor: pointer; text-decoration: underline dotted color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
+.mov-desc:hover, .mov-desc:focus-visible { color: var(--brand); outline: none; }
+.cc { cursor: pointer; }
+.balao-fundo { position: fixed; inset: 0; background: rgba(20, 10, 35, .35); z-index: 80; }
+.balao { position: absolute; z-index: 81; width: min(380px, calc(100vw - 16px)); max-height: min(70vh, 560px); overflow: auto;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 16px; padding: 16px 16px 14px;
+  box-shadow: 0 18px 50px rgba(40, 10, 80, .22); animation: balao-in .14s ease-out; }
+.balao.folha { position: fixed; left: 0; right: 0; bottom: var(--anuncio-h, 0px); top: auto !important; width: auto; max-height: 78vh;
+  border-radius: 20px 20px 0 0; padding-bottom: calc(16px + env(safe-area-inset-bottom)); animation: folha-in .18s ease-out; }
+@keyframes balao-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes folha-in { from { transform: translateY(30px); opacity: .6; } to { transform: none; opacity: 1; } }
+.balao-x { position: absolute; top: 8px; right: 8px; border: 0; background: transparent; color: var(--muted); font-size: 16px; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; }
+.balao-x:hover { background: var(--surface-2, rgba(127,127,127,.12)); }
+.balao-tit { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; padding-right: 34px; margin-bottom: 8px; }
+.balao-tit i { width: 12px; height: 12px; border-radius: 4px; background: var(--cc, var(--brand)); flex: none; }
+.balao-valor { font-size: 24px; font-weight: 800; margin: 2px 0 8px; }
+.balao-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--surface-2, rgba(127,127,127,.08)); border-radius: 12px; padding: 4px; margin-bottom: 8px; }
+.balao-nav span { font-weight: 700; text-align: center; }
+.balao-nav span small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; }
+.balao-nav button { border: 0; background: var(--surface); color: var(--text); width: 34px; height: 34px; border-radius: 10px; font-size: 20px; cursor: pointer; }
+.balao-nav button:disabled { opacity: .35; cursor: default; }
+.balao-lista { list-style: none; margin: 0; padding: 0; }
+.balao-lista li { display: flex; align-items: center; gap: 8px; padding: 8px 2px; border-bottom: 1px solid var(--border); }
+.balao-lista li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.balao-lista li small { display: block; color: var(--muted); font-size: 12px; }
+.balao-lista li b { white-space: nowrap; }
+.balao-lista li .btn { flex: none; }
+.balao-lista li.vazio { color: var(--muted); justify-content: center; }
+.balao-lista.info li > span { color: var(--muted); }
+.balao-lista.info li b { white-space: normal; text-align: right; font-weight: 600; }
+.balao-lista li.ok b { color: var(--pos); } .balao-lista li.atr b { color: var(--neg); }
+.balao-total { display: flex; justify-content: space-between; padding: 8px 2px 0; font-weight: 700; }
+.balao-total.sub { font-weight: 500; color: var(--muted); }
+.balao-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.balao .muted.small { margin: 8px 0 0; }
+.chips-valor { display: flex; gap: 8px; margin: -2px 0 6px; }
+.chips-valor button { border: 1px solid var(--border); background: var(--surface-2, transparent); color: var(--text); border-radius: 999px; padding: 6px 12px; cursor: pointer; font: inherit; font-size: 13px; }
+.faixa-beta { background: #ffd84d; color: #3d0880; font-weight: 700; font-size: 13px; text-align: center; padding: 6px 10px; }
