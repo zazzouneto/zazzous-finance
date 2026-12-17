@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-17T01:03:23+00:00",
+ "atualizado": "2026-12-17T15:23:09+00:00",
  "erros": 0,
  "periodos": {
   "hoje": {
@@ -7,70 +7,70 @@
    "/ativar": 0,
    "token-ativado": 0,
    "/zazzous-finance/manual.html": 0,
-   "/app": 0,
+   "/app": 2,
    "clique-instalar": 0,
    "app-instalado": 0,
    "resumo-enviar": 0,
    "clique-hotmart": 0,
-   "app-android": 0,
+   "app-android": 2,
    "app-pro": 0,
-   "TOTAL": 0
+   "TOTAL": 4
   },
   "week": {
    "/zazzous-finance/comprar.html": 1,
    "/ativar": 8,
    "token-ativado": 1,
-   "/zazzous-finance/manual.html": 6,
-   "/app": 39,
+   "/zazzous-finance/manual.html": 3,
+   "/app": 32,
    "clique-instalar": 1,
    "app-instalado": 0,
-   "resumo-enviar": 2,
+   "resumo-enviar": 1,
    "clique-hotmart": 0,
-   "app-android": 36,
+   "app-android": 30,
    "app-pro": 0,
-   "TOTAL": 94
+   "TOTAL": 77
   },
   "month": {
    "/zazzous-finance/comprar.html": 18,
    "/ativar": 43,
    "token-ativado": 14,
    "/zazzous-finance/manual.html": 42,
-   "/app": 73,
+   "/app": 75,
    "clique-instalar": 13,
    "app-instalado": 2,
    "resumo-enviar": 7,
    "clique-hotmart": 5,
-   "app-android": 46,
+   "app-android": 48,
    "app-pro": 0,
-   "TOTAL": 263
+   "TOTAL": 267
   },
   "year": {
    "/zazzous-finance/comprar.html": 18,
    "/ativar": 43,
    "token-ativado": 14,
    "/zazzous-finance/manual.html": 42,
-   "/app": 73,
+   "/app": 75,
    "clique-instalar": 13,
    "app-instalado": 2,
    "resumo-enviar": 7,
    "clique-hotmart": 5,
-   "app-android": 46,
+   "app-android": 48,
    "app-pro": 0,
-   "TOTAL": 263
+   "TOTAL": 267
   },
   "tudo": {
    "/zazzous-finance/comprar.html": 18,
    "/ativar": 43,
    "token-ativado": 14,
    "/zazzous-finance/manual.html": 42,
-   "/app": 73,
+   "/app": 75,
    "clique-instalar": 13,
    "app-instalado": 2,
    "resumo-enviar": 7,
    "clique-hotmart": 5,
-   "app-android": 46,
+   "app-android": 48,
    "app-pro": 0,
-   "TOTAL": 263
+   "TOTAL": 267
   }
  },
  "diario": {
@@ -170,9 +170,9 @@
    "total": 8
   },
   "2026-12-17": {
-   "app": 0,
+   "app": 2,
    "ativados": 0,
-   "total": 0
+   "total": 4
   }
  }
 }
