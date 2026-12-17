@@ -1,9 +1,15 @@
 {
- "atualizado": "2026-12-17T00:08:19+00:00",
+ "atualizado": "2026-12-17T05:56:06+00:00",
  "regioes": {
   "pt": {
    "nome": "Portugal",
    "itens": [
+    {
+     "t": "Costa confiante que líderes europeus chegarão a acordo sobre orçamento da UE em janeiro",
+     "l": "https://www.jornaldenegocios.pt/economia/detalhe/costa-confiante-que-lideres-europeus-chegarao-a-acordo-sobre-orcamento-da-ue-em-janeiro",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-17T00:18:00+00:00"
+    },
     {
      "t": "Direitos audiovisuais: a cronologia feita pelo Benfica para explicar porque se sente lesado",
      "l": "https://www.jornaldenegocios.pt/empresas/detalhe/direitos-audiovisuais-a-cronologia-feita-pelo-benfica-para-explicar-porque-se-sente-lesado",
@@ -45,12 +51,6 @@
      "l": "https://www.jornaldenegocios.pt/opiniao/colunistas/camilo-lourenco/detalhe/a-melhor-defesa-e-o-ataque",
      "f": "Jornal de Negócios",
      "d": "2026-12-16T21:30:00+00:00"
-    },
-    {
-     "t": "Fabricantes de chips puxam por Wall Street e devolvem ânimo à aposta na IA",
-     "l": "https://www.jornaldenegocios.pt/mercados/bolsa/detalhe/fabricantes-de-chips-puxam-por-wall-street-e-devolvem-animo-a-aposta-na-ia",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-16T21:18:38+00:00"
     }
    ]
   },
@@ -58,52 +58,52 @@
    "nome": "Brasil",
    "itens": [
     {
-     "t": "Lotofácil hoje, concurso 3856: confira o resultado sorteado nesta quarta-feira (16)",
-     "l": "https://www.infomoney.com.br/consumo/lotofacil-hoje-concurso-3856-confira-o-resultado-sorteado-nesta-quarta-feira-16/",
+     "t": "Aneel reduz tarifa de Itaipu em 27,7% para 2027, e conta de luz pode cair",
+     "l": "https://www.infomoney.com.br/minhas-financas/aneel-reduz-tarifa-de-itaipu-em-277-para-2027-e-conta-de-luz-pode-cair/",
      "f": "InfoMoney",
-     "d": "2026-12-17T00:06:50+00:00"
+     "d": "2026-12-17T03:04:30+00:00"
     },
     {
-     "t": "Quina hoje, concurso 7188: Confira o resultado sorteado nesta quarta (16)",
-     "l": "https://www.infomoney.com.br/consumo/quina-hoje-concurso-7188-confira-o-resultado-sorteado-nesta-quarta-16/",
+     "t": "Lorival Luz assume comando da Raízen em nova etapa da recuperação extrajudicial",
+     "l": "https://www.infomoney.com.br/business/lorival-luz-assume-comando-da-raizen-em-nova-etapa-da-recuperacao-extrajudicial/",
      "f": "InfoMoney",
-     "d": "2026-12-17T00:02:27+00:00"
+     "d": "2026-12-17T02:59:04+00:00"
     },
     {
-     "t": "Congresso da Argentina revoga as primárias presidenciais em vitória para Milei",
-     "l": "https://www.infomoney.com.br/mundo/congresso-da-argentina-revoga-as-primarias-presidenciais-em-vitoria-para-milei/",
+     "t": "Senado aprova política nacional de economia circular; texto vai à sanção",
+     "l": "https://www.infomoney.com.br/politica/senado-aprova-politica-nacional-de-economia-circular-texto-vai-a-sancao/",
      "f": "InfoMoney",
-     "d": "2026-12-16T23:06:00+00:00"
+     "d": "2026-12-17T02:55:52+00:00"
     },
     {
-     "t": "Dólar sobe com visão de Fed duro, enquanto peso resiste à recessão técnica argentina",
-     "l": "https://www.infomoney.com.br/mercados/dolar-sobe-com-visao-de-fed-duro-enquanto-peso-resiste-a-recessao-tecnica-argentina/",
+     "t": "Senado aprova Desenrola 3 com compra de dívidas pela União; texto volta à Câmara",
+     "l": "https://www.infomoney.com.br/politica/senado-aprova-desenrola-3-com-compra-de-dividas-pela-uniao-texto-volta-a-camara/",
      "f": "InfoMoney",
-     "d": "2026-12-16T22:00:30+00:00"
+     "d": "2026-12-17T02:48:30+00:00"
     },
     {
-     "t": "Bradesco (BBDC4) aprova pagamento de R$ 3,9 bi em JCP a acionistas; confira condições",
-     "l": "https://www.infomoney.com.br/mercados/bradesco-bbdc4-aprova-pagamento-de-r-39-bi-em-jcp-a-acionistas-confira-condicoes/",
+     "t": "Simples: governo ameaça vetar aumento do teto para R$ 7 mi sem compensação fiscal",
+     "l": "https://www.infomoney.com.br/politica/simples-governo-ameaca-vetar-aumento-do-teto-para-r-7-mi-sem-compensacao-fiscal/",
      "f": "InfoMoney",
-     "d": "2026-12-16T21:57:08+00:00"
+     "d": "2026-12-17T02:45:15+00:00"
     },
     {
-     "t": "Cortar vale-alimentação com fim da escala 6×1 seria “mesquinharia”, diz Marinho",
-     "l": "https://www.infomoney.com.br/politica/cortar-vale-alimentacao-com-fim-da-escala-6x1-seria-mesquinharia-diz-marinho/",
+     "t": "“Quem será o próximo?”: disputa pela Casa Branca em 2028 começa sem favorito claro",
+     "l": "https://www.infomoney.com.br/business/global/quem-sera-o-proximo-disputa-pela-casa-branca-em-2028-comeca-sem-favorito-claro/",
      "f": "InfoMoney",
-     "d": "2026-12-16T21:55:37+00:00"
+     "d": "2026-12-17T02:11:31+00:00"
     },
     {
-     "t": "Preço do ouro em 2027 tende a permanecer estável, segundo WGC",
-     "l": "https://www.infomoney.com.br/mercados/preco-do-ouro-em-2027-tende-a-permanecer-estavel-segundo-wgc/",
+     "t": "Meta lança travas para adolescentes no Instagram e cobra o mesmo de TikTok e YouTube",
+     "l": "https://www.infomoney.com.br/business/global/meta-lanca-travas-para-adolescentes-no-instagram-e-cobra-o-mesmo-de-tiktok-e-youtube/",
      "f": "InfoMoney",
-     "d": "2026-12-16T21:54:30+00:00"
+     "d": "2026-12-17T02:07:56+00:00"
     },
     {
-     "t": "Bolsas de NY fecham em alta em recuperação parcial com impulso do setor de tecnologia",
-     "l": "https://www.infomoney.com.br/mercados/bolsas-de-ny-fecham-em-alta-em-recuperacao-parcial-com-impulso-do-setor-de-tecnologia/",
+     "t": "Câmara aprova punição a bancos que negarem conta a políticos; texto vai à sanção",
+     "l": "https://www.infomoney.com.br/politica/camara-aprova-punicao-a-bancos-que-negarem-conta-a-politicos-texto-vai-a-sancao/",
      "f": "InfoMoney",
-     "d": "2026-12-16T21:51:30+00:00"
+     "d": "2026-12-17T01:55:24+00:00"
     }
    ]
   }
