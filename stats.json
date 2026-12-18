@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-18T05:54:52+00:00",
+ "atualizado": "2026-12-18T13:22:44+00:00",
  "erros": 0,
  "periodos": {
   "hoje": {
@@ -7,14 +7,14 @@
    "/ativar": 0,
    "token-ativado": 0,
    "/zazzous-finance/manual.html": 0,
-   "/app": 0,
+   "/app": 2,
    "clique-instalar": 0,
    "app-instalado": 0,
    "resumo-enviar": 0,
    "clique-hotmart": 0,
-   "app-android": 0,
+   "app-android": 2,
    "app-pro": 0,
-   "TOTAL": 0
+   "TOTAL": 4
   },
   "week": {
    "/zazzous-finance/comprar.html": 1,
@@ -24,53 +24,53 @@
    "/app": 30,
    "clique-instalar": 0,
    "app-instalado": 0,
-   "resumo-enviar": 1,
+   "resumo-enviar": 0,
    "clique-hotmart": 0,
    "app-android": 30,
    "app-pro": 0,
-   "TOTAL": 72
+   "TOTAL": 71
   },
   "month": {
    "/zazzous-finance/comprar.html": 18,
    "/ativar": 43,
    "token-ativado": 14,
    "/zazzous-finance/manual.html": 42,
-   "/app": 76,
+   "/app": 78,
    "clique-instalar": 13,
    "app-instalado": 2,
    "resumo-enviar": 7,
    "clique-hotmart": 5,
-   "app-android": 49,
+   "app-android": 51,
    "app-pro": 0,
-   "TOTAL": 269
+   "TOTAL": 273
   },
   "year": {
    "/zazzous-finance/comprar.html": 18,
    "/ativar": 43,
    "token-ativado": 14,
    "/zazzous-finance/manual.html": 42,
-   "/app": 76,
+   "/app": 78,
    "clique-instalar": 13,
    "app-instalado": 2,
    "resumo-enviar": 7,
    "clique-hotmart": 5,
-   "app-android": 49,
+   "app-android": 51,
    "app-pro": 0,
-   "TOTAL": 269
+   "TOTAL": 273
   },
   "tudo": {
    "/zazzous-finance/comprar.html": 18,
    "/ativar": 43,
    "token-ativado": 14,
    "/zazzous-finance/manual.html": 42,
-   "/app": 76,
+   "/app": 78,
    "clique-instalar": 13,
    "app-instalado": 2,
    "resumo-enviar": 7,
    "clique-hotmart": 5,
-   "app-android": 49,
+   "app-android": 51,
    "app-pro": 0,
-   "TOTAL": 269
+   "TOTAL": 273
   }
  },
  "diario": {
@@ -175,9 +175,9 @@
    "total": 6
   },
   "2026-12-18": {
-   "app": 0,
+   "app": 2,
    "ativados": 0,
-   "total": 0
+   "total": 4
   }
  }
 }
