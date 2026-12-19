@@ -1,9 +1,45 @@
 {
- "atualizado": "2026-12-19T17:10:49+00:00",
+ "atualizado": "2026-12-19T21:22:52+00:00",
  "regioes": {
   "pt": {
    "nome": "Portugal",
    "itens": [
+    {
+     "t": "João Leão defende promulgação do OE 2027: \"Preferia garantia de estabilidade\"",
+     "l": "https://www.jornaldenegocios.pt/economia/detalhe/joao-leao-defende-promulgacao-do-oe-2027-preferia-garantia-de-estabilidade",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-19T21:00:00+00:00"
+    },
+    {
+     "t": "Xiaomi intensifica concorrência à Apple com Pro e Pro Max e antecipa “recorde de vendas”",
+     "l": "https://www.jornaldenegocios.pt/empresas/tecnologias/detalhe/xiaomi-intensifica-concorrencia-a-apple-com-pro-e-pro-max-e-antecipa-recorde-de-vendas",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-19T19:00:00+00:00"
+    },
+    {
+     "t": "ERC vai averiguar detenção de repórter de imagem da CMTV na via pública",
+     "l": "https://www.jornaldenegocios.pt/empresas/media/detalhe/erc-vai-averiguar-detencao-de-reporter-de-imagem-da-cmtv-na-via-publica",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-19T18:33:00+00:00"
+    },
+    {
+     "t": "Governo transfere 21 imóveis para dez municípios com investimento de 10 milhões",
+     "l": "https://www.jornaldenegocios.pt/economia/habitacao/detalhe/governo-transfere-21-imoveis-para-dez-municipios-com-investimento-de-10-milhoes",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-19T18:23:22+00:00"
+    },
+    {
+     "t": "Explicador: A estratégia para o turismo",
+     "l": "https://www.jornaldenegocios.pt/multimedia/explicadores/detalhe/explicador-a-estrategia-para-o-turismo",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-19T18:00:00+00:00"
+    },
+    {
+     "t": "Greve dos maquinistas da CP cancela 257 comboios até às 16:00",
+     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/greve-dos-maquinistas-da-cp-cancela-257-comboios-ate-as-16-00",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-19T17:41:01+00:00"
+    },
     {
      "t": "Banco da Coreia ameaça greve histórica contra mudança de sede para fora de Seul",
      "l": "https://www.jornaldenegocios.pt/empresas/banca---financas/detalhe/banco-da-coreia-ameaca-greve-historica-contra-mudanca-de-sede-para-fora-de-seul",
@@ -15,42 +51,6 @@
      "l": "https://www.jornaldenegocios.pt/empresas/turismo---lazer/detalhe/crescer-valorizar-promover-conheca-as-ambicoes-do-turismo-nacional-para-a-proxima-decada",
      "f": "Jornal de Negócios",
      "d": "2026-12-19T15:00:00+00:00"
-    },
-    {
-     "t": "Prazo para propostas na privatização da SATA Handling estendido até 29 janeiro",
-     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/prazo-para-propostas-na-privatizacao-da-sata-handling-estendido-ate-29-janeiro",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-19T14:58:15+00:00"
-    },
-    {
-     "t": "O G20 mudou de agenda. E as empresas?",
-     "l": "https://www.jornaldenegocios.pt/opiniao/detalhe/o-g20-mudou-de-agenda-e-as-empresas",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-19T14:00:00+00:00"
-    },
-    {
-     "t": "Do Retiro ao Ilha, a Madeira sempre à mesa",
-     "l": "https://www.jornaldenegocios.pt/weekend/gastronomia/detalhe/do-retiro-ao-ilha-a-madeira-sempre-a-mesa",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-19T13:00:00+00:00"
-    },
-    {
-     "t": "Greve dos maquinistas da CP suprime 147 comboios até às 10:00",
-     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/greve-dos-maquinistas-da-cp-suprime-147-comboios-ate-as-10-00",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-19T12:54:48+00:00"
-    },
-    {
-     "t": "Investigador deixa Google e adverte para risco de \"Chernobil da IA\"",
-     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/investigador-deixa-google-e-adverte-para-risco-de-chernobil-da-ia",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-19T11:54:46+00:00"
-    },
-    {
-     "t": "Aeronáutica do Texas investe 16,5 milhões em Viseu para construir aeronaves",
-     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/aeronautica-do-texas-investe-16-5-milhoes-em-viseu-para-construir-aeronaves",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-19T11:37:30+00:00"
     }
    ]
   },
@@ -58,52 +58,52 @@
    "nome": "Brasil",
    "itens": [
     {
-     "t": "De fracasso a objeto de desejo: Cybertruck usado dispara nos EUA após fim anunciado",
-     "l": "https://www.infomoney.com.br/business/de-fracasso-a-objeto-de-desejo-cybertruck-usado-dispara-nos-eua-apos-fim-anunciado/",
+     "t": "Desastre em mina na Índia leva à revisão de contrato com operadora e auditoria",
+     "l": "https://www.infomoney.com.br/mundo/desastre-em-mina-na-india-leva-a-revisao-de-contrato-com-operadora-e-auditoria/",
      "f": "InfoMoney",
-     "d": "2026-12-19T17:08:21+00:00"
+     "d": "2026-12-19T20:35:00+00:00"
     },
     {
-     "t": "STF aprova proposta que barra ‘pautas-bomba’ do Congresso",
-     "l": "https://www.infomoney.com.br/politica/stf-aprova-proposta-que-barra-pautas-bomba-do-congresso/",
+     "t": "Cantareira recebe em 7 dias o equivalente a 20 dias de captação",
+     "l": "https://www.infomoney.com.br/brasil/cantareira-recebe-em-7-dias-o-equivalente-a-20-dias-de-captacao/",
      "f": "InfoMoney",
-     "d": "2026-12-19T17:00:00+00:00"
+     "d": "2026-12-19T20:28:00+00:00"
     },
     {
-     "t": "Rei Charles III rompe tradição e questiona plano de extinguir Câmara dos Lordes",
-     "l": "https://www.infomoney.com.br/mundo/rei-charles-iii-rompe-tradicao-e-questiona-plano-de-extinguir-camara-dos-lordes/",
+     "t": "Show de Shakira em Salvador retoma venda de ingressos; veja quando",
+     "l": "https://www.infomoney.com.br/consumo/show-de-shakira-em-salvador-retoma-venda-de-ingressos-veja-quando/",
      "f": "InfoMoney",
-     "d": "2026-12-19T16:47:00+00:00"
+     "d": "2026-12-19T20:25:00+00:00"
     },
     {
-     "t": "Alencar Santana confirma convite de Lula para liderança do governo na Câmara",
-     "l": "https://www.infomoney.com.br/politica/alencar-santana-confirma-convite-de-lula-para-lideranca-do-governo-na-camara/",
+     "t": "Os argumentos das empresas para convencer o governo a adiar a reforma tributária",
+     "l": "https://www.infomoney.com.br/business/os-argumentos-das-empresas-para-convencer-o-governo-a-adiar-a-reforma-tributaria/",
      "f": "InfoMoney",
-     "d": "2026-12-19T16:35:00+00:00"
+     "d": "2026-12-19T20:15:00+00:00"
     },
     {
-     "t": "Número de mortos sobe para 50 na explosão em uma mina na Índia",
-     "l": "https://www.infomoney.com.br/mundo/numero-de-mortos-sobe-para-50-na-explosao-em-uma-mina-na-india/",
+     "t": "Governo propõe acordo para adiar novos impostos da reforma tributária para março",
+     "l": "https://www.infomoney.com.br/economia/governo-anuncia-acordo-para-adiar-novos-impostos-da-reforma-tributaria-para-marco/",
      "f": "InfoMoney",
-     "d": "2026-12-19T16:26:00+00:00"
+     "d": "2026-12-19T19:07:43+00:00"
     },
     {
-     "t": "Presidente da Romênia condena ataques russos a navios mercantes no Mar Negro",
-     "l": "https://www.infomoney.com.br/mundo/presidente-da-romenia-condena-ataques-russos-a-navios-mercantes-no-mar-negro/",
+     "t": "Gabriel Medina é tetracampeão mundial de surfe e fica atrás só de Kelly Slater",
+     "l": "https://www.infomoney.com.br/esportes/gabriel-medina-e-tetracampeao-mundial-de-surfe-e-fica-atras-so-de-kelly-slater/",
      "f": "InfoMoney",
-     "d": "2026-12-19T16:18:00+00:00"
+     "d": "2026-12-19T18:58:14+00:00"
     },
     {
-     "t": "Anthropic restringe uso do Claude para pesquisa de modelos de IA para evitar riscos",
-     "l": "https://www.infomoney.com.br/business/anthropic-restringe-uso-do-claude-para-pesquisa-de-modelos-de-ia-para-evitar-riscos/",
+     "t": "Ebola se aproxima de megacidade no Congo, e especialistas temem crise global",
+     "l": "https://www.infomoney.com.br/business/global/ebola-se-aproxima-de-megacidade-no-congo-e-especialistas-temem-crise-global/",
      "f": "InfoMoney",
-     "d": "2026-12-19T16:18:00+00:00"
+     "d": "2026-12-19T18:55:50+00:00"
     },
     {
-     "t": "Órgão regulador da Índia propõe restringir redes sociais para crianças",
-     "l": "https://www.infomoney.com.br/mundo/orgao-regulador-da-india-propoe-restringir-redes-sociais-para-criancas/",
+     "t": "EUA culpam espiões russos por explosões em fábrica na Sérvia, dizem fontes",
+     "l": "https://www.infomoney.com.br/business/global/eua-culpam-espioes-russos-por-explosoes-em-fabrica-na-servia-dizem-fontes/",
      "f": "InfoMoney",
-     "d": "2026-12-19T16:11:00+00:00"
+     "d": "2026-12-19T18:43:26+00:00"
     }
    ]
   }
