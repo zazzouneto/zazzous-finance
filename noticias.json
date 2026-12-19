@@ -1,56 +1,56 @@
 {
- "atualizado": "2026-12-19T05:17:39+00:00",
+ "atualizado": "2026-12-19T12:15:27+00:00",
  "regioes": {
   "pt": {
    "nome": "Portugal",
    "itens": [
     {
-     "t": "Luigi Mangione condenado a mais de 35 anos de prisão pelo assassinato do CEO da UnitedHealthcare",
-     "l": "https://www.jornaldenegocios.pt/economia/detalhe/luigi-mangione-condenado-a-mais-de-35-anos-de-prisao-pelo-assassinato-do-ceo-da-unitedhealthcare",
+     "t": "Investigador deixa Google e adverte para risco de \"Chernobil da IA\"",
+     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/investigador-deixa-google-e-adverte-para-risco-de-chernobil-da-ia",
      "f": "Jornal de Negócios",
-     "d": "2026-12-18T21:32:48+00:00"
+     "d": "2026-12-19T11:54:46+00:00"
     },
     {
-     "t": "Otimismo na IA resiste e volta a dar ganhos a Wall Street. Micron contraria e perde 6%",
-     "l": "https://www.jornaldenegocios.pt/mercados/bolsa/detalhe/otimismo-na-ia-resiste-e-volta-a-dar-ganhos-a-wall-street-micron-contraria-e-perde-6",
+     "t": "Aeronáutica do Texas investe 16,5 milhões em Viseu para construir aeronaves",
+     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/aeronautica-do-texas-investe-16-5-milhoes-em-viseu-para-construir-aeronaves",
      "f": "Jornal de Negócios",
-     "d": "2026-12-18T21:09:13+00:00"
+     "d": "2026-12-19T11:37:30+00:00"
     },
     {
-     "t": "Cibersegurança nacional registou mais 50% de incidentes do que em 2025",
-     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/ciberseguranca-nacional-registou-mais-50-de-incidentes-do-que-em-2025",
+     "t": "O poder económico dos brinquedos",
+     "l": "https://www.jornaldenegocios.pt/weekend/detalhe/o-poder-economico-dos-brinquedos",
      "f": "Jornal de Negócios",
-     "d": "2026-12-18T20:53:00+00:00"
+     "d": "2026-12-19T11:00:00+00:00"
     },
     {
-     "t": "Galp vai recorrer de condenação do Tribunal de Maputo ao pagamento de 150 milhões de euros",
-     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/galp-vai-recorrer-de-condenacao-do-tribunal-de-maputo-ao-pagamento-de-150-milhoes-de-euros",
+     "t": "Eurodeputados portugueses rejeitam proposta de orçamento da UE até 2034",
+     "l": "https://www.jornaldenegocios.pt/economia/detalhe/eurodeputados-portugueses-rejeitam-proposta-de-orcamento-da-ue-ate-2034",
      "f": "Jornal de Negócios",
-     "d": "2026-12-18T20:22:40+00:00"
+     "d": "2026-12-19T10:47:14+00:00"
     },
     {
-     "t": "Governo volta a reduzir desconto do ISP devido a provável queda nos preços do petróleo",
-     "l": "https://www.jornaldenegocios.pt/empresas/energia/detalhe/governo-volta-a-reduzir-desconto-do-isp-devido-a-provavel-queda-nos-precos-do-petroleo",
+     "t": "Preço do pão poderá ter aumentos pontuais em 2027, avisa setor",
+     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/preco-do-pao-podera-ter-aumentos-pontuais-em-2027-avisa-setor",
      "f": "Jornal de Negócios",
-     "d": "2026-12-18T20:15:00+00:00"
+     "d": "2026-12-19T10:28:09+00:00"
     },
     {
-     "t": "André Ventura vai ser submetido a cirurgia esta sexta-feira",
-     "l": "https://www.jornaldenegocios.pt/economia/detalhe/andre-ventura-vai-ser-submetido-a-cirurgia-esta-sexta-feira",
+     "t": "Liderança de Feijóo em Espanha ensombrada até 2030 por escolhas de Pedro Sánchez",
+     "l": "https://www.jornaldenegocios.pt/economia/politica/detalhe/lideranca-de-feijoo-em-espanha-ensombrada-ate-2030-por-escolhas-de-pedro-sanchez",
      "f": "Jornal de Negócios",
-     "d": "2026-12-18T19:49:00+00:00"
+     "d": "2026-12-19T10:00:00+00:00"
     },
     {
-     "t": "BE apresenta moção de censura a Moedas. Pede responsabilidades por acidente do elevador da Glória",
-     "l": "https://www.jornaldenegocios.pt/economia/autarquias/detalhe/be-apresenta-mocao-de-censura-a-moedas-pede-responsabilidades-por-acidente-do-elevador-da-gloria",
+     "t": "EUA: Maioria democrata aponta fim da guerra no Irão e reversão de cortes na saúde como prioridades",
+     "l": "https://www.jornaldenegocios.pt/economia/detalhe/eua-maioria-democrata-aponta-fim-da-guerra-no-irao-e-reversao-de-cortes-na-saude-como-prioridades",
      "f": "Jornal de Negócios",
-     "d": "2026-12-18T19:29:46+00:00"
+     "d": "2026-12-18T23:00:00+00:00"
     },
     {
-     "t": "Endesa conclui licenciamento ambiental do projeto de reconversão do Pego",
-     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/endesa-conclui-licenciamento-ambiental-do-projeto-de-reconversao-do-pego",
+     "t": "CCPJ e Sindicato dos Jornalistas condenam detenção de repórter da CMTV e exigem explicações à polícia",
+     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/ccpj-e-sindicato-dos-jornalistas-condenam-detencao-de-reporter-da-cmtv-e-exigem-explicacoes-a-policia",
      "f": "Jornal de Negócios",
-     "d": "2026-12-18T19:03:58+00:00"
+     "d": "2026-12-18T22:55:00+00:00"
     }
    ]
   },
@@ -58,52 +58,52 @@
    "nome": "Brasil",
    "itens": [
     {
-     "t": "Dia de Sorte: confira o resultado do concurso 1376 sorteado nesta sexta-feira (18)",
-     "l": "https://www.infomoney.com.br/consumo/dia-de-sorte-confira-o-resultado-do-concurso-1376-sorteado-nesta-sexta-feira-18/",
+     "t": "EUA planejam possível operação militar em Cuba, mas objetivo é incerto, diz CNN",
+     "l": "https://www.infomoney.com.br/mundo/eua-planejam-possivel-operacao-militar-em-cuba-mas-objetivo-e-incerto-diz-cnn/",
      "f": "InfoMoney",
-     "d": "2026-12-19T00:36:14+00:00"
+     "d": "2026-12-19T12:14:21+00:00"
     },
     {
-     "t": "Lotomania: confira o resultado do concurso 3013 sorteado nesta sexta-feira (18)",
-     "l": "https://www.infomoney.com.br/consumo/lotomania-confira-o-resultado-do-concurso-3013-sorteado-nesta-sexta-feira-18/",
+     "t": "Coreia do Norte abre reunião do partido e deve discutir reforço nuclear",
+     "l": "https://www.infomoney.com.br/mundo/coreia-do-norte-abre-reuniao-do-partido-e-deve-discutir-reforco-nuclear/",
      "f": "InfoMoney",
-     "d": "2026-12-19T00:17:43+00:00"
+     "d": "2026-12-19T12:11:58+00:00"
     },
     {
-     "t": "Quina hoje, concurso 7190: confira o resultado sorteado nesta sexta-feira (18)",
-     "l": "https://www.infomoney.com.br/consumo/quina-hoje-concurso-7190-confira-o-resultado-sorteado-nesta-sexta-feira-18/",
+     "t": "Shows de Shakira no Brasil: o que se sabe sobre risco de cancelamento e ingressos",
+     "l": "https://www.infomoney.com.br/consumo/shows-de-shakira-no-brasil-o-que-se-sabe-sobre-risco-de-cancelamento-e-ingressos/",
      "f": "InfoMoney",
-     "d": "2026-12-19T00:13:20+00:00"
+     "d": "2026-12-19T12:09:48+00:00"
     },
     {
-     "t": "Lotofácil hoje, concurso 3858: confira o resultado sorteado nesta sexta-feira (18)",
-     "l": "https://www.infomoney.com.br/consumo/lotofacil-hoje-concurso-3858-confira-o-resultado-sorteado-nesta-sexta-feira-18/",
+     "t": "Brasileirão 2027 terá menos estrangeiros e impedimento semiautomático em todo jogo",
+     "l": "https://www.infomoney.com.br/esportes/brasileirao-2027-tera-menos-estrangeiros-e-impedimento-semiautomatico-em-todo-jogo/",
      "f": "InfoMoney",
-     "d": "2026-12-19T00:10:54+00:00"
+     "d": "2026-12-19T12:06:15+00:00"
     },
     {
-     "t": "Bradesco escolhe Alexandre Glüher para presidir conselho após saída de Trabuco",
-     "l": "https://www.infomoney.com.br/business/bradesco-escolhe-alexandre-gluher-para-presidir-conselho-apos-saida-de-trabuco/",
+     "t": "Lula celebra filiação de Boulos ao PT, mas não confirma ministro no novo mandato",
+     "l": "https://www.infomoney.com.br/mercados/lula-celebra-filiacao-de-boulos-ao-pt-mas-nao-confirma-ministro-no-novo-mandato/",
      "f": "InfoMoney",
-     "d": "2026-12-18T22:47:07+00:00"
+     "d": "2026-12-19T12:01:33+00:00"
     },
     {
-     "t": "GM anuncia compra de fábrica no Ceará e investimento de R$ 1,4 bilhão",
-     "l": "https://www.infomoney.com.br/business/gm-anuncia-compra-de-fabrica-no-ceara-e-investimento-de-r-14-bilhao/",
+     "t": "AGU processa Meta e TikTok por anúncios de bets e cobra ao menos R$ 3,14 milhões",
+     "l": "https://www.infomoney.com.br/politica/agu-processa-meta-e-tiktok-por-anuncios-de-bets-e-cobra-ao-menos-r-314-milhoes/",
      "f": "InfoMoney",
-     "d": "2026-12-18T22:40:36+00:00"
+     "d": "2026-12-19T11:58:09+00:00"
     },
     {
-     "t": "Pesquisadores da OpenAI acertam só 51% das decisões importantes tomadas por IA",
-     "l": "https://www.infomoney.com.br/business/pesquisadores-da-openai-acertam-so-51-das-decisoes-importantes-tomadas-por-ia/",
+     "t": "Lula chama R$ 68 bi em emendas de ‘quase um assalto’ e fala em briga com Congresso",
+     "l": "https://www.infomoney.com.br/politica/lula-chama-r-68-bi-em-emendas-de-quase-um-assalto-e-fala-em-briga-com-congresso/",
      "f": "InfoMoney",
-     "d": "2026-12-18T22:38:55+00:00"
+     "d": "2026-12-19T11:55:35+00:00"
     },
     {
-     "t": "Trump diz que gostaria de demitir Lisa Cook, diretora do Fed",
-     "l": "https://www.infomoney.com.br/mundo/trump-diz-que-gostaria-de-demitir-lisa-cook-diretora-do-fed/",
+     "t": "Trump ameaça retirar tropas da Coreia do Sul e indica reunião com Kim Jong Un em 2027",
+     "l": "https://www.infomoney.com.br/mundo/trump-ameaca-retirar-tropas-da-coreia-do-sul-e-indica-reuniao-com-kim-jong-un-em-2027/",
      "f": "InfoMoney",
-     "d": "2026-12-18T22:36:00+00:00"
+     "d": "2026-12-19T11:52:34+00:00"
     }
    ]
   }
