@@ -1,9 +1,45 @@
 {
- "atualizado": "2026-12-24T01:29:44+00:00",
+ "atualizado": "2026-12-24T10:27:18+00:00",
  "regioes": {
   "pt": {
    "nome": "Portugal",
    "itens": [
+    {
+     "t": "Megaspeed vai ser acusada em Singapura no caso de desvio de 'chips' para a China",
+     "l": "https://www.jornaldenegocios.pt/empresas/tecnologias/detalhe/megaspeed-vai-ser-acusada-em-singapura-no-caso-de-desvio-de-chips-para-a-china",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-24T10:11:21+00:00"
+    },
+    {
+     "t": "Anthropic, SpaceX e SK Hynix: a tríade de mega-IPO que dominou os mercados em 2026",
+     "l": "https://www.jornaldenegocios.pt/mercados/bolsa/detalhe/anthropic-spacex-e-sk-hynix-a-triade-de-mega-ipo-que-dominou-os-mercados-em-2026",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-24T09:00:00+00:00"
+    },
+    {
+     "t": "Rio de Janeiro vai cobrar taxa de 3,31 euros por diária de turistas estrangeiros em 2027",
+     "l": "https://www.jornaldenegocios.pt/economia/detalhe/rio-de-janeiro-vai-cobrar-taxa-de-3-31-euros-por-diaria-de-turistas-estrangeiros-em-2027",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-24T08:48:46+00:00"
+    },
+    {
+     "t": "CGD diz que app e homebanking vão estar \"brevemente disponíveis\"",
+     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/cgd-diz-que-app-e-homebanking-vao-estar-brevemente-disponiveis",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-24T08:34:18+00:00"
+    },
+    {
+     "t": "Greves afetam recolha de lixo em Lisboa entre o Natal e o Ano Novo",
+     "l": "https://www.jornaldenegocios.pt/economia/detalhe/greves-afetam-recolha-de-lixo-em-lisboa-entre-o-natal-e-o-ano-novo",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-24T08:28:52+00:00"
+    },
+    {
+     "t": "Metro de Lisboa fecha hoje às 22:00 e só volta a abrir às 08:00",
+     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/metro-de-lisboa-fecha-hoje-as-22-00-e-so-volta-a-abrir-as-08-00",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-24T08:22:31+00:00"
+    },
     {
      "t": "EUA e China acordam prolongar por seis meses trégua na guerra comercial",
      "l": "https://www.jornaldenegocios.pt/economia/mundo/americas/detalhe/eua-e-china-acordam-prolongar-por-seis-meses-tregua-na-guerra-comercial",
@@ -15,42 +51,6 @@
      "l": "https://www.jornaldenegocios.pt/mercados/bolsa/detalhe/treguas-comerciais-entre-china-e-eua-levam-wall-street-ao-verde",
      "f": "Jornal de Negócios",
      "d": "2026-12-23T21:29:00+00:00"
-    },
-    {
-     "t": "Ciberataque na Ikea: fuga de dados pode ter afetado clientes em Portugal",
-     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/ciberataque-na-ikea-fuga-de-dados-pode-ter-afetado-clientes-em-portugal",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-23T21:05:27+00:00"
-    },
-    {
-     "t": "Suprimidos 359 comboios até às 19:00 devido à greve dos maquinistas",
-     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/suprimidos-359-comboios-ate-as-19-00-devido-a-greve-dos-maquinistas",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-23T20:49:31+00:00"
-    },
-    {
-     "t": "Greve no Duty Free com adesão até 65%. STHAA vai avançar com queixa na ACT",
-     "l": "https://www.jornaldenegocios.pt/empresas/transportes/detalhe/greve-no-duty-free-com-adesao-ate-65-sthaa-vai-avancar-com-queixa-na-act",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-23T20:43:25+00:00"
-    },
-    {
-     "t": "Endesa alvo de ciberataque. Dados pessoais não foram acedidos, diz empresa",
-     "l": "https://www.jornaldenegocios.pt/empresas/tecnologias/detalhe/endesa-alvo-de-ciberataque-dados-pessoais-nao-foram-acedidos-diz-empresa",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-23T20:28:35+00:00"
-    },
-    {
-     "t": "Comercializadores vão suportar dois terços dos custos da tarifa social de eletricidade em 2027",
-     "l": "https://www.jornaldenegocios.pt/empresas/energia/detalhe/comercializadores-vao-suportar-dois-tercos-dos-custos-da-tarifa-social-de-eletricidade-em-2027",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-23T19:50:48+00:00"
-    },
-    {
-     "t": "OE2027: IL diz que fiscalização sucessiva \"faz sentido\", mas avisa que \"incerteza mantém-se\"",
-     "l": "https://www.jornaldenegocios.pt/economia/detalhe/oe2027-il-diz-que-fiscalizacao-sucessiva-faz-sentido-mas-avisa-que-incerteza-mantem-se",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-23T18:55:13+00:00"
     }
    ]
   },
@@ -58,52 +58,52 @@
    "nome": "Brasil",
    "itens": [
     {
+     "t": "Da pejotização às emendas: os julgamentos que o STF deixou para 2027",
+     "l": "https://www.infomoney.com.br/politica/da-pejotizacao-as-emendas-os-julgamentos-que-o-stf-deixou-para-2027/",
+     "f": "InfoMoney",
+     "d": "2026-12-24T10:00:00+00:00"
+    },
+    {
+     "t": "O que ficou para 2027? Veja os projetos que o Congresso deixou pelo caminho",
+     "l": "https://www.infomoney.com.br/politica/o-que-ficou-para-2027-veja-os-projetos-que-o-congresso-deixou-pelo-caminho/",
+     "f": "InfoMoney",
+     "d": "2026-12-24T10:00:00+00:00"
+    },
+    {
+     "t": "Mapa da mina: quem controla os minerais do mundo?",
+     "l": "https://www.infomoney.com.br/mercados/mapa-da-mina-quem-controla-os-minerais-do-mundo/",
+     "f": "InfoMoney",
+     "d": "2026-12-24T09:00:00+00:00"
+    },
+    {
+     "t": "Buscas no Google por “não consigo pagar pela comida” dobraram sob Biden e Trump",
+     "l": "https://www.infomoney.com.br/business/global/buscas-no-google-por-nao-consigo-pagar-pela-comida-dobraram-sob-biden-e-trump/",
+     "f": "InfoMoney",
+     "d": "2026-12-24T08:00:00+00:00"
+    },
+    {
+     "t": "Veja como os Estados Unidos estão – na prática – governando a Venezuela",
+     "l": "https://www.infomoney.com.br/business/global/veja-como-os-estados-unidos-estao-na-pratica-governando-a-venezuela/",
+     "f": "InfoMoney",
+     "d": "2026-12-24T08:00:00+00:00"
+    },
+    {
+     "t": "Governo Espriella deixa de financiar espaço de memória do conflito com FARC",
+     "l": "https://www.infomoney.com.br/business/global/governo-espriella-deixa-de-financiar-espaco-de-memoria-do-conflito-com-farc/",
+     "f": "InfoMoney",
+     "d": "2026-12-24T08:00:00+00:00"
+    },
+    {
+     "t": "Ações de defesa em 2027: por que bancos e gestoras apostam no setor e como investir",
+     "l": "https://www.infomoney.com.br/onde-investir/acoes-de-defesa-em-2027-por-que-bancos-e-gestoras-apostam-no-setor-e-como-investir/",
+     "f": "InfoMoney",
+     "d": "2026-12-24T08:00:00+00:00"
+    },
+    {
      "t": "Dia de Sorte hoje: confira o resultado do concurso 1380 sorteado nesta 4º feira (23)",
      "l": "https://www.infomoney.com.br/consumo/dia-de-sorte-concurso-1380/",
      "f": "InfoMoney",
      "d": "2026-12-24T00:27:22+00:00"
-    },
-    {
-     "t": "+Milionária hoje, concurso 418: confira o resultado sorteado nesta 4º feira (23)",
-     "l": "https://www.infomoney.com.br/consumo/milionaria-concurso-418/",
-     "f": "InfoMoney",
-     "d": "2026-12-24T00:13:13+00:00"
-    },
-    {
-     "t": "Lotomania hoje: confira o resultado do concurso 3015 sorteado nesta 4ª feira (23)",
-     "l": "https://www.infomoney.com.br/consumo/lotomania-hoje-concurso-3015/",
-     "f": "InfoMoney",
-     "d": "2026-12-24T00:10:28+00:00"
-    },
-    {
-     "t": "Quina hoje, concurso 7194: confira o resultado sorteado nesta 4º feira (23)",
-     "l": "https://www.infomoney.com.br/mercados/quina-concurso-7194/",
-     "f": "InfoMoney",
-     "d": "2026-12-24T00:06:37+00:00"
-    },
-    {
-     "t": "Lotofácil hoje, concurso 3862: confira o resultado sorteado nesta 4ª feira (23)",
-     "l": "https://www.infomoney.com.br/mercados/lotofacil-concurso-3862/",
-     "f": "InfoMoney",
-     "d": "2026-12-24T00:04:16+00:00"
-    },
-    {
-     "t": "Rio entra em nível 5 de calor pela primeira vez; entenda o que isso significa",
-     "l": "https://www.infomoney.com.br/brasil/rio-entra-em-nivel-5-de-calor-pela-primeira-vez-entenda-o-que-isso-significa/",
-     "f": "InfoMoney",
-     "d": "2026-12-23T23:20:50+00:00"
-    },
-    {
-     "t": "Bessent anuncia que EUA e China concordaram em estender trégua comercial de Busan",
-     "l": "https://www.infomoney.com.br/politica/bessent-anuncia-que-eua-e-china-concordaram-em-estender-tregua-comercial-de-busan/",
-     "f": "InfoMoney",
-     "d": "2026-12-23T21:53:25+00:00"
-    },
-    {
-     "t": "Wall Street fecha em alta e Nasdaq avança 1% com dado de inflação e queda do petróleo",
-     "l": "https://www.infomoney.com.br/mercados/wall-street-fecha-em-alta-e-nasdaq-avanca-1-com-dado-de-inflacao-e-queda-do-petroleo/",
-     "f": "InfoMoney",
-     "d": "2026-12-23T21:52:09+00:00"
     }
    ]
   }
