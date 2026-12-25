@@ -1,9 +1,21 @@
 {
- "atualizado": "2026-12-25T01:21:54+00:00",
+ "atualizado": "2026-12-25T10:39:06+00:00",
  "regioes": {
   "pt": {
    "nome": "Portugal",
    "itens": [
+    {
+     "t": "Irão ameaça paralisar produção regional de petróleo e gás se for novamente atacado",
+     "l": "https://www.jornaldenegocios.pt/mercados/detalhe/irao-ameaca-paralisar-producao-regional-de-petroleo-e-gas-se-for-novamente-atacado",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-25T10:32:53+00:00"
+    },
+    {
+     "t": "Trabalhadores do handling da Ryanair começam hoje greve até final do ano",
+     "l": "https://www.jornaldenegocios.pt/empresas/transportes/aviacao/detalhe/trabalhadores-do-handling-da-ryanair-comecam-hoje-greve-ate-final-do-ano",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-25T10:28:00+00:00"
+    },
     {
      "t": "Conversas que marcaram 2026: Olhares sobre os paradoxos do nosso tempo",
      "l": "https://www.jornaldenegocios.pt/weekend/detalhe/conversas-que-marcaram-2026-olhares-sobre-os-paradoxos-do-nosso-tempo",
@@ -39,24 +51,48 @@
      "l": "https://www.jornaldenegocios.pt/economia/detalhe/ventura-pede-respeito-pela-matriz-cultural-portuguesa-em-mensagem-de-natal",
      "f": "Jornal de Negócios",
      "d": "2026-12-24T15:18:22+00:00"
-    },
-    {
-     "t": "Líder do PS critica \"frieza do Governo\" e promete lutar por IVA Zero",
-     "l": "https://www.jornaldenegocios.pt/economia/politica/detalhe/lider-do-ps-critica-frieza-do-governo-e-promete-lutar-por-iva-zero",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-24T14:52:36+00:00"
-    },
-    {
-     "t": "Wall Street soma ganhos com apoio das \"Sete Magníficas\" após trégua comercial entre Pequim e Washington",
-     "l": "https://www.jornaldenegocios.pt/mercados/bolsa/detalhe/wall-street-soma-ganhos-com-apoio-das-sete-magnificas-apos-tregua-comercial-entre-pequim-e-washington",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-24T14:48:58+00:00"
     }
    ]
   },
   "br": {
    "nome": "Brasil",
    "itens": [
+    {
+     "t": "Bolsa brasileira deve depender mais do capital estrangeiro em 2027; entenda os riscos",
+     "l": "https://www.infomoney.com.br/mercados/bolsa-brasileira-deve-depender-mais-do-capital-estrangeiro-em-2027-entenda-os-riscos/",
+     "f": "InfoMoney",
+     "d": "2026-12-25T10:00:00+00:00"
+    },
+    {
+     "t": "Lula terá um Congresso mais à direita: quais os riscos para 2027?",
+     "l": "https://www.infomoney.com.br/politica/lula-tera-um-congresso-mais-a-direita-quais-os-riscos-para-2027/",
+     "f": "InfoMoney",
+     "d": "2026-12-25T10:00:00+00:00"
+    },
+    {
+     "t": "Minério de ferro de alto teor: o que é e por que é estratégico?",
+     "l": "https://www.infomoney.com.br/mercados/minerio-de-ferro-de-alto-teor-o-que-e-e-por-que-e-estrategico/",
+     "f": "InfoMoney",
+     "d": "2026-12-25T09:00:00+00:00"
+    },
+    {
+     "t": "Novas restrições ao transporte de GNL russo no Ártico valem em 1º de janeiro",
+     "l": "https://www.infomoney.com.br/mundo/novas-restricoes-ao-transporte-de-gnl-russo-no-artico-valem-em-1o-de-janeiro/",
+     "f": "InfoMoney",
+     "d": "2026-12-25T08:00:00+00:00"
+    },
+    {
+     "t": "Empresas entram em 2027 com menos demanda, crédito caro e pressão sobre custos",
+     "l": "https://www.infomoney.com.br/business/empresas-entram-em-2027-com-menos-demanda-credito-caro-e-pressao-sobre-custos/",
+     "f": "InfoMoney",
+     "d": "2026-12-25T08:00:00+00:00"
+    },
+    {
+     "t": "Tesouro Selic, Bolsa ou exterior: onde investir R$ 1 mil em 2027?",
+     "l": "https://www.infomoney.com.br/onde-investir/tesouro-selic-bolsa-ou-exterior-onde-investir-r-1-mil-em-2027/",
+     "f": "InfoMoney",
+     "d": "2026-12-25T08:00:00+00:00"
+    },
     {
      "t": "Trump assina memorando para impedir a transferência de empregos qualificados",
      "l": "https://www.infomoney.com.br/mundo/trump-assina-memorando-para-impedir-a-transferencia-de-empregos-qualificados/",
@@ -68,42 +104,6 @@
      "l": "https://www.infomoney.com.br/brasil/desequilibrio-entre-os-extremos-diferenca-de-temperatura-entre-rj-e-cidade-da-russia/",
      "f": "InfoMoney",
      "d": "2026-12-24T21:00:00+00:00"
-    },
-    {
-     "t": "Lagos da Amazônia brasileira secam em meio à seca impulsionada pelo El Niño",
-     "l": "https://www.infomoney.com.br/brasil/lagos-da-amazonia-brasileira-secam-em-meio-a-seca-impulsionada-pelo-el-nino/",
-     "f": "InfoMoney",
-     "d": "2026-12-24T21:00:00+00:00"
-    },
-    {
-     "t": "Dia de Sorte: confira o resultado do concurso 1381 sorteado nesta 5ª feira (24)",
-     "l": "https://www.infomoney.com.br/consumo/dia-de-sorte-confira-o-resultado-do-concurso-1381-sorteado-nesta-5a-feira-24/",
-     "f": "InfoMoney",
-     "d": "2026-12-24T20:30:22+00:00"
-    },
-    {
-     "t": "Timemania hoje, concurso 2485: confira o resultado sorteado nesta quinta-feira (24)",
-     "l": "https://www.infomoney.com.br/consumo/timemania-hoje-concurso-2485-confira-o-resultado-sorteado-nesta-quinta-feira-24/",
-     "f": "InfoMoney",
-     "d": "2026-12-24T20:28:08+00:00"
-    },
-    {
-     "t": "Quina hoje, concurso 7195: confira o resultado sorteado nesta 5ª feira (24)",
-     "l": "https://www.infomoney.com.br/consumo/quina-hoje-concurso-7195-confira-o-resultado-sorteado-nesta-5a-feira-24/",
-     "f": "InfoMoney",
-     "d": "2026-12-24T20:23:05+00:00"
-    },
-    {
-     "t": "Lotofácil hoje, concurso 3863: confira o resultado sorteado nesta 5ª feira (24)",
-     "l": "https://www.infomoney.com.br/consumo/lotofacil-hoje-concurso-3863-confira-o-resultado-sorteado-nesta-5a-feira-24/",
-     "f": "InfoMoney",
-     "d": "2026-12-24T20:20:09+00:00"
-    },
-    {
-     "t": "Número de mortos em deslizamento de terra no sul do Peru sobe para 64",
-     "l": "https://www.infomoney.com.br/mundo/numero-de-mortos-em-deslizamento-de-terra-no-sul-do-peru-sobe-para-64/",
-     "f": "InfoMoney",
-     "d": "2026-12-24T20:09:10+00:00"
     }
    ]
   }
