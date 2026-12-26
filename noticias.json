@@ -1,9 +1,15 @@
 {
- "atualizado": "2026-12-26T01:13:21+00:00",
+ "atualizado": "2026-12-26T10:05:36+00:00",
  "regioes": {
   "pt": {
    "nome": "Portugal",
    "itens": [
+    {
+     "t": "China prevê caos se Trump promulgar restrições às exportações de semicondutores",
+     "l": "https://www.jornaldenegocios.pt/empresas/tecnologias/detalhe/china-preve-caos-se-trump-promulgar-restricoes-as-exportacoes-de-semicondutores",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-26T09:41:08+00:00"
+    },
     {
      "t": "PAN diz que Montenegro ficou aquém em \"mostrar caminho\" para o país (C/ÁUDIO)",
      "l": "https://www.jornaldenegocios.pt/economia/detalhe/pan-diz-que-montenegro-ficou-aquem-em-mostrar-caminho-para-o-pais-c-audio",
@@ -45,18 +51,48 @@
      "l": "https://www.jornaldenegocios.pt/economia/politica/detalhe/montenegro-aplaude-caminho-de-portugal-e-a-consolidacao-do-seu-lugar-no-mundo-esta-a-valer-a-pena",
      "f": "Jornal de Negócios",
      "d": "2026-12-25T21:04:00+00:00"
-    },
-    {
-     "t": "Michael Burry aposta na Broadcom e afasta-se da Nvidia",
-     "l": "https://www.jornaldenegocios.pt/mercados/bolsa/detalhe/michael-burry-aposta-na-broadcom-e-afasta-se-da-nvidia",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-25T16:31:59+00:00"
     }
    ]
   },
   "br": {
    "nome": "Brasil",
    "itens": [
+    {
+     "t": "O que a nova composição do Senado pode significar para o STF?",
+     "l": "https://www.infomoney.com.br/politica/o-que-a-nova-composicao-do-senado-pode-significar-para-o-stf/",
+     "f": "InfoMoney",
+     "d": "2026-12-26T10:00:00+00:00"
+    },
+    {
+     "t": "Reese Witherspoon diz que sua carreira “não seria possível” na era da IA",
+     "l": "https://www.infomoney.com.br/business/global/reese-witherspoon-diz-que-sua-carreira-nao-seria-possivel-na-era-da-ia/",
+     "f": "InfoMoney",
+     "d": "2026-12-26T08:00:00+00:00"
+    },
+    {
+     "t": "CDB de 100% do CDI vale a pena em 2027? Com IR nas letras, papel ganha força",
+     "l": "https://www.infomoney.com.br/onde-investir/cdb-de-100-do-cdi-vale-a-pena-em-2027-com-ir-nas-letras-papel-ganha-forca/",
+     "f": "InfoMoney",
+     "d": "2026-12-26T08:00:00+00:00"
+    },
+    {
+     "t": "Fim da escala 6×1 e pejotização devem marcar agenda trabalhista de 2027",
+     "l": "https://www.infomoney.com.br/minhas-financas/fim-da-escala-6x1-e-pejotizacao-devem-marcar-agenda-trabalhista-de-2027/",
+     "f": "InfoMoney",
+     "d": "2026-12-26T08:00:00+00:00"
+    },
+    {
+     "t": "Patrão o viu como rival e o demitiu; hoje ele fatura R$ 150 milhões com eventos",
+     "l": "https://www.infomoney.com.br/business/grupo-pleno-demissao-origem/",
+     "f": "InfoMoney",
+     "d": "2026-12-26T08:00:00+00:00"
+    },
+    {
+     "t": "Comprar imóvel em 2027: mais chance de negociar preço, mas juros seguem altos",
+     "l": "https://www.infomoney.com.br/minhas-financas/2027-sera-o-ano-para-comprar-seu-imovel-veja-o-que-esperar-dos-precos-e-juros/",
+     "f": "InfoMoney",
+     "d": "2026-12-26T08:00:00+00:00"
+    },
     {
      "t": "Da energia limpa às emissões: 5 boas notícias para o clima em 2026",
      "l": "https://www.infomoney.com.br/mundo/cinco-boas-noticias-clima-2026-energia-limpa-emissoes/",
@@ -68,42 +104,6 @@
      "l": "https://www.infomoney.com.br/brasil/natal-mais-quente-sao-paulo-recordes-calor/",
      "f": "InfoMoney",
      "d": "2026-12-25T20:25:38+00:00"
-    },
-    {
-     "t": "Rússia reabre ponte da Crimeia para carros durante trégua de Natal",
-     "l": "https://www.infomoney.com.br/mundo/russia-reabre-ponte-crimeia-carros-tregua-natal/",
-     "f": "InfoMoney",
-     "d": "2026-12-25T20:07:00+00:00"
-    },
-    {
-     "t": "Coreia do Sul investiga uso de IA em ataque que expôs dados de 860 mil viajantes",
-     "l": "https://www.infomoney.com.br/mundo/coreia-do-sul-ataque-cibernetico-ia-vazamento-dados-viajantes/",
-     "f": "InfoMoney",
-     "d": "2026-12-25T19:47:23+00:00"
-    },
-    {
-     "t": "Aos 6 anos, menino vê sua primeira grande árvore de Natal durante trégua na Ucrânia",
-     "l": "https://www.infomoney.com.br/mundo/tregua-ucrania-menino-primeira-grande-arvore-natal/",
-     "f": "InfoMoney",
-     "d": "2026-12-25T19:30:19+00:00"
-    },
-    {
-     "t": "Caso Master: Fachin avalia pedido da PGR para afastar Mendonça da relatoria",
-     "l": "https://www.infomoney.com.br/politica/caso-master-fachin-pgr-afastamento-mendonca-relatoria/",
-     "f": "InfoMoney",
-     "d": "2026-12-25T19:15:00+00:00"
-    },
-    {
-     "t": "China prepara mais estímulos para 2027 em meio a consumo fraco e tensão com os EUA",
-     "l": "https://www.infomoney.com.br/economia/china-estimulos-economia-2027-tensoes-eua-chips/",
-     "f": "InfoMoney",
-     "d": "2026-12-25T18:55:10+00:00"
-    },
-    {
-     "t": "Condenada à morte, ex-premiê de Bangladesh planeja voltar ao país na segunda",
-     "l": "https://www.infomoney.com.br/mundo/sheikh-hasina-ex-premie-bangladesh-retorno-pena-de-morte/",
-     "f": "InfoMoney",
-     "d": "2026-12-25T18:30:09+00:00"
     }
    ]
   }
