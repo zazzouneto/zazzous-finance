@@ -1,56 +1,56 @@
 {
- "atualizado": "2026-12-25T18:44:48+00:00",
+ "atualizado": "2026-12-26T01:13:21+00:00",
  "regioes": {
   "pt": {
    "nome": "Portugal",
    "itens": [
     {
+     "t": "PAN diz que Montenegro ficou aquém em \"mostrar caminho\" para o país (C/ÁUDIO)",
+     "l": "https://www.jornaldenegocios.pt/economia/detalhe/pan-diz-que-montenegro-ficou-aquem-em-mostrar-caminho-para-o-pais-c-audio",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-25T23:02:19+00:00"
+    },
+    {
+     "t": "Livre critica \"mensagem muito curtinha\" do PM com pouco sobre educação e saúde",
+     "l": "https://www.jornaldenegocios.pt/economia/detalhe/livre-critica-mensagem-muito-curtinha-do-pm-com-pouco-sobre-educacao-e-saude",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-25T22:39:07+00:00"
+    },
+    {
+     "t": "BE acusa Montenegro de fazer \"discurso pequenino face a um país grande\"",
+     "l": "https://www.jornaldenegocios.pt/economia/detalhe/be-acusa-montenegro-de-fazer-discurso-pequenino-face-a-um-pais-grande",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-25T22:34:00+00:00"
+    },
+    {
+     "t": "PSD diz que Montenegro revelou ligação à realidade dos portugueses",
+     "l": "https://www.jornaldenegocios.pt/economia/detalhe/psd-diz-que-montenegro-revelou-ligacao-a-realidade-dos-portugueses-c-audio",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-25T22:31:00+00:00"
+    },
+    {
+     "t": "PS acusa PM de fazer discurso de autoajuda \"deslocado da vida dos portugueses\"",
+     "l": "https://www.jornaldenegocios.pt/economia/detalhe/ps-acusa-pm-de-fazer-discurso-de-autoajuda-deslocado-da-vida-dos-portugueses",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-25T22:28:48+00:00"
+    },
+    {
+     "t": "CDS-PP destaca mensagem de Natal \"cautelosa, humilde e responsável\" de Montenegro",
+     "l": "https://www.jornaldenegocios.pt/economia/detalhe/cds-pp-destaca-mensagem-de-natal-cautelosa-humilde-e-responsavel-de-montenegro",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-25T22:26:08+00:00"
+    },
+    {
+     "t": "Montenegro aplaude caminho de Portugal e a consolidação do seu lugar no mundo. “Está a valer a pena”",
+     "l": "https://www.jornaldenegocios.pt/economia/politica/detalhe/montenegro-aplaude-caminho-de-portugal-e-a-consolidacao-do-seu-lugar-no-mundo-esta-a-valer-a-pena",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-25T21:04:00+00:00"
+    },
+    {
      "t": "Michael Burry aposta na Broadcom e afasta-se da Nvidia",
      "l": "https://www.jornaldenegocios.pt/mercados/bolsa/detalhe/michael-burry-aposta-na-broadcom-e-afasta-se-da-nvidia",
      "f": "Jornal de Negócios",
      "d": "2026-12-25T16:31:59+00:00"
-    },
-    {
-     "t": "Patriarca de Lisboa alerta para o aumento das situações de pobreza na capital",
-     "l": "https://www.jornaldenegocios.pt/economia/detalhe/patriarca-de-lisboa-alerta-para-o-aumento-das-situacoes-de-pobreza-na-capital",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-25T16:14:48+00:00"
-    },
-    {
-     "t": "Revista do Ano 2026",
-     "l": "https://www.jornaldenegocios.pt/multimedia/negocios-tv/detalhe/revista-do-ano-2026",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-25T15:00:00+00:00"
-    },
-    {
-     "t": "Revista do Ano 2026. Veja as escolhas do Negócios",
-     "l": "https://www.jornaldenegocios.pt/economia/detalhe/revista-do-ano-2026-veja-as-escolhas-do-negocios",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-25T15:00:00+00:00"
-    },
-    {
-     "t": "Luxo europeu regista pior ano bolsista da sua história",
-     "l": "https://www.jornaldenegocios.pt/mercados/bolsa/detalhe/luxo-europeu-regista-pior-ano-bolsista-da-sua-historia",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-25T13:18:19+00:00"
-    },
-    {
-     "t": "Anarec: Gasóleo deve subir 2 cêntimos e gasolina 1,5 cêntimos na próxima semana",
-     "l": "https://www.jornaldenegocios.pt/empresas/energia/detalhe/anarec-gasoleo-deve-subir-2-centimos-e-gasolina-1-5-centimos-na-proxima-semana",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-25T12:27:51+00:00"
-    },
-    {
-     "t": "Governo do Japão dá luz verde a orçamento com gastos recorde em defesa",
-     "l": "https://www.jornaldenegocios.pt/economia/defesa/detalhe/governo-do-japao-da-luz-verde-a-orcamento-com-gastos-recorde-em-defesa",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-25T11:31:22+00:00"
-    },
-    {
-     "t": "Papa Leão XIV reza pela \"paz no Natal\"",
-     "l": "https://www.jornaldenegocios.pt/economia/europa/invasao-da-ucrania/detalhe/papa-leao-xiv-reza-pela-paz-no-natal",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-25T11:21:15+00:00"
     }
    ]
   },
@@ -58,52 +58,52 @@
    "nome": "Brasil",
    "itens": [
     {
+     "t": "Da energia limpa às emissões: 5 boas notícias para o clima em 2026",
+     "l": "https://www.infomoney.com.br/mundo/cinco-boas-noticias-clima-2026-energia-limpa-emissoes/",
+     "f": "InfoMoney",
+     "d": "2026-12-25T20:47:00+00:00"
+    },
+    {
+     "t": "Natal mais quente em 83 anos: por que São Paulo vem batendo recordes de calor?",
+     "l": "https://www.infomoney.com.br/brasil/natal-mais-quente-sao-paulo-recordes-calor/",
+     "f": "InfoMoney",
+     "d": "2026-12-25T20:25:38+00:00"
+    },
+    {
+     "t": "Rússia reabre ponte da Crimeia para carros durante trégua de Natal",
+     "l": "https://www.infomoney.com.br/mundo/russia-reabre-ponte-crimeia-carros-tregua-natal/",
+     "f": "InfoMoney",
+     "d": "2026-12-25T20:07:00+00:00"
+    },
+    {
+     "t": "Coreia do Sul investiga uso de IA em ataque que expôs dados de 860 mil viajantes",
+     "l": "https://www.infomoney.com.br/mundo/coreia-do-sul-ataque-cibernetico-ia-vazamento-dados-viajantes/",
+     "f": "InfoMoney",
+     "d": "2026-12-25T19:47:23+00:00"
+    },
+    {
+     "t": "Aos 6 anos, menino vê sua primeira grande árvore de Natal durante trégua na Ucrânia",
+     "l": "https://www.infomoney.com.br/mundo/tregua-ucrania-menino-primeira-grande-arvore-natal/",
+     "f": "InfoMoney",
+     "d": "2026-12-25T19:30:19+00:00"
+    },
+    {
+     "t": "Caso Master: Fachin avalia pedido da PGR para afastar Mendonça da relatoria",
+     "l": "https://www.infomoney.com.br/politica/caso-master-fachin-pgr-afastamento-mendonca-relatoria/",
+     "f": "InfoMoney",
+     "d": "2026-12-25T19:15:00+00:00"
+    },
+    {
+     "t": "China prepara mais estímulos para 2027 em meio a consumo fraco e tensão com os EUA",
+     "l": "https://www.infomoney.com.br/economia/china-estimulos-economia-2027-tensoes-eua-chips/",
+     "f": "InfoMoney",
+     "d": "2026-12-25T18:55:10+00:00"
+    },
+    {
      "t": "Condenada à morte, ex-premiê de Bangladesh planeja voltar ao país na segunda",
      "l": "https://www.infomoney.com.br/mundo/sheikh-hasina-ex-premie-bangladesh-retorno-pena-de-morte/",
      "f": "InfoMoney",
      "d": "2026-12-25T18:30:09+00:00"
-    },
-    {
-     "t": "Novo tarifaço de Trump mira a cadeia produtiva do aço; entenda a medida",
-     "l": "https://www.infomoney.com.br/mundo/trump-tarifa-100-carvao-antracito-importacao-eua/",
-     "f": "InfoMoney",
-     "d": "2026-12-25T18:10:00+00:00"
-    },
-    {
-     "t": "Na era da IA, rei Charles faz alerta de Natal: tecnologia não deve ofuscar humanidade",
-     "l": "https://www.infomoney.com.br/mundo/rei-charles-mensagem-natal-inteligencia-artificial-humanidade/",
-     "f": "InfoMoney",
-     "d": "2026-12-25T17:52:26+00:00"
-    },
-    {
-     "t": "Congresso chega ao fim da legislatura com 32% de avaliação negativa, diz Datafolha",
-     "l": "https://www.infomoney.com.br/politica/avaliacao-negativa-congresso-datafolha-dezembro-2026/",
-     "f": "InfoMoney",
-     "d": "2026-12-25T17:45:20+00:00"
-    },
-    {
-     "t": "Calor recorde em SP pressiona abastecimento, e Sabesp mobiliza caminhões-pipa",
-     "l": "https://www.infomoney.com.br/brasil/calor-recorde-sp-sabesp-economia-agua-caminhoes-pipa/",
-     "f": "InfoMoney",
-     "d": "2026-12-25T17:25:46+00:00"
-    },
-    {
-     "t": "DF sanciona lei para reestruturar BRB; entenda como funcionará a nova estatal",
-     "l": "https://www.infomoney.com.br/politica/brb-df-sanciona-lei-criacao-estatal-reestruturacao/",
-     "f": "InfoMoney",
-     "d": "2026-12-25T17:25:00+00:00"
-    },
-    {
-     "t": "Irã classifica marinha australiana como “organização terrorista” em medida recíproca",
-     "l": "https://www.infomoney.com.br/mundo/ira-classifica-marinha-australiana-como-organizacao-terrorista-em-medida-reciproca/",
-     "f": "InfoMoney",
-     "d": "2026-12-25T17:15:00+00:00"
-    },
-    {
-     "t": "BBAS3: quanto renderam R$ 10 mil investidos no Banco do Brasil em janeiro de 2026?",
-     "l": "https://www.infomoney.com.br/mercados/bbas3-quanto-renderam-r-10-mil-investidos-no-banco-do-brasil-em-janeiro-de-2026/",
-     "f": "InfoMoney",
-     "d": "2026-12-25T17:00:00+00:00"
     }
    ]
   }
