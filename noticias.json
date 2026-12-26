@@ -1,9 +1,21 @@
 {
- "atualizado": "2026-12-26T17:41:24+00:00",
+ "atualizado": "2026-12-26T21:53:34+00:00",
  "regioes": {
   "pt": {
    "nome": "Portugal",
    "itens": [
+    {
+     "t": "BMW vai ter de chamar até dois milhões de veículos à oficina devido a problema técnico",
+     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/bmw-vai-ter-de-chamar-ate-dois-milhoes-de-veiculos-a-oficina-devido-a-problema-tecnico",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-26T19:07:40+00:00"
+    },
+    {
+     "t": "Venda da TAP à Lufthansa, Estado na REN e Lego em Estarreja. Os negócios que marcaram o ano em Portugal",
+     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/venda-da-tap-a-lufthansa-estado-na-ren-e-lego-em-estarreja-os-negocios-que-marcaram-o-ano-em-portugal",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-26T18:00:00+00:00"
+    },
     {
      "t": "Zelensky alerta para ataque russo de grande escala até ao final do ano",
      "l": "https://www.jornaldenegocios.pt/economia/europa/invasao-da-ucrania/detalhe/zelensky-alerta-para-ataque-russo-de-grande-escala-ate-ao-final-do-ano",
@@ -39,18 +51,6 @@
      "l": "https://www.jornaldenegocios.pt/economia/detalhe/pcp-acusa-montenegro-de-narrativa-efabulada-distante-do-pais-real",
      "f": "Jornal de Negócios",
      "d": "2026-12-26T11:09:35+00:00"
-    },
-    {
-     "t": "Rússia confirma retoma das hostilidades com ataque a Kiev após trégua",
-     "l": "https://www.jornaldenegocios.pt/economia/europa/invasao-da-ucrania/detalhe/russia-confirma-retoma-das-hostilidades-com-ataque-a-kiev-apos-tregua",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-26T11:02:08+00:00"
-    },
-    {
-     "t": "Imobiliárias atentas a ciberataques mas pedem apoios do Governo",
-     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/imobiliarias-atentas-a-ciberataques-mas-pedem-apoios-do-governo",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-26T10:48:00+00:00"
     }
    ]
   },
@@ -58,52 +58,52 @@
    "nome": "Brasil",
    "itens": [
     {
-     "t": "Da guerra de preços à inovação: os bastidores da transformação da Seara",
-     "l": "https://www.infomoney.com.br/business/seara-jbs-transformacao-estrategia-inovacao/",
+     "t": "Rio Grande do Sul registra as maiores temperaturas do País por 2 dias consecutivos",
+     "l": "https://www.infomoney.com.br/brasil/rio-grande-do-sul-registra-as-maiores-temperaturas-do-pais-por-2-dias-consecutivos/",
      "f": "InfoMoney",
-     "d": "2026-12-26T16:22:05+00:00"
+     "d": "2026-12-26T21:49:56+00:00"
     },
     {
-     "t": "Cetesb aponta que 30,8% das praias do litoral paulista estão impróprias para o banho",
-     "l": "https://www.infomoney.com.br/brasil/cetesb-aponta-que-308-das-praias-do-litoral-paulista-estao-improprias-para-o-banho/",
+     "t": "Lula diz que Neymar é único craque do Brasil e detona nível atual da seleção",
+     "l": "https://www.infomoney.com.br/politica/lula-diz-que-neymar-e-unico-craque-do-brasil-e-detona-nivel-atual-da-selecao/",
      "f": "InfoMoney",
-     "d": "2026-12-26T16:16:58+00:00"
+     "d": "2026-12-26T20:34:05+00:00"
     },
     {
-     "t": "Alckmin diz que Mercosul não morreu e defende fortalecimento do bloco",
-     "l": "https://www.infomoney.com.br/politica/alckmin-diz-que-mercosul-nao-morreu-e-defende-fortalecimento-do-bloco/",
+     "t": "Lula retorna a Davos após 20 anos para defender multilateralismo",
+     "l": "https://www.infomoney.com.br/politica/lula-retorna-a-davos-apos-20-anos-para-defender-multilateralismo/",
      "f": "InfoMoney",
-     "d": "2026-12-26T16:15:00+00:00"
+     "d": "2026-12-26T20:04:44+00:00"
     },
     {
-     "t": "O mais novo luxo nas pistas: neve feita com água de esgoto tratada",
-     "l": "https://www.infomoney.com.br/business/o-mais-novo-luxo-nas-pistas-neve-feita-com-agua-de-esgoto-tratada/",
+     "t": "Cidade de São Paulo bate recorde de calor neste sábado com 37,2º",
+     "l": "https://www.infomoney.com.br/brasil/cidade-de-sao-paulo-bate-recorde-de-calor-neste-sabado-com-372o/",
      "f": "InfoMoney",
-     "d": "2026-12-26T16:06:24+00:00"
+     "d": "2026-12-26T19:41:17+00:00"
     },
     {
-     "t": "Lula anuncia Kassab no Ministério das Cidades, mas guarda outros nomes",
-     "l": "https://www.infomoney.com.br/politica/lula-anuncia-kassab-no-ministerio-das-cidades-mas-guarda-outros-nomes/",
+     "t": "Rio Paraguai bate recorde histórico, provoca enchente e desaloja moradores",
+     "l": "https://www.infomoney.com.br/mundo/rio-paraguai-bate-recorde-historico-provoca-enchente-e-desaloja-moradores/",
      "f": "InfoMoney",
-     "d": "2026-12-26T15:58:00+00:00"
+     "d": "2026-12-26T19:33:46+00:00"
     },
     {
-     "t": "Lula: Quero, no mínimo, fazer o Brasil voltar a investir 21% do PIB em crescimento",
-     "l": "https://www.infomoney.com.br/politica/lula-quero-no-minimo-fazer-o-brasil-voltar-a-investir-21-do-pib-em-crescimento/",
+     "t": "Vizinho que ajudou resgatar vítimas de incêndio em SC teve 26% do corpo queimado",
+     "l": "https://www.infomoney.com.br/brasil/vizinho-que-ajudou-resgatar-vitimas-de-incendio-em-sc-teve-26-do-corpo-queimado/",
      "f": "InfoMoney",
-     "d": "2026-12-26T15:53:00+00:00"
+     "d": "2026-12-26T19:21:57+00:00"
     },
     {
-     "t": "Alckmin sinaliza que Coaf deve ficar na Fazenda ou no BC, e não na Segurança Pública",
-     "l": "https://www.infomoney.com.br/politica/alckmin-sinaliza-que-coaf-deve-ficar-na-fazenda-ou-no-bc-e-nao-na-seguranca-publica/",
+     "t": "Dois atletas do Palmeiras concorrem contra Messi no Rei da América; veja finalistas",
+     "l": "https://www.infomoney.com.br/esportes/dois-atletas-do-palmeiras-concorrem-contra-messi-no-rei-da-america-veja-finalistas/",
      "f": "InfoMoney",
-     "d": "2026-12-26T15:50:00+00:00"
+     "d": "2026-12-26T19:18:47+00:00"
     },
     {
-     "t": "Incêndio em SC: Lula diz em live que Ministério do Idoso fiscalizará casas de repouso",
-     "l": "https://www.infomoney.com.br/politica/incendio-em-sc-lula-diz-em-live-que-ministerio-do-idoso-fiscalizara-casas-de-repouso/",
+     "t": "Paquistão fecha as operações da Al Jazeera por cobertura de ataque à mina da Barrick",
+     "l": "https://www.infomoney.com.br/mundo/paquistao-fecha-as-operacoes-da-al-jazeera-por-cobertura-de-ataque-a-mina-da-barrick/",
      "f": "InfoMoney",
-     "d": "2026-12-26T15:46:05+00:00"
+     "d": "2026-12-26T19:09:35+00:00"
     }
    ]
   }
