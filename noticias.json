@@ -1,56 +1,56 @@
 {
- "atualizado": "2026-12-26T10:05:36+00:00",
+ "atualizado": "2026-12-26T17:41:24+00:00",
  "regioes": {
   "pt": {
    "nome": "Portugal",
    "itens": [
     {
-     "t": "China prevê caos se Trump promulgar restrições às exportações de semicondutores",
-     "l": "https://www.jornaldenegocios.pt/empresas/tecnologias/detalhe/china-preve-caos-se-trump-promulgar-restricoes-as-exportacoes-de-semicondutores",
+     "t": "Zelensky alerta para ataque russo de grande escala até ao final do ano",
+     "l": "https://www.jornaldenegocios.pt/economia/europa/invasao-da-ucrania/detalhe/zelensky-alerta-para-ataque-russo-de-grande-escala-ate-ao-final-do-ano",
      "f": "Jornal de Negócios",
-     "d": "2026-12-26T09:41:08+00:00"
+     "d": "2026-12-26T16:25:22+00:00"
     },
     {
-     "t": "PAN diz que Montenegro ficou aquém em \"mostrar caminho\" para o país (C/ÁUDIO)",
-     "l": "https://www.jornaldenegocios.pt/economia/detalhe/pan-diz-que-montenegro-ficou-aquem-em-mostrar-caminho-para-o-pais-c-audio",
+     "t": "Ascensão e queda de uma estrela. Nvidia tem pior ano desde crise das dotcom",
+     "l": "https://www.jornaldenegocios.pt/mercados/bolsa/detalhe/ascensao-e-queda-de-uma-estrela-nvidia-tem-pior-ano-desde-crise-das-dotcom",
      "f": "Jornal de Negócios",
-     "d": "2026-12-25T23:02:19+00:00"
+     "d": "2026-12-26T15:00:00+00:00"
     },
     {
-     "t": "Livre critica \"mensagem muito curtinha\" do PM com pouco sobre educação e saúde",
-     "l": "https://www.jornaldenegocios.pt/economia/detalhe/livre-critica-mensagem-muito-curtinha-do-pm-com-pouco-sobre-educacao-e-saude",
+     "t": "Sindicato acusa Ryanair de \"conviver mal com lei\" e denuncia ilegalidades nos serviços mínimos",
+     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/sindicato-acusa-ryanair-de-conviver-mal-com-lei-e-denuncia-ilegalidades-nos-servicos-minimos",
      "f": "Jornal de Negócios",
-     "d": "2026-12-25T22:39:07+00:00"
+     "d": "2026-12-26T14:39:11+00:00"
     },
     {
-     "t": "BE acusa Montenegro de fazer \"discurso pequenino face a um país grande\"",
-     "l": "https://www.jornaldenegocios.pt/economia/detalhe/be-acusa-montenegro-de-fazer-discurso-pequenino-face-a-um-pais-grande",
+     "t": "Filhos do Sado: conversas à volta da caldeirada",
+     "l": "https://www.jornaldenegocios.pt/weekend/gastronomia/detalhe/filhos-do-sado-conversas-a-volta-da-caldeirada",
      "f": "Jornal de Negócios",
-     "d": "2026-12-25T22:34:00+00:00"
+     "d": "2026-12-26T13:00:00+00:00"
     },
     {
-     "t": "PSD diz que Montenegro revelou ligação à realidade dos portugueses",
-     "l": "https://www.jornaldenegocios.pt/economia/detalhe/psd-diz-que-montenegro-revelou-ligacao-a-realidade-dos-portugueses-c-audio",
+     "t": "CEO da Rheinmetall perde mais de quatro milhões de euros com ações da própria empresa",
+     "l": "https://www.jornaldenegocios.pt/mercados/detalhe/ceo-da-rheinmetall-perde-mais-de-quatro-milhoes-de-euros-com-acoes-da-propria-empresa",
      "f": "Jornal de Negócios",
-     "d": "2026-12-25T22:31:00+00:00"
+     "d": "2026-12-26T12:00:00+00:00"
     },
     {
-     "t": "PS acusa PM de fazer discurso de autoajuda \"deslocado da vida dos portugueses\"",
-     "l": "https://www.jornaldenegocios.pt/economia/detalhe/ps-acusa-pm-de-fazer-discurso-de-autoajuda-deslocado-da-vida-dos-portugueses",
+     "t": "PCP acusa Montenegro de \"narrativa efabulada\" distante do \"país real\"",
+     "l": "https://www.jornaldenegocios.pt/economia/detalhe/pcp-acusa-montenegro-de-narrativa-efabulada-distante-do-pais-real",
      "f": "Jornal de Negócios",
-     "d": "2026-12-25T22:28:48+00:00"
+     "d": "2026-12-26T11:09:35+00:00"
     },
     {
-     "t": "CDS-PP destaca mensagem de Natal \"cautelosa, humilde e responsável\" de Montenegro",
-     "l": "https://www.jornaldenegocios.pt/economia/detalhe/cds-pp-destaca-mensagem-de-natal-cautelosa-humilde-e-responsavel-de-montenegro",
+     "t": "Rússia confirma retoma das hostilidades com ataque a Kiev após trégua",
+     "l": "https://www.jornaldenegocios.pt/economia/europa/invasao-da-ucrania/detalhe/russia-confirma-retoma-das-hostilidades-com-ataque-a-kiev-apos-tregua",
      "f": "Jornal de Negócios",
-     "d": "2026-12-25T22:26:08+00:00"
+     "d": "2026-12-26T11:02:08+00:00"
     },
     {
-     "t": "Montenegro aplaude caminho de Portugal e a consolidação do seu lugar no mundo. “Está a valer a pena”",
-     "l": "https://www.jornaldenegocios.pt/economia/politica/detalhe/montenegro-aplaude-caminho-de-portugal-e-a-consolidacao-do-seu-lugar-no-mundo-esta-a-valer-a-pena",
+     "t": "Imobiliárias atentas a ciberataques mas pedem apoios do Governo",
+     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/imobiliarias-atentas-a-ciberataques-mas-pedem-apoios-do-governo",
      "f": "Jornal de Negócios",
-     "d": "2026-12-25T21:04:00+00:00"
+     "d": "2026-12-26T10:48:00+00:00"
     }
    ]
   },
@@ -58,52 +58,52 @@
    "nome": "Brasil",
    "itens": [
     {
-     "t": "O que a nova composição do Senado pode significar para o STF?",
-     "l": "https://www.infomoney.com.br/politica/o-que-a-nova-composicao-do-senado-pode-significar-para-o-stf/",
+     "t": "Da guerra de preços à inovação: os bastidores da transformação da Seara",
+     "l": "https://www.infomoney.com.br/business/seara-jbs-transformacao-estrategia-inovacao/",
      "f": "InfoMoney",
-     "d": "2026-12-26T10:00:00+00:00"
+     "d": "2026-12-26T16:22:05+00:00"
     },
     {
-     "t": "Reese Witherspoon diz que sua carreira “não seria possível” na era da IA",
-     "l": "https://www.infomoney.com.br/business/global/reese-witherspoon-diz-que-sua-carreira-nao-seria-possivel-na-era-da-ia/",
+     "t": "Cetesb aponta que 30,8% das praias do litoral paulista estão impróprias para o banho",
+     "l": "https://www.infomoney.com.br/brasil/cetesb-aponta-que-308-das-praias-do-litoral-paulista-estao-improprias-para-o-banho/",
      "f": "InfoMoney",
-     "d": "2026-12-26T08:00:00+00:00"
+     "d": "2026-12-26T16:16:58+00:00"
     },
     {
-     "t": "CDB de 100% do CDI vale a pena em 2027? Com IR nas letras, papel ganha força",
-     "l": "https://www.infomoney.com.br/onde-investir/cdb-de-100-do-cdi-vale-a-pena-em-2027-com-ir-nas-letras-papel-ganha-forca/",
+     "t": "Alckmin diz que Mercosul não morreu e defende fortalecimento do bloco",
+     "l": "https://www.infomoney.com.br/politica/alckmin-diz-que-mercosul-nao-morreu-e-defende-fortalecimento-do-bloco/",
      "f": "InfoMoney",
-     "d": "2026-12-26T08:00:00+00:00"
+     "d": "2026-12-26T16:15:00+00:00"
     },
     {
-     "t": "Fim da escala 6×1 e pejotização devem marcar agenda trabalhista de 2027",
-     "l": "https://www.infomoney.com.br/minhas-financas/fim-da-escala-6x1-e-pejotizacao-devem-marcar-agenda-trabalhista-de-2027/",
+     "t": "O mais novo luxo nas pistas: neve feita com água de esgoto tratada",
+     "l": "https://www.infomoney.com.br/business/o-mais-novo-luxo-nas-pistas-neve-feita-com-agua-de-esgoto-tratada/",
      "f": "InfoMoney",
-     "d": "2026-12-26T08:00:00+00:00"
+     "d": "2026-12-26T16:06:24+00:00"
     },
     {
-     "t": "Patrão o viu como rival e o demitiu; hoje ele fatura R$ 150 milhões com eventos",
-     "l": "https://www.infomoney.com.br/business/grupo-pleno-demissao-origem/",
+     "t": "Lula anuncia Kassab no Ministério das Cidades, mas guarda outros nomes",
+     "l": "https://www.infomoney.com.br/politica/lula-anuncia-kassab-no-ministerio-das-cidades-mas-guarda-outros-nomes/",
      "f": "InfoMoney",
-     "d": "2026-12-26T08:00:00+00:00"
+     "d": "2026-12-26T15:58:00+00:00"
     },
     {
-     "t": "Comprar imóvel em 2027: mais chance de negociar preço, mas juros seguem altos",
-     "l": "https://www.infomoney.com.br/minhas-financas/2027-sera-o-ano-para-comprar-seu-imovel-veja-o-que-esperar-dos-precos-e-juros/",
+     "t": "Lula: Quero, no mínimo, fazer o Brasil voltar a investir 21% do PIB em crescimento",
+     "l": "https://www.infomoney.com.br/politica/lula-quero-no-minimo-fazer-o-brasil-voltar-a-investir-21-do-pib-em-crescimento/",
      "f": "InfoMoney",
-     "d": "2026-12-26T08:00:00+00:00"
+     "d": "2026-12-26T15:53:00+00:00"
     },
     {
-     "t": "Da energia limpa às emissões: 5 boas notícias para o clima em 2026",
-     "l": "https://www.infomoney.com.br/mundo/cinco-boas-noticias-clima-2026-energia-limpa-emissoes/",
+     "t": "Alckmin sinaliza que Coaf deve ficar na Fazenda ou no BC, e não na Segurança Pública",
+     "l": "https://www.infomoney.com.br/politica/alckmin-sinaliza-que-coaf-deve-ficar-na-fazenda-ou-no-bc-e-nao-na-seguranca-publica/",
      "f": "InfoMoney",
-     "d": "2026-12-25T20:47:00+00:00"
+     "d": "2026-12-26T15:50:00+00:00"
     },
     {
-     "t": "Natal mais quente em 83 anos: por que São Paulo vem batendo recordes de calor?",
-     "l": "https://www.infomoney.com.br/brasil/natal-mais-quente-sao-paulo-recordes-calor/",
+     "t": "Incêndio em SC: Lula diz em live que Ministério do Idoso fiscalizará casas de repouso",
+     "l": "https://www.infomoney.com.br/politica/incendio-em-sc-lula-diz-em-live-que-ministerio-do-idoso-fiscalizara-casas-de-repouso/",
      "f": "InfoMoney",
-     "d": "2026-12-25T20:25:38+00:00"
+     "d": "2026-12-26T15:46:05+00:00"
     }
    ]
   }
