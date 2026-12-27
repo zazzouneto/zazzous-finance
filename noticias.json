@@ -1,9 +1,45 @@
 {
- "atualizado": "2026-12-27T05:49:55+00:00",
+ "atualizado": "2026-12-27T13:23:48+00:00",
  "regioes": {
   "pt": {
    "nome": "Portugal",
    "itens": [
+    {
+     "t": "Os portugueses na Guerra Civil de Espanha",
+     "l": "https://www.jornaldenegocios.pt/weekend/livros/detalhe/os-portugueses-na-guerra-civil-de-espanha",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-27T13:00:00+00:00"
+    },
+    {
+     "t": "Cultura & Estado",
+     "l": "https://www.jornaldenegocios.pt/opiniao/colunistas/manuel-falcao/detalhe/cultura-estado",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-27T12:30:00+00:00"
+    },
+    {
+     "t": "Pelo menos 100 manifestantes detidos em protestos violentos em Telavive",
+     "l": "https://www.jornaldenegocios.pt/economia/mundo/detalhe/pelo-menos-100-manifestantes-detidos-em-protestos-violentos-em-telavive",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-27T11:13:40+00:00"
+    },
+    {
+     "t": "Trabalhadores do \"handling\" da Ryanair começam este domingo dois dias de greve total",
+     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/trabalhadores-do-handling-da-ryanair-comecam-este-domingo-dois-dias-de-greve-total",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-27T10:31:00+00:00"
+    },
+    {
+     "t": "Operação Natal e Ano Novo: 3.300 acidentes com 11 mortos nas estradas",
+     "l": "https://www.jornaldenegocios.pt/empresas/automovel/detalhe/operacao-natal-e-ano-novo-3-300-acidentes-com-11-mortos-nas-estradas",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-27T10:14:52+00:00"
+    },
+    {
+     "t": "IPO recorde da Anthropic e \"assaltos\" na banca europeia. Estes foram os negócios internacionais do ano",
+     "l": "https://www.jornaldenegocios.pt/economia/detalhe/ipo-recorde-da-anthropic-e-assaltos-na-banca-europeia-estes-foram-os-negocios-internacionais-do-ano",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-27T10:00:00+00:00"
+    },
     {
      "t": "BMW vai ter de chamar até dois milhões de veículos à oficina devido a problema técnico",
      "l": "https://www.jornaldenegocios.pt/empresas/detalhe/bmw-vai-ter-de-chamar-ate-dois-milhoes-de-veiculos-a-oficina-devido-a-problema-tecnico",
@@ -15,42 +51,6 @@
      "l": "https://www.jornaldenegocios.pt/empresas/detalhe/venda-da-tap-a-lufthansa-estado-na-ren-e-lego-em-estarreja-os-negocios-que-marcaram-o-ano-em-portugal",
      "f": "Jornal de Negócios",
      "d": "2026-12-26T18:00:00+00:00"
-    },
-    {
-     "t": "Zelensky alerta para ataque russo de grande escala até ao final do ano",
-     "l": "https://www.jornaldenegocios.pt/economia/europa/invasao-da-ucrania/detalhe/zelensky-alerta-para-ataque-russo-de-grande-escala-ate-ao-final-do-ano",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-26T16:25:22+00:00"
-    },
-    {
-     "t": "Ascensão e queda de uma estrela. Nvidia tem pior ano desde crise das dotcom",
-     "l": "https://www.jornaldenegocios.pt/mercados/bolsa/detalhe/ascensao-e-queda-de-uma-estrela-nvidia-tem-pior-ano-desde-crise-das-dotcom",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-26T15:00:00+00:00"
-    },
-    {
-     "t": "Sindicato acusa Ryanair de \"conviver mal com lei\" e denuncia ilegalidades nos serviços mínimos",
-     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/sindicato-acusa-ryanair-de-conviver-mal-com-lei-e-denuncia-ilegalidades-nos-servicos-minimos",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-26T14:39:11+00:00"
-    },
-    {
-     "t": "Filhos do Sado: conversas à volta da caldeirada",
-     "l": "https://www.jornaldenegocios.pt/weekend/gastronomia/detalhe/filhos-do-sado-conversas-a-volta-da-caldeirada",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-26T13:00:00+00:00"
-    },
-    {
-     "t": "CEO da Rheinmetall perde mais de quatro milhões de euros com ações da própria empresa",
-     "l": "https://www.jornaldenegocios.pt/mercados/detalhe/ceo-da-rheinmetall-perde-mais-de-quatro-milhoes-de-euros-com-acoes-da-propria-empresa",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-26T12:00:00+00:00"
-    },
-    {
-     "t": "PCP acusa Montenegro de \"narrativa efabulada\" distante do \"país real\"",
-     "l": "https://www.jornaldenegocios.pt/economia/detalhe/pcp-acusa-montenegro-de-narrativa-efabulada-distante-do-pais-real",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-26T11:09:35+00:00"
     }
    ]
   },
@@ -58,52 +58,52 @@
    "nome": "Brasil",
    "itens": [
     {
-     "t": "Israel atinge alvo do Hezbollah em ataque inédito próximo a Beirute, diz exército",
-     "l": "https://www.infomoney.com.br/mundo/israel-atinge-alvo-do-hezbollah-em-ataque-inedito-proximo-a-beirute-diz-exercito/",
+     "t": "Litoral de Santa Catarina registra tsunami meteorológico e tempestade de areia",
+     "l": "https://www.infomoney.com.br/brasil/litoral-de-santa-catarina-registra-tsunami-meteorologico-e-tempestade-de-areia/",
      "f": "InfoMoney",
-     "d": "2026-12-26T22:28:56+00:00"
+     "d": "2026-12-27T12:15:00+00:00"
     },
     {
-     "t": "Rio Grande do Sul registra as maiores temperaturas do País por 2 dias consecutivos",
-     "l": "https://www.infomoney.com.br/brasil/rio-grande-do-sul-registra-as-maiores-temperaturas-do-pais-por-2-dias-consecutivos/",
+     "t": "Clima extremo: semana em SP deve ter onda de calor de até 42ºc, chuvas e ventania",
+     "l": "https://www.infomoney.com.br/brasil/clima-extremo-semana-em-sp-deve-ter-onda-de-calor-de-ate-42oc-chuvas-e-ventania/",
      "f": "InfoMoney",
-     "d": "2026-12-26T21:49:56+00:00"
+     "d": "2026-12-27T12:00:00+00:00"
     },
     {
-     "t": "Lula diz que Neymar é único craque do Brasil e detona nível atual da seleção",
-     "l": "https://www.infomoney.com.br/politica/lula-diz-que-neymar-e-unico-craque-do-brasil-e-detona-nivel-atual-da-selecao/",
+     "t": "Israel elimina comandante do Hezbollah; Líbano condena ataque em seu território",
+     "l": "https://www.infomoney.com.br/mundo/israel-elimina-comandante-do-hezbollah-libano-condena-ataque-em-seu-territorio/",
      "f": "InfoMoney",
-     "d": "2026-12-26T20:34:05+00:00"
+     "d": "2026-12-27T11:55:00+00:00"
     },
     {
-     "t": "Lula retorna a Davos após 20 anos para defender multilateralismo",
-     "l": "https://www.infomoney.com.br/politica/lula-retorna-a-davos-apos-20-anos-para-defender-multilateralismo/",
+     "t": "Na véspera do Natal, Brasil registrou temperaturas mais altas que as do Saara",
+     "l": "https://www.infomoney.com.br/brasil/na-vespera-do-natal-brasil-registrou-temperaturas-mais-altas-que-as-do-saara/",
      "f": "InfoMoney",
-     "d": "2026-12-26T20:04:44+00:00"
+     "d": "2026-12-27T11:25:00+00:00"
     },
     {
-     "t": "Cidade de São Paulo bate recorde de calor neste sábado com 37,2º",
-     "l": "https://www.infomoney.com.br/brasil/cidade-de-sao-paulo-bate-recorde-de-calor-neste-sabado-com-372o/",
+     "t": "Porto Belo (SC) declara situação de emergência após incêndio em casa de repouso",
+     "l": "https://www.infomoney.com.br/brasil/porto-belo-sc-declara-situacao-de-emergencia-apos-incendio-em-casa-de-repouso/",
      "f": "InfoMoney",
-     "d": "2026-12-26T19:41:17+00:00"
+     "d": "2026-12-27T11:15:00+00:00"
     },
     {
-     "t": "Rio Paraguai bate recorde histórico, provoca enchente e desaloja moradores",
-     "l": "https://www.infomoney.com.br/mundo/rio-paraguai-bate-recorde-historico-provoca-enchente-e-desaloja-moradores/",
+     "t": "Como a air fryer está transformando a indústria de alimentos",
+     "l": "https://www.infomoney.com.br/business/air-fryer-transformacao-industria-alimentos/",
      "f": "InfoMoney",
-     "d": "2026-12-26T19:33:46+00:00"
+     "d": "2026-12-27T11:08:00+00:00"
     },
     {
-     "t": "Vizinho que ajudou resgatar vítimas de incêndio em SC teve 26% do corpo queimado",
-     "l": "https://www.infomoney.com.br/brasil/vizinho-que-ajudou-resgatar-vitimas-de-incendio-em-sc-teve-26-do-corpo-queimado/",
+     "t": "Por que o quarto mandato de Lula será diferente dos três anteriores?",
+     "l": "https://www.infomoney.com.br/mercados/por-que-o-quarto-mandato-de-lula-sera-diferente-dos-tres-anteriores/",
      "f": "InfoMoney",
-     "d": "2026-12-26T19:21:57+00:00"
+     "d": "2026-12-27T10:00:00+00:00"
     },
     {
-     "t": "Dois atletas do Palmeiras concorrem contra Messi no Rei da América; veja finalistas",
-     "l": "https://www.infomoney.com.br/esportes/dois-atletas-do-palmeiras-concorrem-contra-messi-no-rei-da-america-veja-finalistas/",
+     "t": "Eletricidade é o novo ouro da IA: como investir na corrida por energia em 2027",
+     "l": "https://www.infomoney.com.br/onde-investir/eletricidade-e-o-novo-ouro-da-ia-como-investir-na-corrida-por-energia-em-2027/",
      "f": "InfoMoney",
-     "d": "2026-12-26T19:18:47+00:00"
+     "d": "2026-12-27T08:00:00+00:00"
     }
    ]
   }
