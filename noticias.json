@@ -1,56 +1,56 @@
 {
- "atualizado": "2026-12-27T13:23:48+00:00",
+ "atualizado": "2026-12-27T19:49:36+00:00",
  "regioes": {
   "pt": {
    "nome": "Portugal",
    "itens": [
     {
-     "t": "Os portugueses na Guerra Civil de Espanha",
-     "l": "https://www.jornaldenegocios.pt/weekend/livros/detalhe/os-portugueses-na-guerra-civil-de-espanha",
+     "t": "Donald Trump proíbe envio de remessas dos Estados Unidos para a Somália",
+     "l": "https://www.jornaldenegocios.pt/economia/detalhe/donald-trump-proibe-envio-de-remessas-dos-estados-unidos-para-a-somalia",
      "f": "Jornal de Negócios",
-     "d": "2026-12-27T13:00:00+00:00"
+     "d": "2026-12-27T19:05:35+00:00"
     },
     {
-     "t": "Cultura & Estado",
-     "l": "https://www.jornaldenegocios.pt/opiniao/colunistas/manuel-falcao/detalhe/cultura-estado",
+     "t": "O Estado, esse especulador imobiliário",
+     "l": "https://www.jornaldenegocios.pt/opiniao/detalhe/o-estado-esse-especulador-imobiliario",
      "f": "Jornal de Negócios",
-     "d": "2026-12-27T12:30:00+00:00"
+     "d": "2026-12-27T18:00:00+00:00"
     },
     {
-     "t": "Pelo menos 100 manifestantes detidos em protestos violentos em Telavive",
-     "l": "https://www.jornaldenegocios.pt/economia/mundo/detalhe/pelo-menos-100-manifestantes-detidos-em-protestos-violentos-em-telavive",
+     "t": "Inflação, ataques e ameaça quântica: tempestade nas cripto corta para metade valor da bitcoin",
+     "l": "https://www.jornaldenegocios.pt/mercados/criptoativos/detalhe/inflacao-ataques-e-ameaca-quantica-tempestade-nas-cripto-corta-para-metade-valor-da-bitcoin",
      "f": "Jornal de Negócios",
-     "d": "2026-12-27T11:13:40+00:00"
+     "d": "2026-12-27T17:00:00+00:00"
     },
     {
-     "t": "Trabalhadores do \"handling\" da Ryanair começam este domingo dois dias de greve total",
-     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/trabalhadores-do-handling-da-ryanair-comecam-este-domingo-dois-dias-de-greve-total",
+     "t": "Doentes muito urgentes esperam em média 50 minutos por uma observação nas urgências",
+     "l": "https://www.jornaldenegocios.pt/economia/saude/detalhe/doentes-muito-urgentes-esperam-em-media-50-minutos-por-uma-observacao-nas-urgencias",
      "f": "Jornal de Negócios",
-     "d": "2026-12-27T10:31:00+00:00"
+     "d": "2026-12-27T16:49:42+00:00"
     },
     {
-     "t": "Operação Natal e Ano Novo: 3.300 acidentes com 11 mortos nas estradas",
-     "l": "https://www.jornaldenegocios.pt/empresas/automovel/detalhe/operacao-natal-e-ano-novo-3-300-acidentes-com-11-mortos-nas-estradas",
+     "t": "Finlândia confirma violação do espaço aéreo por míssil de cruzeiro russo",
+     "l": "https://www.jornaldenegocios.pt/economia/europa/invasao-da-ucrania/detalhe/finlandia-confirma-violacao-do-espaco-aereo-por-missil-de-cruzeiro-russo",
      "f": "Jornal de Negócios",
-     "d": "2026-12-27T10:14:52+00:00"
+     "d": "2026-12-27T15:47:06+00:00"
     },
     {
-     "t": "IPO recorde da Anthropic e \"assaltos\" na banca europeia. Estes foram os negócios internacionais do ano",
-     "l": "https://www.jornaldenegocios.pt/economia/detalhe/ipo-recorde-da-anthropic-e-assaltos-na-banca-europeia-estes-foram-os-negocios-internacionais-do-ano",
+     "t": "Vodafone do Reino Unido confirma ciberataque a serviços digitais",
+     "l": "https://www.jornaldenegocios.pt/empresas/telecomunicacoes/detalhe/vodafone-do-reino-unido-confirma-ciberataque-a-servicos-digitais",
      "f": "Jornal de Negócios",
-     "d": "2026-12-27T10:00:00+00:00"
+     "d": "2026-12-27T15:36:44+00:00"
     },
     {
-     "t": "BMW vai ter de chamar até dois milhões de veículos à oficina devido a problema técnico",
-     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/bmw-vai-ter-de-chamar-ate-dois-milhoes-de-veiculos-a-oficina-devido-a-problema-tecnico",
+     "t": "Nem democratas, nem republicanos. Trump enfrenta contestação sobre possível ataque a Cuba",
+     "l": "https://www.jornaldenegocios.pt/economia/mundo/americas/detalhe/nem-democratas-nem-republicanos-trump-enfrenta-contestacao-sobre-possivel-ataque-a-cuba",
      "f": "Jornal de Negócios",
-     "d": "2026-12-26T19:07:40+00:00"
+     "d": "2026-12-27T15:10:00+00:00"
     },
     {
-     "t": "Venda da TAP à Lufthansa, Estado na REN e Lego em Estarreja. Os negócios que marcaram o ano em Portugal",
-     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/venda-da-tap-a-lufthansa-estado-na-ren-e-lego-em-estarreja-os-negocios-que-marcaram-o-ano-em-portugal",
+     "t": "Governo atribui 15,6 milhões de euros a 39 municípios que investiram em energia renovável",
+     "l": "https://www.jornaldenegocios.pt/empresas/energia/detalhe/governo-atribui-15-6-milhoes-de-euros-a-39-municipios-que-investiram-em-energia-renovavel",
      "f": "Jornal de Negócios",
-     "d": "2026-12-26T18:00:00+00:00"
+     "d": "2026-12-27T14:54:00+00:00"
     }
    ]
   },
@@ -58,52 +58,52 @@
    "nome": "Brasil",
    "itens": [
     {
-     "t": "Litoral de Santa Catarina registra tsunami meteorológico e tempestade de areia",
-     "l": "https://www.infomoney.com.br/brasil/litoral-de-santa-catarina-registra-tsunami-meteorologico-e-tempestade-de-areia/",
+     "t": "Quando acaba a onda de calor? Temperaturas devem seguir elevadas até 2027",
+     "l": "https://www.infomoney.com.br/brasil/quando-acaba-a-onda-de-calor-temperaturas-devem-seguir-elevadas-ate-2027/",
      "f": "InfoMoney",
-     "d": "2026-12-27T12:15:00+00:00"
+     "d": "2026-12-27T19:34:25+00:00"
     },
     {
-     "t": "Clima extremo: semana em SP deve ter onda de calor de até 42ºc, chuvas e ventania",
-     "l": "https://www.infomoney.com.br/brasil/clima-extremo-semana-em-sp-deve-ter-onda-de-calor-de-ate-42oc-chuvas-e-ventania/",
+     "t": "Democratas dos EUA e alguns republicanos alertam contra ataque de Trump a Cuba",
+     "l": "https://www.infomoney.com.br/mundo/democratas-dos-eua-e-alguns-republicanos-alertam-contra-ataque-de-trump-a-cuba/",
      "f": "InfoMoney",
-     "d": "2026-12-27T12:00:00+00:00"
+     "d": "2026-12-27T19:30:00+00:00"
     },
     {
-     "t": "Israel elimina comandante do Hezbollah; Líbano condena ataque em seu território",
-     "l": "https://www.infomoney.com.br/mundo/israel-elimina-comandante-do-hezbollah-libano-condena-ataque-em-seu-territorio/",
+     "t": "Países do Caribe oferecem mediação entre EUA e Cuba diante de tensão militar",
+     "l": "https://www.infomoney.com.br/mundo/paises-do-caribe-oferecem-mediacao-entre-eua-e-cuba-diante-de-tensao-militar/",
      "f": "InfoMoney",
-     "d": "2026-12-27T11:55:00+00:00"
+     "d": "2026-12-27T18:58:00+00:00"
     },
     {
-     "t": "Na véspera do Natal, Brasil registrou temperaturas mais altas que as do Saara",
-     "l": "https://www.infomoney.com.br/brasil/na-vespera-do-natal-brasil-registrou-temperaturas-mais-altas-que-as-do-saara/",
+     "t": "Ataques russo na capital ucraniana Kiev matam uma pessoa e ferem seis, diz prefeito",
+     "l": "https://www.infomoney.com.br/mundo/ataques-russo-na-capital-ucraniana-kiev-matam-uma-pessoa-e-ferem-seis-diz-prefeito/",
      "f": "InfoMoney",
-     "d": "2026-12-27T11:25:00+00:00"
+     "d": "2026-12-27T18:54:28+00:00"
     },
     {
-     "t": "Porto Belo (SC) declara situação de emergência após incêndio em casa de repouso",
-     "l": "https://www.infomoney.com.br/brasil/porto-belo-sc-declara-situacao-de-emergencia-apos-incendio-em-casa-de-repouso/",
+     "t": "Vodafone afirma ter sido alvo de um ataque cibernético antes do Natal",
+     "l": "https://www.infomoney.com.br/business/vodafone-afirma-ter-sido-alvo-de-um-ataque-cibernetico-antes-do-natal/",
      "f": "InfoMoney",
-     "d": "2026-12-27T11:15:00+00:00"
+     "d": "2026-12-27T18:45:00+00:00"
     },
     {
-     "t": "Como a air fryer está transformando a indústria de alimentos",
-     "l": "https://www.infomoney.com.br/business/air-fryer-transformacao-industria-alimentos/",
+     "t": "Electrolux diz que ataque a lojas online na Austrália pode afetar 18 mil clientes",
+     "l": "https://www.infomoney.com.br/business/electrolux-diz-que-ataque-a-lojas-online-na-australia-pode-afetar-18-mil-clientes/",
      "f": "InfoMoney",
-     "d": "2026-12-27T11:08:00+00:00"
+     "d": "2026-12-27T18:35:00+00:00"
     },
     {
-     "t": "Por que o quarto mandato de Lula será diferente dos três anteriores?",
-     "l": "https://www.infomoney.com.br/mercados/por-que-o-quarto-mandato-de-lula-sera-diferente-dos-tres-anteriores/",
+     "t": "Jogadora Lelê Villar deixa prisão na Rússia após acordo de extradição com Brasil",
+     "l": "https://www.infomoney.com.br/brasil/jogadora-lele-villar-deixa-prisao-na-russia-apos-acordo-de-extradicao-com-brasil/",
      "f": "InfoMoney",
-     "d": "2026-12-27T10:00:00+00:00"
+     "d": "2026-12-27T18:26:00+00:00"
     },
     {
-     "t": "Eletricidade é o novo ouro da IA: como investir na corrida por energia em 2027",
-     "l": "https://www.infomoney.com.br/onde-investir/eletricidade-e-o-novo-ouro-da-ia-como-investir-na-corrida-por-energia-em-2027/",
+     "t": "Nenhuma aposta leva prêmio da Timemania, que acumula e vai a R$ 1,5 milhão",
+     "l": "https://www.infomoney.com.br/consumo/nenhuma-aposta-leva-premio-da-timemania-que-acumula-e-vai-a-r-15-milhao/",
      "f": "InfoMoney",
-     "d": "2026-12-27T08:00:00+00:00"
+     "d": "2026-12-27T18:16:13+00:00"
     }
    ]
   }
