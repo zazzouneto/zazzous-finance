@@ -1,6 +1,6 @@
 {
- "atualizado": "2026-12-26T15:54:33+00:00",
- "erros": 0,
+ "atualizado": "2026-12-27T00:01:31+00:00",
+ "erros": 1,
  "periodos": {
   "hoje": {
    "/zazzous-finance/comprar.html": 0,
@@ -215,6 +215,11 @@
    "total": 0
   },
   "2026-12-26": {
+   "app": 0,
+   "ativados": 0,
+   "total": 0
+  },
+  "2026-12-27": {
    "app": 0,
    "ativados": 0,
    "total": 0
