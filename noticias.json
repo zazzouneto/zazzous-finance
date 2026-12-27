@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26T21:53:34+00:00",
+ "atualizado": "2026-12-27T05:49:55+00:00",
  "regioes": {
   "pt": {
    "nome": "Portugal",
@@ -58,6 +58,12 @@
    "nome": "Brasil",
    "itens": [
     {
+     "t": "Israel atinge alvo do Hezbollah em ataque inédito próximo a Beirute, diz exército",
+     "l": "https://www.infomoney.com.br/mundo/israel-atinge-alvo-do-hezbollah-em-ataque-inedito-proximo-a-beirute-diz-exercito/",
+     "f": "InfoMoney",
+     "d": "2026-12-26T22:28:56+00:00"
+    },
+    {
      "t": "Rio Grande do Sul registra as maiores temperaturas do País por 2 dias consecutivos",
      "l": "https://www.infomoney.com.br/brasil/rio-grande-do-sul-registra-as-maiores-temperaturas-do-pais-por-2-dias-consecutivos/",
      "f": "InfoMoney",
@@ -98,12 +104,6 @@
      "l": "https://www.infomoney.com.br/esportes/dois-atletas-do-palmeiras-concorrem-contra-messi-no-rei-da-america-veja-finalistas/",
      "f": "InfoMoney",
      "d": "2026-12-26T19:18:47+00:00"
-    },
-    {
-     "t": "Paquistão fecha as operações da Al Jazeera por cobertura de ataque à mina da Barrick",
-     "l": "https://www.infomoney.com.br/mundo/paquistao-fecha-as-operacoes-da-al-jazeera-por-cobertura-de-ataque-a-mina-da-barrick/",
-     "f": "InfoMoney",
-     "d": "2026-12-26T19:09:35+00:00"
     }
    ]
   }
