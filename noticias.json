@@ -1,9 +1,39 @@
 {
- "atualizado": "2026-12-27T19:49:36+00:00",
+ "atualizado": "2026-12-28T01:10:48+00:00",
  "regioes": {
   "pt": {
    "nome": "Portugal",
    "itens": [
+    {
+     "t": "Agora é que é?",
+     "l": "https://www.jornaldenegocios.pt/opiniao/editorial/detalhe/20261227-171500-agora-e-que-e",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-27T23:00:00+00:00"
+    },
+    {
+     "t": "Governo faz conta a 100 milhões com taxa sobre a Galp",
+     "l": "https://www.jornaldenegocios.pt/empresas/energia/detalhe/governo-faz-conta-a-100-milhoes-com-taxa-sobre-a-galp",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-27T22:45:00+00:00"
+    },
+    {
+     "t": "Espanha vai descolar. E nós?",
+     "l": "https://www.jornaldenegocios.pt/opiniao/colunistas/camilo-lourenco/detalhe/espanha-vai-descolar-e-nos",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-27T21:30:00+00:00"
+    },
+    {
+     "t": "Montenegro assinala mil dias de governação \"sem promessas desgarradas\" ou ilusões",
+     "l": "https://www.jornaldenegocios.pt/economia/detalhe/montenegro-assinala-mil-dias-de-governacao-sem-promessas-desgarradas-ou-ilusoes",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-27T21:03:00+00:00"
+    },
+    {
+     "t": "Catalã Nextil fecha acordo para ficar com 51% da têxtil portuguesa CBI por 2,8 milhões",
+     "l": "https://www.jornaldenegocios.pt/empresas/industria/detalhe/catala-nextil-fecha-acordo-para-ficar-com-51-da-textil-portuguesa-cbi-por-2-8-milhoes",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-27T21:00:00+00:00"
+    },
     {
      "t": "Donald Trump proíbe envio de remessas dos Estados Unidos para a Somália",
      "l": "https://www.jornaldenegocios.pt/economia/detalhe/donald-trump-proibe-envio-de-remessas-dos-estados-unidos-para-a-somalia",
@@ -21,36 +51,6 @@
      "l": "https://www.jornaldenegocios.pt/mercados/criptoativos/detalhe/inflacao-ataques-e-ameaca-quantica-tempestade-nas-cripto-corta-para-metade-valor-da-bitcoin",
      "f": "Jornal de Negócios",
      "d": "2026-12-27T17:00:00+00:00"
-    },
-    {
-     "t": "Doentes muito urgentes esperam em média 50 minutos por uma observação nas urgências",
-     "l": "https://www.jornaldenegocios.pt/economia/saude/detalhe/doentes-muito-urgentes-esperam-em-media-50-minutos-por-uma-observacao-nas-urgencias",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-27T16:49:42+00:00"
-    },
-    {
-     "t": "Finlândia confirma violação do espaço aéreo por míssil de cruzeiro russo",
-     "l": "https://www.jornaldenegocios.pt/economia/europa/invasao-da-ucrania/detalhe/finlandia-confirma-violacao-do-espaco-aereo-por-missil-de-cruzeiro-russo",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-27T15:47:06+00:00"
-    },
-    {
-     "t": "Vodafone do Reino Unido confirma ciberataque a serviços digitais",
-     "l": "https://www.jornaldenegocios.pt/empresas/telecomunicacoes/detalhe/vodafone-do-reino-unido-confirma-ciberataque-a-servicos-digitais",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-27T15:36:44+00:00"
-    },
-    {
-     "t": "Nem democratas, nem republicanos. Trump enfrenta contestação sobre possível ataque a Cuba",
-     "l": "https://www.jornaldenegocios.pt/economia/mundo/americas/detalhe/nem-democratas-nem-republicanos-trump-enfrenta-contestacao-sobre-possivel-ataque-a-cuba",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-27T15:10:00+00:00"
-    },
-    {
-     "t": "Governo atribui 15,6 milhões de euros a 39 municípios que investiram em energia renovável",
-     "l": "https://www.jornaldenegocios.pt/empresas/energia/detalhe/governo-atribui-15-6-milhoes-de-euros-a-39-municipios-que-investiram-em-energia-renovavel",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-27T14:54:00+00:00"
     }
    ]
   },
@@ -58,52 +58,52 @@
    "nome": "Brasil",
    "itens": [
     {
-     "t": "Quando acaba a onda de calor? Temperaturas devem seguir elevadas até 2027",
-     "l": "https://www.infomoney.com.br/brasil/quando-acaba-a-onda-de-calor-temperaturas-devem-seguir-elevadas-ate-2027/",
+     "t": "Trump não assina lei de controle de chips para preservar relação com China",
+     "l": "https://www.infomoney.com.br/mundo/trump-nao-assina-lei-de-controle-de-chips-para-preservar-relacao-com-china/",
      "f": "InfoMoney",
-     "d": "2026-12-27T19:34:25+00:00"
+     "d": "2026-12-27T23:03:21+00:00"
     },
     {
-     "t": "Democratas dos EUA e alguns republicanos alertam contra ataque de Trump a Cuba",
-     "l": "https://www.infomoney.com.br/mundo/democratas-dos-eua-e-alguns-republicanos-alertam-contra-ataque-de-trump-a-cuba/",
+     "t": "Quem é Sergei Cherkasov, espião russo extraditado pelo Brasil em troca de Lelê Villar",
+     "l": "https://www.infomoney.com.br/brasil/quem-e-sergei-cherkasov-espiao-russo-extraditado-pelo-brasil-em-troca-de-lele-villar/",
      "f": "InfoMoney",
-     "d": "2026-12-27T19:30:00+00:00"
+     "d": "2026-12-27T23:01:23+00:00"
     },
     {
-     "t": "Países do Caribe oferecem mediação entre EUA e Cuba diante de tensão militar",
-     "l": "https://www.infomoney.com.br/mundo/paises-do-caribe-oferecem-mediacao-entre-eua-e-cuba-diante-de-tensao-militar/",
+     "t": "Trump aponta Fed como inimigo principal dos EUA, superando China e Rússia",
+     "l": "https://www.infomoney.com.br/mundo/trump-aponta-fed-como-inimigo-principal-dos-eua-superando-china-e-russia/",
      "f": "InfoMoney",
-     "d": "2026-12-27T18:58:00+00:00"
+     "d": "2026-12-27T22:59:22+00:00"
     },
     {
-     "t": "Ataques russo na capital ucraniana Kiev matam uma pessoa e ferem seis, diz prefeito",
-     "l": "https://www.infomoney.com.br/mundo/ataques-russo-na-capital-ucraniana-kiev-matam-uma-pessoa-e-ferem-seis-diz-prefeito/",
+     "t": "Onde o real vale mais? Veja 7 países para viajar gastando menos em 2027",
+     "l": "https://www.infomoney.com.br/minhas-financas/onde-o-real-vale-mais-veja-7-paises-para-viajar-gastando-menos-em-2027/",
      "f": "InfoMoney",
-     "d": "2026-12-27T18:54:28+00:00"
+     "d": "2026-12-27T22:34:00+00:00"
     },
     {
-     "t": "Vodafone afirma ter sido alvo de um ataque cibernético antes do Natal",
-     "l": "https://www.infomoney.com.br/business/vodafone-afirma-ter-sido-alvo-de-um-ataque-cibernetico-antes-do-natal/",
+     "t": "Onix, Polo e Kwid podem perder IPI zero em janeiro; entenda",
+     "l": "https://www.infomoney.com.br/brasil/onix-polo-e-kwid-podem-perder-ipi-zero-em-janeiro-entenda/",
      "f": "InfoMoney",
-     "d": "2026-12-27T18:45:00+00:00"
+     "d": "2026-12-27T22:03:00+00:00"
     },
     {
-     "t": "Electrolux diz que ataque a lojas online na Austrália pode afetar 18 mil clientes",
-     "l": "https://www.infomoney.com.br/business/electrolux-diz-que-ataque-a-lojas-online-na-australia-pode-afetar-18-mil-clientes/",
+     "t": "Sem as bets, 16 dos 20 clubes da Série A estão sem patrocínio master para 2027",
+     "l": "https://www.infomoney.com.br/esportes/sem-as-bets-16-dos-20-clubes-da-serie-a-estao-sem-patrocinio-master-para-2027/",
      "f": "InfoMoney",
-     "d": "2026-12-27T18:35:00+00:00"
+     "d": "2026-12-27T21:37:00+00:00"
     },
     {
-     "t": "Jogadora Lelê Villar deixa prisão na Rússia após acordo de extradição com Brasil",
-     "l": "https://www.infomoney.com.br/brasil/jogadora-lele-villar-deixa-prisao-na-russia-apos-acordo-de-extradicao-com-brasil/",
+     "t": "Mega da Virada pode colocar vencedor na lista dos bilionários brasileiros",
+     "l": "https://www.infomoney.com.br/brasil/mega-da-virada-pode-colocar-vencedor-na-lista-dos-bilionarios-brasileiros/",
      "f": "InfoMoney",
-     "d": "2026-12-27T18:26:00+00:00"
+     "d": "2026-12-27T21:10:00+00:00"
     },
     {
-     "t": "Nenhuma aposta leva prêmio da Timemania, que acumula e vai a R$ 1,5 milhão",
-     "l": "https://www.infomoney.com.br/consumo/nenhuma-aposta-leva-premio-da-timemania-que-acumula-e-vai-a-r-15-milhao/",
+     "t": "Quanto falta para Elon Musk se tornar o primeiro trilionário do mundo?",
+     "l": "https://www.infomoney.com.br/mundo/quanto-falta-para-elon-musk-se-tornar-o-primeiro-trilionario-do-mundo/",
      "f": "InfoMoney",
-     "d": "2026-12-27T18:16:13+00:00"
+     "d": "2026-12-27T20:39:01+00:00"
     }
    ]
   }
