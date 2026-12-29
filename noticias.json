@@ -1,56 +1,56 @@
 {
- "atualizado": "2026-12-29T07:13:15+00:00",
+ "atualizado": "2026-12-29T17:17:59+00:00",
  "regioes": {
   "pt": {
    "nome": "Portugal",
    "itens": [
     {
-     "t": "Vida e destino na era da IA",
-     "l": "https://www.jornaldenegocios.pt/inteligencia-artificial/detalhe/vida-e-destino-na-era-da-ia",
+     "t": "O perigoso mito da “África em ascensão”",
+     "l": "https://www.jornaldenegocios.pt/opiniao/detalhe/o-perigoso-mito-da-africa-em-ascensao",
      "f": "Jornal de Negócios",
-     "d": "2026-12-29T07:00:00+00:00"
+     "d": "2026-12-29T17:00:00+00:00"
     },
     {
-     "t": "Avaliação bancária das casas e 4 outras coisas que precisa de saber para começar o dia",
-     "l": "https://www.jornaldenegocios.pt/mercados/detalhe/20261228-201555-avaliacao-bancaria-das-casas-e-4-outras-coisas-que-precisa-de-saber-para-comecar-o-dia",
+     "t": "Lisboa segue ganhos moderados da Europa. Galp e EDPR impulsionam índice",
+     "l": "https://www.jornaldenegocios.pt/mercados/bolsa/detalhe/lisboa-segue-ganhos-moderados-da-europa-galp-e-edpr-impulsionam",
      "f": "Jornal de Negócios",
-     "d": "2026-12-29T06:45:00+00:00"
+     "d": "2026-12-29T16:57:00+00:00"
     },
     {
-     "t": "Presidente cubano diz que Havana \"nunca atacará\" os EUA. UE pede \"máxima contenção\"",
-     "l": "https://www.jornaldenegocios.pt/economia/mundo/americas/detalhe/estados-unidos-anunciam-um-ataque-de-precisao-contra-cuba",
+     "t": "Wall Street morna com juros da dívida a subir e tensão com a China. Petróleo segue abaixo dos 90 dólares",
+     "l": "https://www.jornaldenegocios.pt/mercados/mercados-num-minuto/detalhe/asia-fecha-em-alta-com-impulso-das-tecnologicas",
      "f": "Jornal de Negócios",
-     "d": "2026-12-29T00:15:00+00:00"
+     "d": "2026-12-29T16:42:00+00:00"
     },
     {
-     "t": "Só 3% das metas do PRR permitem medir benefícios concretos das reformas e investimentos",
-     "l": "https://www.jornaldenegocios.pt/economia/fundos-comunitarios/detalhe/so-3-das-metas-do-prr-permitem-medir-beneficios-concretos-das-reformas-e-investimentos",
+     "t": "Seguro promulga diploma que cria taxa extraordinária sobre o setor petrolífero",
+     "l": "https://www.jornaldenegocios.pt/economia/impostos/detalhe/seguro-promulga-diploma-que-cria-taxa-extraordinaria-sobre-o-setor-petrolifero",
      "f": "Jornal de Negócios",
-     "d": "2026-12-28T23:30:00+00:00"
+     "d": "2026-12-29T16:27:00+00:00"
     },
     {
-     "t": "À espera da abundância",
-     "l": "https://www.jornaldenegocios.pt/opiniao/editorial/detalhe/a-espera-da-abundancia",
+     "t": "Autoridade da Concorrência faz mira ao setor dos seguros de saúde em 2027",
+     "l": "https://www.jornaldenegocios.pt/empresas/concorrencia---regulacao/detalhe/autoridade-da-concorrencia-faz-mira-ao-setor-dos-seguros-de-saude-em-2027",
      "f": "Jornal de Negócios",
-     "d": "2026-12-28T23:00:00+00:00"
+     "d": "2026-12-29T16:18:24+00:00"
     },
     {
-     "t": "Francisco Pedro Balsemão herda mais de meio milhão de ações da Impresa. Passa a deter 0,2% do capital",
-     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/francisco-pedro-balsemao-herda-mais-de-meio-milhao-de-acoes-da-impresa-passa-a-deter-0-2-do-capital",
+     "t": "O ano do populismo",
+     "l": "https://www.jornaldenegocios.pt/opiniao/economistas/detalhe/o-ano-do-populismo",
      "f": "Jornal de Negócios",
-     "d": "2026-12-28T22:36:50+00:00"
+     "d": "2026-12-29T16:00:00+00:00"
     },
     {
-     "t": "Idosa em risco de despejo em Lisboa vai poder continuar na mesma casa",
-     "l": "https://www.jornaldenegocios.pt/economia/detalhe/idosa-em-risco-de-despejo-em-lisboa-vai-poder-continuar-na-mesma-casa",
+     "t": "Repsol confirma acesso não autorizado a dados pessoais de clientes de eletricidade e gás",
+     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/repsol-confirma-acesso-nao-autorizado-a-dados-pessoais-de-clientes-de-eletricidade-e-gas",
      "f": "Jornal de Negócios",
-     "d": "2026-12-28T22:33:04+00:00"
+     "d": "2026-12-29T15:55:32+00:00"
     },
     {
-     "t": "Plataforma Automóvel Online alvo de \"incidente de segurança\" com acesso a certidões de registo",
-     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/plataforma-automovel-online-alvo-de-incidente-de-seguranca-com-acesso-a-certidoes-de-registo",
+     "t": "Itália aprova orçamento com mais 26 mil milhões para medidas fiscais e apoios sociais",
+     "l": "https://www.jornaldenegocios.pt/economia/detalhe/italia-aprova-orcamento-com-mais-26-mil-milhoes-para-medidas-fiscais-e-apoios-sociais",
      "f": "Jornal de Negócios",
-     "d": "2026-12-28T21:53:33+00:00"
+     "d": "2026-12-29T15:51:22+00:00"
     }
    ]
   },
@@ -58,52 +58,52 @@
    "nome": "Brasil",
    "itens": [
     {
-     "t": "Casas Bahia tem prejuízo de R$ 661 milhões em outubro e diz que “operação encolheu”",
-     "l": "https://www.infomoney.com.br/mercados/casas-bahia-tem-prejuizo-de-r-661-milhoes-em-outubro-e-diz-que-operacao-encolheu/",
+     "t": "Bolsas da Europa fecham mistas em meio a tensões geopolíticas e expectativa pelo Fed",
+     "l": "https://www.infomoney.com.br/mercados/bolsas-da-europa-fecham-mistas-em-meio-a-tensoes-geopoliticas-e-expectativa-pelo-fed/",
      "f": "InfoMoney",
-     "d": "2026-12-29T02:11:46+00:00"
+     "d": "2026-12-29T17:16:52+00:00"
     },
     {
-     "t": "“Não somos a Venezuela”: cubanos marcham em Havana após ataque dos EUA",
-     "l": "https://www.infomoney.com.br/mundo/nao-somos-a-venezuela-cubanos-marcham-em-havana-apos-ataque-dos-eua/",
+     "t": "Quanto teria hoje quem ganhou a 1ª Mega da Virada e investiu o prêmio?",
+     "l": "https://www.infomoney.com.br/onde-investir/quanto-teria-hoje-quem-ganhou-a-1a-mega-da-virada-e-investiu-o-premio/",
      "f": "InfoMoney",
-     "d": "2026-12-29T02:06:16+00:00"
+     "d": "2026-12-29T17:00:00+00:00"
     },
     {
-     "t": "Brasil, Canadá e México pedem que EUA evitem novas ações militares em Cuba",
-     "l": "https://www.infomoney.com.br/mundo/brasil-canada-e-mexico-pedem-que-eua-evitem-novas-acoes-militares-em-cuba/",
+     "t": "Ofertas de FIIs crescem 34%, mas captação fica estável: 5 gráficos contam a história",
+     "l": "https://www.infomoney.com.br/onde-investir/fiis-ofertas-153-bilhoes-captacao-2026/",
      "f": "InfoMoney",
-     "d": "2026-12-29T02:03:02+00:00"
+     "d": "2026-12-29T16:43:55+00:00"
     },
     {
-     "t": "STJ tem 78 desembargadores na disputa por três vagas de ministro; SP lidera lista",
-     "l": "https://www.infomoney.com.br/politica/stj-tem-78-desembargadores-na-disputa-por-tres-vagas-de-ministro-sp-lidera-lista/",
+     "t": "São Silvestre já foi disputada à noite; entenda por que a corrida mudou de horário",
+     "l": "https://www.infomoney.com.br/esportes/sao-silvestre-ja-foi-disputada-a-noite-entenda-por-que-a-corrida-mudou-de-horario/",
      "f": "InfoMoney",
-     "d": "2026-12-29T02:00:37+00:00"
+     "d": "2026-12-29T16:01:41+00:00"
     },
     {
-     "t": "Embaixador de Cuba no Brasil chama justificativa dos EUA para ataque de “caluniosa”",
-     "l": "https://www.infomoney.com.br/mundo/embaixador-de-cuba-no-brasil-chama-justificativa-dos-eua-para-ataque-de-caluniosa/",
+     "t": "Dólar hoje cai ainda refletindo tensões entre Estados Unidos e Cuba",
+     "l": "https://www.infomoney.com.br/mercados/dolar-hoje-abre-estavel-ainda-refletindo-tensoes-entre-estados-unidos-e-cuba/",
      "f": "InfoMoney",
-     "d": "2026-12-29T01:58:25+00:00"
+     "d": "2026-12-29T16:01:21+00:00"
     },
     {
-     "t": "Conta de luz deve ficar sem cobrança extra em 2027, projeta CCEE",
-     "l": "https://www.infomoney.com.br/minhas-financas/conta-de-luz-deve-ficar-sem-cobranca-extra-em-2027-projeta-ccee/",
+     "t": "Banco do Brasil (BBAS3): ações sobem mais de 1% com notícia sobre novo CEO",
+     "l": "https://www.infomoney.com.br/mercados/banco-do-brasil-bbas3-desempenho-ceo/",
      "f": "InfoMoney",
-     "d": "2026-12-29T01:54:14+00:00"
+     "d": "2026-12-29T15:58:05+00:00"
     },
     {
-     "t": "Dia de Sorte: confira o resultado do concurso 1383 sorteado nesta segunda-feira (28)",
-     "l": "https://www.infomoney.com.br/consumo/dia-de-sorte-confira-o-resultado-do-concurso-1383-sorteado-nesta-segunda-feira-28/",
+     "t": "Putin sai em defesa de Cuba após ataque de Trump, mas não promete ajuda",
+     "l": "https://www.infomoney.com.br/mundo/putin-sai-em-defesa-de-cuba-apos-ataque-de-trump-mas-nao-promete-ajuda/",
      "f": "InfoMoney",
-     "d": "2026-12-29T00:26:40+00:00"
+     "d": "2026-12-29T15:54:50+00:00"
     },
     {
-     "t": "Lotomania: confira o resultado do concurso 2986 sorteado nesta segunda-feira (28)",
-     "l": "https://www.infomoney.com.br/consumo/lotomania-confira-o-resultado-do-concurso-2986-sorteado-nesta-segunda-feira-28/",
+     "t": "Argentina prepara venda de cidadania por US$ 500 mil; entenda as regras",
+     "l": "https://www.infomoney.com.br/mundo/argentina-prepara-venda-de-cidadania-por-us-500-mil-entenda-as-regras/",
      "f": "InfoMoney",
-     "d": "2026-12-29T00:18:56+00:00"
+     "d": "2026-12-29T15:51:54+00:00"
     }
    ]
   }
