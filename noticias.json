@@ -1,9 +1,21 @@
 {
- "atualizado": "2026-12-29T23:41:25+00:00",
+ "atualizado": "2026-12-30T06:35:04+00:00",
  "regioes": {
   "pt": {
    "nome": "Portugal",
    "itens": [
+    {
+     "t": "Paulo Macedo escreve aos clientes a lamentar “incómodos causados” pelo ciberataque à CGD",
+     "l": "https://www.jornaldenegocios.pt/empresas/banca---financas/detalhe/paulo-macedo-escreve-aos-clientes-a-lamentar-incomodos-causados-pelo-ciberataque",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-29T23:40:00+00:00"
+    },
+    {
+     "t": "Petróleo encarece mais em euros. Moeda deixa europeus \"mais expostos\" a choque",
+     "l": "https://www.jornaldenegocios.pt/mercados/materias-primas/detalhe/petroleo-encarece-mais-em-euros-moeda-deixa-europeus-mais-expostos-a-choque",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-29T23:30:00+00:00"
+    },
     {
      "t": "Benfica vence dérbi com Sporting e mantém-se a três pontos do FC Porto",
      "l": "https://www.jornaldenegocios.pt/empresas/desporto/detalhe/benfica-vence-derbi-com-sporting-e-mantem-se-a-tres-pontos-do-fc-porto",
@@ -39,18 +51,6 @@
      "l": "https://www.jornaldenegocios.pt/opiniao/colunistas/camilo-lourenco/detalhe/maricarmens-em-portugal-nao-obrigado",
      "f": "Jornal de Negócios",
      "d": "2026-12-29T21:30:00+00:00"
-    },
-    {
-     "t": "Perspetiva de maior regulação da IA assusta Wall Street",
-     "l": "https://www.jornaldenegocios.pt/mercados/bolsa/detalhe/perspetiva-de-maior-regulacao-da-ia-assusta-wall-street",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-29T21:20:16+00:00"
-    },
-    {
-     "t": "DST constrói maior auditório das Testemunhas de Jeová em Portugal",
-     "l": "https://www.jornaldenegocios.pt/empresas/industria/detalhe/dst-constroi-maior-auditorio-das-testemunhas-de-jeova-em-portugal",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-29T21:06:40+00:00"
     }
    ]
   },
@@ -58,52 +58,52 @@
    "nome": "Brasil",
    "itens": [
     {
-     "t": "Posse de Maranhão no BB depende de rito que prevê análise e decreto de nomeação",
-     "l": "https://www.infomoney.com.br/politica/posse-de-maranhao-no-bb-depende-de-rito-que-preve-analise-e-decreto-de-nomeacao/",
+     "t": "Lula liga para presidente de Cuba após ataque dos EUA e critica omissão da ONU",
+     "l": "https://www.infomoney.com.br/politica/lula-liga-para-presidente-de-cuba-apos-ataque-dos-eua-e-critica-omissao-da-onu/",
      "f": "InfoMoney",
-     "d": "2026-12-29T22:25:53+00:00"
+     "d": "2026-12-30T00:38:17+00:00"
     },
     {
-     "t": "Magalu (MGLU3) cai mais de 19% após negar tratativas com JD; entenda o caso",
-     "l": "https://www.infomoney.com.br/mercados/magalu-mglu3-cai-apos-negar-tratativas-com-jd/",
+     "t": "Ameaça de bomba faz passageiros saírem de avião em aeroporto de Nova York, nos EUA",
+     "l": "https://www.infomoney.com.br/mundo/ameaca-de-bomba-faz-passageiros-sairem-de-aviao-em-aeroporto-de-nova-york-nos-eua/",
      "f": "InfoMoney",
-     "d": "2026-12-29T22:17:24+00:00"
+     "d": "2026-12-30T00:34:48+00:00"
     },
     {
-     "t": "Banco do Brasil (BBAS3): ações fecham com alta de 2,5% após anúncio de novo CEO",
-     "l": "https://www.infomoney.com.br/mercados/banco-do-brasil-bbas3-desempenho-ceo/",
+     "t": "J&F, dos irmãos Batista, compra mais 30% da distribuidora de energia do Amazonas",
+     "l": "https://www.infomoney.com.br/business/jf-dos-irmaos-batista-compra-mais-30-da-distribuidora-de-energia-do-amazonas/",
      "f": "InfoMoney",
-     "d": "2026-12-29T22:01:18+00:00"
+     "d": "2026-12-30T00:31:41+00:00"
     },
     {
-     "t": "Ações nos EUA fecham em baixa, com IA e alta dos rendimentos gerando cautela",
-     "l": "https://www.infomoney.com.br/mercados/acoes-nos-eua-fecham-em-baixa-com-ia-e-alta-dos-rendimentos-gerando-cautela/",
+     "t": "Goleiro do Santos está desaparecido após acidente que deixou 3 mortos em Búzios (RJ)",
+     "l": "https://www.infomoney.com.br/brasil/goleiro-do-santos-esta-desaparecido-apos-acidente-que-deixou-3-mortos-em-buzios-rj/",
      "f": "InfoMoney",
-     "d": "2026-12-29T21:58:04+00:00"
+     "d": "2026-12-30T00:29:00+00:00"
     },
     {
-     "t": "Cuba endurece repressão após ataque dos EUA, dizem grupos de direitos humanos",
-     "l": "https://www.infomoney.com.br/mundo/cuba-endurece-repressao-apos-ataque-dos-eua-dizem-grupos-de-direitos-humanos/",
+     "t": "Bráulio Borges desiste de cargo na equipe de Trabuco na Fazenda 6 dias após anúncio",
+     "l": "https://www.infomoney.com.br/politica/braulio-borges-desiste-de-cargo-na-equipe-de-trabuco-na-fazenda-6-dias-apos-anuncio/",
      "f": "InfoMoney",
-     "d": "2026-12-29T21:52:56+00:00"
+     "d": "2026-12-30T00:26:00+00:00"
     },
     {
-     "t": "Os melhores e os piores pregões do Ibovespa em 2026; veja lista",
-     "l": "https://www.infomoney.com.br/mercados/os-melhores-e-os-piores-pregoes-do-ibovespa-em-2026-veja-lista/",
+     "t": "Quer entrar na PM ou nos bombeiros? Nova lei fixa idade máxima de 35 anos",
+     "l": "https://www.infomoney.com.br/carreira/quer-entrar-na-pm-ou-nos-bombeiros-nova-lei-fixa-idade-maxima-de-35-anos/",
      "f": "InfoMoney",
-     "d": "2026-12-29T21:52:32+00:00"
+     "d": "2026-12-30T00:23:44+00:00"
     },
     {
-     "t": "Comandante das forças de drones da Ucrânia se preocupa com uso da IA na guerra",
-     "l": "https://www.infomoney.com.br/mundo/comandante-das-forcas-de-drones-da-ucrania-se-preocupa-com-uso-da-ia-na-guerra/",
+     "t": "Dia de Sorte: confira o resultado do concurso 1384 sorteado nesta terça-feira (29)",
+     "l": "https://www.infomoney.com.br/consumo/dia-de-sorte-confira-o-resultado-do-concurso-1384-sorteado-nesta-terca-feira-29/",
      "f": "InfoMoney",
-     "d": "2026-12-29T21:49:58+00:00"
+     "d": "2026-12-30T00:23:01+00:00"
     },
     {
-     "t": "Ações de empresas de commodities ligadas a Cuba disparam após ataque dos EUA",
-     "l": "https://www.infomoney.com.br/mercados/acoes-de-empresas-de-commodities-ligadas-a-cuba-disparam-apos-ataque-dos-eua/",
+     "t": "Cidade de SP proíbe lavar carro e encher piscina por risco de falta d’água",
+     "l": "https://www.infomoney.com.br/brasil/cidade-de-sp-proibe-lavar-carro-e-encher-piscina-por-risco-de-falta-dagua/",
      "f": "InfoMoney",
-     "d": "2026-12-29T21:43:59+00:00"
+     "d": "2026-12-30T00:21:12+00:00"
     }
    ]
   }
