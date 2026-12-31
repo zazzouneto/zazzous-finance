@@ -1,62 +1,92 @@
 {
- "atualizado": "2026-12-30T23:39:55+00:00",
+ "atualizado": "2026-12-31T06:28:08+00:00",
  "regioes": {
   "pt": {
    "nome": "Portugal",
    "itens": [
     {
-     "t": "Wall Street negoceia tímida à espera das atas da Fed. Petróleo recua com subida das reservas dos EUA",
-     "l": "https://www.jornaldenegocios.pt/mercados/mercados-num-minuto/detalhe/asia-fecha-com-maioria-de-ganhos-petroleo-cede-mais-de-1",
+     "t": "Economia a caminho do terceiro ciclo de expansão mais longo desde o 25 de Abril",
+     "l": "https://www.jornaldenegocios.pt/economia/conjuntura/detalhe/economia-a-caminho-do-terceiro-ciclo-de-expansao-mais-longo-desde-o-25-de-abril",
      "f": "Jornal de Negócios",
-     "d": "2026-12-30T16:13:00+00:00"
+     "d": "2026-12-31T00:01:00+00:00"
     },
     {
-     "t": "Temas quentes para 2027 | Executivo abre reformas na Justiça e na Educação, Seguro pressiona na Saúde",
-     "l": "https://www.jornaldenegocios.pt/economia/detalhe/temas-quentes-para-2027-executivo-abre-reformas-na-justica-e-na-educacao-seguro-pressiona-na-saude",
+     "t": "Famílias e empresas detêm mais dívida pública nacional do que bancos",
+     "l": "https://www.jornaldenegocios.pt/mercados/detalhe/familias-e-empresas-detem-mais-divida-publica-nacional-do-que-bancos",
      "f": "Jornal de Negócios",
-     "d": "2026-12-30T16:00:00+00:00"
+     "d": "2026-12-30T22:23:17+00:00"
     },
     {
-     "t": "O que muda em 2027: OE vê ritmo salarial aguentar, mas subidas acima de 4% já recuam",
-     "l": "https://www.jornaldenegocios.pt/economia/detalhe/o-que-muda-em-2027-oe-ve-ritmo-salarial-aguentar-mas-subidas-acima-de-4-ja-recuam",
+     "t": "Rússia e Ucrânia trocam ataques antes da segunda trégua do período natalício",
+     "l": "https://www.jornaldenegocios.pt/economia/europa/invasao-da-ucrania/detalhe/russia-e-ucrania-trocam-ataques-antes-da-segunda-tregua-do-periodo-natalicio",
      "f": "Jornal de Negócios",
-     "d": "2026-12-30T15:30:00+00:00"
+     "d": "2026-12-30T21:42:07+00:00"
     },
     {
-     "t": "Portugal apresenta candidatura a gigafábrica europeia de IA. Espanha avançou sozinha",
-     "l": "https://www.jornaldenegocios.pt/empresas/tecnologias/detalhe/portugal-apresenta-candidatura-a-gigafabrica-europeia-de-ia-no-ultimo-dia",
+     "t": "Wall Street cai pela terceira sessão com atas da Fed a arrefecer o fim de ano",
+     "l": "https://www.jornaldenegocios.pt/mercados/bolsa/detalhe/wall-street-cai-pela-terceira-sessao-com-atas-da-fed-a-arrefecer-o-fim-de-ano",
      "f": "Jornal de Negócios",
-     "d": "2026-12-30T14:31:00+00:00"
+     "d": "2026-12-30T21:14:30+00:00"
     },
     {
-     "t": "Receita dos impostos ambientais recua para 2% do PIB",
-     "l": "https://www.jornaldenegocios.pt/sustentabilidade/governacao/detalhe/receita-dos-impostos-ambientais-recua-para-2-do-pib",
+     "t": "Trump notifica formalmente Congresso sobre ataque a Cuba",
+     "l": "https://www.jornaldenegocios.pt/economia/mundo/americas/detalhe/trump-notifica-formalmente-congresso-sobre-ataque-a-cuba",
      "f": "Jornal de Negócios",
-     "d": "2026-12-30T14:30:00+00:00"
+     "d": "2026-12-30T20:55:38+00:00"
     },
     {
-     "t": "Inspeção às prescrições da \"caneta\" Mounjaro só no primeiro trimestre de 2027",
-     "l": "https://www.jornaldenegocios.pt/economia/saude/detalhe/inspecao-as-prescricoes-da-caneta-mounjaro-so-no-primeiro-trimestre-de-2027",
+     "t": "Comboios e metros condicionados ou parados na passagem do ano devido a greves",
+     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/comboios-e-metros-condicionados-ou-parados-na-passagem-do-ano-devido-a-greves",
      "f": "Jornal de Negócios",
-     "d": "2026-12-30T14:09:48+00:00"
+     "d": "2026-12-30T20:23:00+00:00"
     },
     {
-     "t": "Sobe para 28 o número de focos de gripe das aves. Já afetou 2,4 milhões de animais",
-     "l": "https://www.jornaldenegocios.pt/empresas/agricultura-e-pescas/detalhe/sobe-para-28-o-numero-de-focos-de-gripe-das-aves-ja-afetou-2-4-milhoes-de-animais",
+     "t": "CEO da Gucci chama \"malucos\" aos clientes que gastam fortunas na marca. Ações em mínimos de 2016",
+     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/ceo-da-gucci-chama-malucos-aos-clientes-que-gastam-fortunas-na-marca-acoes-em-minimos-de-2016",
      "f": "Jornal de Negócios",
-     "d": "2026-12-30T14:06:05+00:00"
+     "d": "2026-12-30T19:42:00+00:00"
     },
     {
-     "t": "EasyJet cancela 60% dos voos em Portugal devido à greve dos tripulantes",
-     "l": "https://www.jornaldenegocios.pt/empresas/transportes/aviacao/detalhe/easyjet-cancela-60-dos-voos-em-portugal-devido-a-greve-dos-tripulantes",
+     "t": "Quase todos os responsáveis da Fed defendem mais subidas de taxas para conter inflação",
+     "l": "https://www.jornaldenegocios.pt/economia/politica-monetaria/detalhe/quase-todos-os-responsaveis-da-fed-defendem-mais-subidas-de-taxas-para-conter-inflacao",
      "f": "Jornal de Negócios",
-     "d": "2026-12-30T14:02:11+00:00"
+     "d": "2026-12-30T19:31:00+00:00"
     }
    ]
   },
   "br": {
    "nome": "Brasil",
    "itens": [
+    {
+     "t": "Dia de Sorte: confira o resultado do concurso 1385 sorteado nesta quarta-feira (30)",
+     "l": "https://www.infomoney.com.br/consumo/dia-de-sorte-confira-o-resultado-do-concurso-1385-sorteado-nesta-quarta-feira-30/",
+     "f": "InfoMoney",
+     "d": "2026-12-31T00:48:34+00:00"
+    },
+    {
+     "t": "Lotomania: confira o resultado do concurso 3017 sorteado nesta quarta-feira (30)",
+     "l": "https://www.infomoney.com.br/consumo/lotomania-confira-o-resultado-do-concurso-3017-sorteado-nesta-quarta-feira-30/",
+     "f": "InfoMoney",
+     "d": "2026-12-31T00:33:13+00:00"
+    },
+    {
+     "t": "Lotofácil hoje, concurso 3867: confira o resultado sorteado nesta 4ª feira (30)",
+     "l": "https://www.infomoney.com.br/consumo/lotofacil-hoje-concurso-3867-confira-o-resultado-sorteado-nesta-4a-feira-30/",
+     "f": "InfoMoney",
+     "d": "2026-12-31T00:29:18+00:00"
+    },
+    {
+     "t": "Quina hoje, concurso 7199: confira o resultado sorteado nesta 4ª feira (30)",
+     "l": "https://www.infomoney.com.br/consumo/quina-hoje-concurso-7199-confira-o-resultado-sorteado-nesta-4a-feira-30/",
+     "f": "InfoMoney",
+     "d": "2026-12-31T00:25:46+00:00"
+    },
+    {
+     "t": "As 10 ações que mais subiram no Ibovespa em 2026",
+     "l": "https://www.infomoney.com.br/mercados/maiores-altas-ibovespa-2026/",
+     "f": "InfoMoney",
+     "d": "2026-12-30T23:48:09+00:00"
+    },
     {
      "t": "Quem é Jorge Viana, indicado por Lula para o Ministério do Meio Ambiente",
      "l": "https://www.infomoney.com.br/politica/quem-e-jorge-viana-indicado-por-lula-para-o-ministerio-do-meio-ambiente/",
@@ -74,36 +104,6 @@
      "l": "https://www.infomoney.com.br/mercados/petrobras-prorroga-credito-de-r-235-bi-a-braskem-ate-marco-de-2027/",
      "f": "InfoMoney",
      "d": "2026-12-30T22:47:08+00:00"
-    },
-    {
-     "t": "CMN define regras de linha de crédito de R$ 3 bi para companhias aéreas",
-     "l": "https://www.infomoney.com.br/economia/cmn-define-regras-de-linha-de-credito-de-r-3-bi-para-companhias-aereas/",
-     "f": "InfoMoney",
-     "d": "2026-12-30T22:31:48+00:00"
-    },
-    {
-     "t": "Só 10 ações sobem em dezembro e 7 caem mais de 14%: os destaques do mês no Ibovespa",
-     "l": "https://www.infomoney.com.br/mercados/so-10-acoes-sobem-em-dezembro-e-7-caem-mais-de-14-os-destaques-do-mes-no-ibovespa/",
-     "f": "InfoMoney",
-     "d": "2026-12-30T22:28:04+00:00"
-    },
-    {
-     "t": "Governo adia novamente exigência do Prodes para liberar crédito rural",
-     "l": "https://www.infomoney.com.br/politica/governo-adia-novamente-exigencia-do-prodes-para-liberar-credito-rural/",
-     "f": "InfoMoney",
-     "d": "2026-12-30T22:24:41+00:00"
-    },
-    {
-     "t": "Lula anuncia os 41 ministros do novo governo; veja a lista completa",
-     "l": "https://www.infomoney.com.br/politica/lula-anuncia-os-41-ministros-do-novo-governo-veja-a-lista-completa/",
-     "f": "InfoMoney",
-     "d": "2026-12-30T22:20:37+00:00"
-    },
-    {
-     "t": "Lei antidesmatamento da UE entra em vigor e afeta exportações do Brasil",
-     "l": "https://www.infomoney.com.br/economia/lei-antidesmatamento-da-ue-entra-em-vigor-e-afeta-exportacoes-do-brasil/",
-     "f": "InfoMoney",
-     "d": "2026-12-30T22:11:55+00:00"
     }
    ]
   }
