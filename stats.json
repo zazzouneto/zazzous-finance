@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-31T00:01:41+00:00",
+ "atualizado": "2026-12-31T15:44:46+00:00",
  "erros": 0,
  "periodos": {
   "hoje": {
@@ -7,70 +7,70 @@
    "/ativar": 0,
    "token-ativado": 0,
    "/zazzous-finance/manual.html": 0,
-   "/app": 0,
+   "/app": 1,
    "clique-instalar": 0,
    "app-instalado": 0,
    "resumo-enviar": 0,
    "clique-hotmart": 0,
-   "app-android": 0,
+   "app-android": 1,
    "app-pro": 0,
-   "TOTAL": 0
+   "TOTAL": 2
   },
   "week": {
    "/zazzous-finance/comprar.html": 0,
-   "/ativar": 5,
+   "/ativar": 4,
    "token-ativado": 0,
    "/zazzous-finance/manual.html": 0,
-   "/app": 6,
+   "/app": 4,
    "clique-instalar": 0,
    "app-instalado": 0,
    "resumo-enviar": 0,
    "clique-hotmart": 0,
-   "app-android": 6,
+   "app-android": 4,
    "app-pro": 0,
-   "TOTAL": 17
+   "TOTAL": 12
   },
   "month": {
    "/zazzous-finance/comprar.html": 14,
-   "/ativar": 36,
-   "token-ativado": 8,
-   "/zazzous-finance/manual.html": 30,
-   "/app": 87,
-   "clique-instalar": 7,
-   "app-instalado": 3,
-   "resumo-enviar": 5,
+   "/ativar": 32,
+   "token-ativado": 6,
+   "/zazzous-finance/manual.html": 28,
+   "/app": 86,
+   "clique-instalar": 4,
+   "app-instalado": 2,
+   "resumo-enviar": 4,
    "clique-hotmart": 5,
-   "app-android": 71,
+   "app-android": 72,
    "app-pro": 0,
-   "TOTAL": 266
+   "TOTAL": 253
   },
   "year": {
    "/zazzous-finance/comprar.html": 19,
    "/ativar": 53,
    "token-ativado": 15,
    "/zazzous-finance/manual.html": 42,
-   "/app": 100,
+   "/app": 101,
    "clique-instalar": 14,
    "app-instalado": 3,
    "resumo-enviar": 7,
    "clique-hotmart": 5,
-   "app-android": 71,
+   "app-android": 72,
    "app-pro": 0,
-   "TOTAL": 329
+   "TOTAL": 331
   },
   "tudo": {
    "/zazzous-finance/comprar.html": 19,
    "/ativar": 53,
    "token-ativado": 15,
    "/zazzous-finance/manual.html": 42,
-   "/app": 100,
+   "/app": 101,
    "clique-instalar": 14,
    "app-instalado": 3,
    "resumo-enviar": 7,
    "clique-hotmart": 5,
-   "app-android": 71,
+   "app-android": 72,
    "app-pro": 0,
-   "TOTAL": 329
+   "TOTAL": 331
   }
  },
  "diario": {
@@ -220,9 +220,9 @@
    "total": 3
   },
   "2026-12-31": {
-   "app": 0,
+   "app": 1,
    "ativados": 0,
-   "total": 0
+   "total": 2
   }
  }
 }
