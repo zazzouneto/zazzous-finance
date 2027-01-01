@@ -1,5 +1,5 @@
 {
- "atualizado": "2027-01-01T03:15:19+00:00",
+ "atualizado": "2027-01-01T11:51:09+00:00",
  "erros": 0,
  "periodos": {
   "hoje": {
@@ -7,70 +7,70 @@
    "/ativar": 0,
    "token-ativado": 0,
    "/zazzous-finance/manual.html": 0,
-   "/app": 0,
+   "/app": 1,
    "clique-instalar": 0,
    "app-instalado": 0,
    "resumo-enviar": 0,
    "clique-hotmart": 0,
-   "app-android": 0,
+   "app-android": 1,
    "app-pro": 0,
-   "TOTAL": 0
+   "TOTAL": 2
   },
   "week": {
    "/zazzous-finance/comprar.html": 0,
    "/ativar": 3,
    "token-ativado": 0,
    "/zazzous-finance/manual.html": 0,
-   "/app": 4,
+   "/app": 5,
    "clique-instalar": 0,
    "app-instalado": 0,
    "resumo-enviar": 0,
    "clique-hotmart": 0,
-   "app-android": 4,
+   "app-android": 5,
    "app-pro": 0,
-   "TOTAL": 11
+   "TOTAL": 13
   },
   "month": {
    "/zazzous-finance/comprar.html": 14,
    "/ativar": 30,
    "token-ativado": 4,
    "/zazzous-finance/manual.html": 27,
-   "/app": 85,
+   "/app": 86,
    "clique-instalar": 4,
    "app-instalado": 2,
    "resumo-enviar": 3,
    "clique-hotmart": 5,
-   "app-android": 72,
+   "app-android": 73,
    "app-pro": 0,
-   "TOTAL": 246
+   "TOTAL": 248
   },
   "year": {
    "/zazzous-finance/comprar.html": 19,
    "/ativar": 53,
    "token-ativado": 15,
    "/zazzous-finance/manual.html": 42,
-   "/app": 101,
+   "/app": 102,
    "clique-instalar": 14,
    "app-instalado": 3,
    "resumo-enviar": 7,
    "clique-hotmart": 5,
-   "app-android": 72,
+   "app-android": 73,
    "app-pro": 0,
-   "TOTAL": 331
+   "TOTAL": 333
   },
   "tudo": {
    "/zazzous-finance/comprar.html": 19,
    "/ativar": 53,
    "token-ativado": 15,
    "/zazzous-finance/manual.html": 42,
-   "/app": 101,
+   "/app": 102,
    "clique-instalar": 14,
    "app-instalado": 3,
    "resumo-enviar": 7,
    "clique-hotmart": 5,
-   "app-android": 72,
+   "app-android": 73,
    "app-pro": 0,
-   "TOTAL": 331
+   "TOTAL": 333
   }
  },
  "diario": {
@@ -220,9 +220,9 @@
    "total": 2
   },
   "2027-01-01": {
-   "app": 0,
+   "app": 1,
    "ativados": 0,
-   "total": 0
+   "total": 2
   }
  }
 }
