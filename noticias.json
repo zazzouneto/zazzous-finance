@@ -1,9 +1,21 @@
 {
- "atualizado": "2026-12-31T23:39:11+00:00",
+ "atualizado": "2027-01-01T06:59:00+00:00",
  "regioes": {
   "pt": {
    "nome": "Portugal",
    "itens": [
+    {
+     "t": "António Damásio deixou uma melhor compreensão do cérebro",
+     "l": "https://www.jornaldenegocios.pt/economia/detalhe/antonio-damasio-deixou-uma-melhor-compreensao-do-cerebro",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-31T23:49:05+00:00"
+    },
+    {
+     "t": "Morreu o médico e neurocientista António Damásio",
+     "l": "https://www.jornaldenegocios.pt/economia/detalhe/morreu-o-medico-e-neurologista-antonio-damasio",
+     "f": "Jornal de Negócios",
+     "d": "2026-12-31T23:34:00+00:00"
+    },
     {
      "t": "Wall Street tem ano mais fraco desde 2022. Nunca o S&P tinha fechado quatro últimos meses a cair",
      "l": "https://www.jornaldenegocios.pt/mercados/bolsa/detalhe/wall-street-tem-ano-mais-fraco-desde-2022-nunca-o-s-p-tinha-fechado-quatro-ultimos-meses-a-cair",
@@ -39,24 +51,24 @@
      "l": "https://www.jornaldenegocios.pt/economia/impostos/detalhe/subida-do-isp-por-um-dia-serve-para-garantir-flexibilidade-no-desconto-em-2027-diz-governo",
      "f": "Jornal de Negócios",
      "d": "2026-12-31T17:32:00+00:00"
-    },
-    {
-     "t": "Temas quentes para 2027 | Guerras no Médio Oriente e na Ucrânia sem fim à vista",
-     "l": "https://www.jornaldenegocios.pt/economia/detalhe/temas-quentes-para-2027-guerras-no-medio-oriente-e-na-ucrania-sem-fim-a-vista",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-31T17:00:00+00:00"
-    },
-    {
-     "t": "Prestação da casa sobe até 90 euros no início de 2026",
-     "l": "https://www.jornaldenegocios.pt/mercados/investidor-privado/detalhe/prestacao-da-casa-sobe-ate-90-euros-no-inicio-de-2026",
-     "f": "Jornal de Negócios",
-     "d": "2026-12-31T16:07:15+00:00"
     }
    ]
   },
   "br": {
    "nome": "Brasil",
    "itens": [
+    {
+     "t": "Tragédia em Búzios: veja as 3 frentes de investigação da morte de goleiro do Santos",
+     "l": "https://www.infomoney.com.br/brasil/tragedia-em-buzios-veja-as-3-frentes-de-investigacao-da-morte-de-goleiro-do-santos/",
+     "f": "InfoMoney",
+     "d": "2027-01-01T00:21:00+00:00"
+    },
+    {
+     "t": "Irã diz estar pronto para nova guerra enquanto Trump avalia retomar ataques",
+     "l": "https://www.infomoney.com.br/mundo/ira-diz-estar-pronto-para-nova-guerra-enquanto-trump-avalia-retomar-ataques/",
+     "f": "InfoMoney",
+     "d": "2026-12-31T23:59:00+00:00"
+    },
     {
      "t": "Fonteles diz que recebeu ‘chamado’ para justificar troca do governo do Piauí pelo MEC",
      "l": "https://www.infomoney.com.br/politica/fonteles-diz-que-recebeu-chamado-para-justificar-troca-do-governo-do-piaui-pelo-mec/",
@@ -92,18 +104,6 @@
      "l": "https://www.infomoney.com.br/mercados/ouro-fecha-dia-em-alta-mas-encerra-2026-como-o-pior-ano-desde-2013/",
      "f": "InfoMoney",
      "d": "2026-12-31T20:37:00+00:00"
-    },
-    {
-     "t": "Após ano difícil, bitcoin pode seguir em baixa em 2027, dizem analistas",
-     "l": "https://www.infomoney.com.br/mercados/apos-ano-dificil-bitcoin-pode-seguir-em-baixa-em-2027-dizem-analistas/",
-     "f": "InfoMoney",
-     "d": "2026-12-31T20:17:00+00:00"
-    },
-    {
-     "t": "Cuba: Veículos militares e soldados ocupam ruas da capital dias após ataque dos EUA",
-     "l": "https://www.infomoney.com.br/mundo/cuba-veiculos-militares-e-soldados-ocupam-ruas-da-capital-dias-apos-ataque-dos-eua/",
-     "f": "InfoMoney",
-     "d": "2026-12-31T19:44:00+00:00"
     }
    ]
   }
