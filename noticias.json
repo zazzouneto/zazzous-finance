@@ -1,9 +1,45 @@
 {
- "atualizado": "2027-01-01T17:28:34+00:00",
+ "atualizado": "2027-01-01T23:42:39+00:00",
  "regioes": {
   "pt": {
    "nome": "Portugal",
    "itens": [
+    {
+     "t": "Livre propõe devolver até 200 euros de IVA para quem está nos dois primeiros escalões de IRS",
+     "l": "https://www.jornaldenegocios.pt/economia/detalhe/livre-propoe-devolver-ate-200-euros-de-iva-para-quem-esta-nos-dois-primeiros-escaloes-de-irs",
+     "f": "Jornal de Negócios",
+     "d": "2027-01-01T21:38:17+00:00"
+    },
+    {
+     "t": "Seguro pede “compromissos duradouros” em várias áreas. “Portugal pode e deve entender-se”",
+     "l": "https://www.jornaldenegocios.pt/economia/politica/detalhe/seguro-pede-compromissos-duradouros-em-varias-areas-portugal-pode-e-deve-entender-se",
+     "f": "Jornal de Negócios",
+     "d": "2027-01-01T21:09:00+00:00"
+    },
+    {
+     "t": "Governo autoriza promoção de dois mil militares da GNR",
+     "l": "https://www.jornaldenegocios.pt/economia/detalhe/governo-autoriza-promocao-de-dois-mil-militares-da-gnr",
+     "f": "Jornal de Negócios",
+     "d": "2027-01-01T20:33:50+00:00"
+    },
+    {
+     "t": "Michelin vítima de ciberataque. Serviços poderão ser afetados",
+     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/michelin-vitima-de-ciberataque-servicos-poderao-ser-afetados",
+     "f": "Jornal de Negócios",
+     "d": "2027-01-01T20:13:21+00:00"
+    },
+    {
+     "t": "Havana reconhece fabrico de drones “defensivos” em instalações bombardeadas pelos EUA",
+     "l": "https://www.jornaldenegocios.pt/economia/mundo/americas/detalhe/havana-reconhece-fabrico-de-drones-defensivos-em-instalacoes-bombardeadas-pelos-eua",
+     "f": "Jornal de Negócios",
+     "d": "2027-01-01T18:28:21+00:00"
+    },
+    {
+     "t": "Portugal bateu recorde de consumo de eletricidade em 2026",
+     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/portugal-bateu-recorde-de-consumo-de-eletricidade-em-2026",
+     "f": "Jornal de Negócios",
+     "d": "2027-01-01T17:30:24+00:00"
+    },
     {
      "t": "Temas quentes para 2027 | Do Irão a Epstein, Trump terá de lidar com a força da onda azul no Congresso",
      "l": "https://www.jornaldenegocios.pt/economia/detalhe/temas-quentes-para-2027-do-irao-a-epstein-trump-tera-de-lidar-com-a-forca-da-onda-azul-no-congresso",
@@ -15,42 +51,6 @@
      "l": "https://www.jornaldenegocios.pt/mercados/bolsa/detalhe/bolsa-da-coreia-do-sul-chegou-a-duplicar-de-valor-depois-o-medo-tomou-conta-dos-investidores",
      "f": "Jornal de Negócios",
      "d": "2027-01-01T16:00:00+00:00"
-    },
-    {
-     "t": "BMW, Toyota e mais 3 marcas chamam para revisão 900 mil carros na China",
-     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/bmw-toyota-e-mais-3-marcas-chamam-para-revisao-900-mil-carros-na-china",
-     "f": "Jornal de Negócios",
-     "d": "2027-01-01T15:34:58+00:00"
-    },
-    {
-     "t": "Temas quentes para 2027 | Mercado da IA continua a “encher”. Pode a bolha rebentar em 2027?",
-     "l": "https://www.jornaldenegocios.pt/mercados/detalhe/mercado-da-ia-continua-a-encher-pode-a-bolha-rebentar-em-2027",
-     "f": "Jornal de Negócios",
-     "d": "2027-01-01T15:00:00+00:00"
-    },
-    {
-     "t": "Banco Português de Fomento mobilizou 8,2 mil milhões para a economia em 2026",
-     "l": "https://www.jornaldenegocios.pt/empresas/banca---financas/detalhe/banco-portugues-de-fomento-mobilizou-8-2-mil-milhoes-para-a-economia-em-2026",
-     "f": "Jornal de Negócios",
-     "d": "2027-01-01T14:25:45+00:00"
-    },
-    {
-     "t": "Acidentes nas estradas portuguesas causaram 21 mortes na quadra das festas",
-     "l": "https://www.jornaldenegocios.pt/economia/detalhe/acidentes-nas-estradas-portuguesas-causaram-21-mortes-na-quadra-das-festas",
-     "f": "Jornal de Negócios",
-     "d": "2027-01-01T13:40:22+00:00"
-    },
-    {
-     "t": "Exportações da Coreia do Sul atingem valor recorde em 2026 com impulso dos chips",
-     "l": "https://www.jornaldenegocios.pt/empresas/detalhe/exportacoes-da-coreia-do-sul-atingem-valor-recorde-em-2026-com-impulso-dos-chips",
-     "f": "Jornal de Negócios",
-     "d": "2027-01-01T13:38:07+00:00"
-    },
-    {
-     "t": "Temas quentes para 2027 | Euro digital começa a ser testado por bancos portugueses",
-     "l": "https://www.jornaldenegocios.pt/economia/detalhe/temas-quentes-para-2027-euro-digital-comeca-a-ser-testado-por-bancos-portugueses",
-     "f": "Jornal de Negócios",
-     "d": "2027-01-01T12:30:00+00:00"
     }
    ]
   },
@@ -58,52 +58,52 @@
    "nome": "Brasil",
    "itens": [
     {
-     "t": "Desabamento em festa de réveillon em Salvador deixa uma pessoa morta e outras feridas",
-     "l": "https://www.infomoney.com.br/brasil/desabamento-em-festa-de-reveillon-em-salvador-deixa-uma-pessoa-morta-e-outras-feridas/",
+     "t": "EUA e Israel retomam ataques ao Irã; explosões atingem Teerã e outras cidades",
+     "l": "https://www.infomoney.com.br/mundo/eua-e-israel-retomam-ataques-ao-ira-explosoes-atingem-teera-e-outras-cidades/",
      "f": "InfoMoney",
-     "d": "2027-01-01T17:18:00+00:00"
+     "d": "2027-01-01T23:29:33+00:00"
     },
     {
-     "t": "Brasileiro Arthur Sales, ex-Vasco e jogador do Mamelodi Sundowns, morre aos 24 anos",
-     "l": "https://www.infomoney.com.br/esportes/brasileiro-arthur-sales-ex-vasco-e-jogador-do-mamelodi-sundowns-morre-aos-24-anos/",
+     "t": "Bolão que apostou R$ 11 milhões na Mega da Virada ganha R$ 294 mil",
+     "l": "https://www.infomoney.com.br/consumo/bolao-que-apostou-r-11-milhoes-na-mega-da-virada-ganha-r-294-mil/",
      "f": "InfoMoney",
-     "d": "2027-01-01T17:03:29+00:00"
+     "d": "2027-01-01T21:19:10+00:00"
     },
     {
-     "t": "Reino Unido começa a aplicar proibição geracional de venda de tabaco; entenda",
-     "l": "https://www.infomoney.com.br/mundo/reino-unido-comeca-a-aplicar-proibicao-geracional-de-venda-de-tabaco-entenda/",
+     "t": "Ganhador da Mega da Virada nunca buscou R$ 162 milhões; veja o destino do dinheiro",
+     "l": "https://www.infomoney.com.br/consumo/rascunho-automatico-8/",
      "f": "InfoMoney",
-     "d": "2027-01-01T16:58:46+00:00"
+     "d": "2027-01-01T20:57:00+00:00"
     },
     {
-     "t": "Indaiá fará o recolhimento de lote de água mineral que sofreu restrições da Anvisa",
-     "l": "https://www.infomoney.com.br/consumo/indaia-fara-o-recolhimento-de-lote-de-agua-mineral-que-sofreu-restricoes-da-anvisa/",
+     "t": "Futuro presidente da Câmara dos EUA pede pausa no avanço da IA, diz jornal",
+     "l": "https://www.infomoney.com.br/mundo/futuro-presidente-da-camara-dos-eua-pede-pausa-no-avanco-da-ia-diz-jornal/",
      "f": "InfoMoney",
-     "d": "2027-01-01T16:54:00+00:00"
+     "d": "2027-01-01T20:36:00+00:00"
     },
     {
-     "t": "Salário mínimo será de R$ 1.743 a partir desta sexta (1º), com alta de 7,52%",
-     "l": "https://www.infomoney.com.br/brasil/salario-minimo-sera-de-r-1-743-a-partir-de-janeiro-com-alta-de-752/",
+     "t": "Bolões da Mega da Virada ganham até R$ 1,3 milhão além da sena; entenda a conta",
+     "l": "https://www.infomoney.com.br/consumo/boloes-da-mega-da-virada-ganham-ate-r-13-milhao-alem-da-sena-entenda-a-conta/",
      "f": "InfoMoney",
-     "d": "2027-01-01T16:49:03+00:00"
+     "d": "2027-01-01T20:25:00+00:00"
     },
     {
-     "t": "Mega da Virada 2026: bolão de Biguaçu (SC) leva R$ 129 milhões",
-     "l": "https://www.infomoney.com.br/consumo/mega-da-virada-2026-bolao-de-biguacu-sc-leva-r-129-milhoes/",
+     "t": "Mega da Virada 2026: de R$ 1,3 milhão a R$ 129 milhões, veja quanto leva cada cota",
+     "l": "https://www.infomoney.com.br/consumo/mega-da-virada-2026-de-r-13-milhao-a-r-129-milhoes-veja-quanto-leva-cada-cota/",
      "f": "InfoMoney",
-     "d": "2027-01-01T16:38:17+00:00"
+     "d": "2027-01-01T20:10:07+00:00"
     },
     {
-     "t": "Petrobras reduz em 20,9% preço médio do Querosene de Aviação a partir de hoje",
-     "l": "https://www.infomoney.com.br/mercados/petrobras-reduz-em-209-preco-medio-do-querosene-de-aviacao-a-partir-de-hoje/",
+     "t": "Mega-Sena volta na terça com prêmio de R$ 3,5 milhões; entenda a nova divisão",
+     "l": "https://www.infomoney.com.br/consumo/mega-sena-volta-na-terca-com-premio-de-r-35-milhoes-entenda-a-nova-divisao/",
      "f": "InfoMoney",
-     "d": "2027-01-01T16:33:00+00:00"
+     "d": "2027-01-01T20:03:33+00:00"
     },
     {
-     "t": "Acertei 3 números na Mega da Virada 2026: ganho alguma coisa?",
-     "l": "https://www.infomoney.com.br/consumo/acertei-3-numeros-na-mega-da-virada-2026-ganho-alguma-coisa/",
+     "t": "Bolão de São Bernardo leva R$ 129 milhões na Mega da Virada; veja valor da cota",
+     "l": "https://www.infomoney.com.br/consumo/bolao-de-sao-bernardo-leva-r-129-milhoes-na-mega-da-virada-veja-valor-da-cota/",
      "f": "InfoMoney",
-     "d": "2027-01-01T16:24:48+00:00"
+     "d": "2027-01-01T19:44:16+00:00"
     }
    ]
   }
