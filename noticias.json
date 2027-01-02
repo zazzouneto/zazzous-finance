@@ -1,9 +1,21 @@
 {
- "atualizado": "2027-01-01T23:42:39+00:00",
+ "atualizado": "2027-01-02T06:26:12+00:00",
  "regioes": {
   "pt": {
    "nome": "Portugal",
    "itens": [
+    {
+     "t": "Renault Megane E-Tech: Nova bateria e mais autonomia",
+     "l": "https://www.jornaldenegocios.pt/multimedia/fotogalerias/detalhe/renault-megane-e-tech-nova-bateria-e-mais-autonomia",
+     "f": "Jornal de Negócios",
+     "d": "2027-01-02T00:00:00+00:00"
+    },
+    {
+     "t": "EUA e Israel lançam novo ataque contra o Irão",
+     "l": "https://www.jornaldenegocios.pt/economia/mundo/asia/detalhe/eua-e-israel-lancam-novo-ataque-contra-o-irao",
+     "f": "Jornal de Negócios",
+     "d": "2027-01-01T23:34:00+00:00"
+    },
     {
      "t": "Livre propõe devolver até 200 euros de IVA para quem está nos dois primeiros escalões de IRS",
      "l": "https://www.jornaldenegocios.pt/economia/detalhe/livre-propoe-devolver-ate-200-euros-de-iva-para-quem-esta-nos-dois-primeiros-escaloes-de-irs",
@@ -39,18 +51,6 @@
      "l": "https://www.jornaldenegocios.pt/empresas/detalhe/portugal-bateu-recorde-de-consumo-de-eletricidade-em-2026",
      "f": "Jornal de Negócios",
      "d": "2027-01-01T17:30:24+00:00"
-    },
-    {
-     "t": "Temas quentes para 2027 | Do Irão a Epstein, Trump terá de lidar com a força da onda azul no Congresso",
-     "l": "https://www.jornaldenegocios.pt/economia/detalhe/temas-quentes-para-2027-do-irao-a-epstein-trump-tera-de-lidar-com-a-forca-da-onda-azul-no-congresso",
-     "f": "Jornal de Negócios",
-     "d": "2027-01-01T17:00:00+00:00"
-    },
-    {
-     "t": "Bolsa da Coreia do Sul chegou a duplicar de valor. Depois, o medo tomou conta dos investidores",
-     "l": "https://www.jornaldenegocios.pt/mercados/bolsa/detalhe/bolsa-da-coreia-do-sul-chegou-a-duplicar-de-valor-depois-o-medo-tomou-conta-dos-investidores",
-     "f": "Jornal de Negócios",
-     "d": "2027-01-01T16:00:00+00:00"
     }
    ]
   },
@@ -58,52 +58,52 @@
    "nome": "Brasil",
    "itens": [
     {
-     "t": "EUA e Israel retomam ataques ao Irã; explosões atingem Teerã e outras cidades",
-     "l": "https://www.infomoney.com.br/mundo/eua-e-israel-retomam-ataques-ao-ira-explosoes-atingem-teera-e-outras-cidades/",
+     "t": "Irã ameaça destruir terminais que receberem petroleiros no Golfo, diz mídia estatal",
+     "l": "https://www.infomoney.com.br/mundo/ira-veta-petroleiros-golfo-ameaca-israel/",
      "f": "InfoMoney",
-     "d": "2027-01-01T23:29:33+00:00"
+     "d": "2027-01-02T05:44:41+00:00"
     },
     {
-     "t": "Bolão que apostou R$ 11 milhões na Mega da Virada ganha R$ 294 mil",
-     "l": "https://www.infomoney.com.br/consumo/bolao-que-apostou-r-11-milhoes-na-mega-da-virada-ganha-r-294-mil/",
+     "t": "Irã pede reunião de emergência do Conselho de Segurança após ataques de EUA e Israel",
+     "l": "https://www.infomoney.com.br/mercados/ira-reuniao-emergencia-conselho-seguranca-onu/",
      "f": "InfoMoney",
-     "d": "2027-01-01T21:19:10+00:00"
+     "d": "2027-01-02T05:22:07+00:00"
     },
     {
-     "t": "Ganhador da Mega da Virada nunca buscou R$ 162 milhões; veja o destino do dinheiro",
-     "l": "https://www.infomoney.com.br/consumo/rascunho-automatico-8/",
+     "t": "Vídeo: EUA dizem ter usado “mãe de todas as bombas” na retomada dos ataques ao Irã",
+     "l": "https://www.infomoney.com.br/mundo/eua-mae-de-todas-as-bombas-ataques-ira/",
      "f": "InfoMoney",
-     "d": "2027-01-01T20:57:00+00:00"
+     "d": "2027-01-02T04:55:50+00:00"
     },
     {
-     "t": "Futuro presidente da Câmara dos EUA pede pausa no avanço da IA, diz jornal",
-     "l": "https://www.infomoney.com.br/mundo/futuro-presidente-da-camara-dos-eua-pede-pausa-no-avanco-da-ia-diz-jornal/",
+     "t": "Líder do Parlamento iraniano promete “golpes devastadores” a EUA e Israel",
+     "l": "https://www.infomoney.com.br/mundo/ira-promete-retaliacao-ataques-eua-israel/",
      "f": "InfoMoney",
-     "d": "2027-01-01T20:36:00+00:00"
+     "d": "2027-01-02T04:36:09+00:00"
     },
     {
-     "t": "Bolões da Mega da Virada ganham até R$ 1,3 milhão além da sena; entenda a conta",
-     "l": "https://www.infomoney.com.br/consumo/boloes-da-mega-da-virada-ganham-ate-r-13-milhao-alem-da-sena-entenda-a-conta/",
+     "t": "Ataques ao Irã: o que se sabe até agora sobre a nova ofensiva de EUA e Israel",
+     "l": "https://www.infomoney.com.br/mundo/ataques-ao-ira-o-que-se-sabe-ate-agora-sobre-a-nova-ofensiva-de-eua-e-israel/",
      "f": "InfoMoney",
-     "d": "2027-01-01T20:25:00+00:00"
+     "d": "2027-01-02T03:26:31+00:00"
     },
     {
-     "t": "Mega da Virada 2026: de R$ 1,3 milhão a R$ 129 milhões, veja quanto leva cada cota",
-     "l": "https://www.infomoney.com.br/consumo/mega-da-virada-2026-de-r-13-milhao-a-r-129-milhoes-veja-quanto-leva-cada-cota/",
+     "t": "Irã lança mísseis contra países do Golfo após ataques de EUA e Israel",
+     "l": "https://www.infomoney.com.br/mundo/ira-lanca-misseis-contra-paises-do-golfo-apos-ataques-de-eua-e-israel/",
      "f": "InfoMoney",
-     "d": "2027-01-01T20:10:07+00:00"
+     "d": "2027-01-02T03:20:25+00:00"
     },
     {
-     "t": "Mega-Sena volta na terça com prêmio de R$ 3,5 milhões; entenda a nova divisão",
-     "l": "https://www.infomoney.com.br/consumo/mega-sena-volta-na-terca-com-premio-de-r-35-milhoes-entenda-a-nova-divisao/",
+     "t": "Ataques matam dois nomes do alto escalão do Irã; destino do líder supremo é incerto",
+     "l": "https://www.infomoney.com.br/mundo/ataques-matam-nome-do-alto-escalao-do-ira-destino-do-lider-supremo-e-incerto/",
      "f": "InfoMoney",
-     "d": "2027-01-01T20:03:33+00:00"
+     "d": "2027-01-02T03:12:38+00:00"
     },
     {
-     "t": "Bolão de São Bernardo leva R$ 129 milhões na Mega da Virada; veja valor da cota",
-     "l": "https://www.infomoney.com.br/consumo/bolao-de-sao-bernardo-leva-r-129-milhoes-na-mega-da-virada-veja-valor-da-cota/",
+     "t": "Trump descarta acordo com o Irã e diz que ofensiva não tem prazo para acabar",
+     "l": "https://www.infomoney.com.br/mundo/trump-descarta-acordo-com-o-ira-e-diz-que-ofensiva-nao-tem-prazo-para-acabar/",
      "f": "InfoMoney",
-     "d": "2027-01-01T19:44:16+00:00"
+     "d": "2027-01-02T03:03:27+00:00"
     }
    ]
   }
